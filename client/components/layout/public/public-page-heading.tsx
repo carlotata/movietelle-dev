@@ -1,5 +1,33 @@
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { type BreadcrumbItem, Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { cn } from "@/lib/cn";
+
+/**
+ * Subtle, familiar underlined back link for inner pages instead of heavy CTAs.
+ */
+export function PublicBackLink({
+  href,
+  label,
+  className,
+}: {
+  href: string;
+  label: string;
+  className?: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-medium text-mt-muted underline decoration-mt-line underline-offset-4 transition-colors hover:text-mt-burgundy hover:decoration-mt-burgundy",
+        className,
+      )}
+    >
+      <ArrowLeft className="size-3.5 shrink-0" aria-hidden />
+      <span>{label}</span>
+    </Link>
+  );
+}
 
 /**
  * Uniform V26 editorial page heading shared by all public booking pages.
@@ -9,6 +37,8 @@ export function PublicPageHeading({
   eyebrow,
   title,
   description,
+  backHref,
+  backLabel,
   actions,
   className,
 }: {
@@ -16,13 +46,15 @@ export function PublicPageHeading({
   eyebrow?: string;
   title: string;
   description?: React.ReactNode;
+  backHref?: string;
+  backLabel?: string;
   actions?: React.ReactNode;
   className?: string;
 }) {
   return (
     <div
       className={cn(
-        "flex flex-col gap-4 border-b border-mt-line pb-8 sm:flex-row sm:items-end sm:justify-between",
+        "flex flex-col gap-4 border-b border-mt-line pb-7 sm:flex-row sm:items-end sm:justify-between",
         className,
       )}
     >
@@ -43,8 +75,13 @@ export function PublicPageHeading({
           </p>
         ) : null}
       </div>
-      {actions ? (
-        <div className="flex shrink-0 flex-wrap items-center gap-2">
+      {backHref && backLabel ? (
+        <div className="flex shrink-0 flex-wrap items-center gap-4">
+          <PublicBackLink href={backHref} label={backLabel} />
+          {actions}
+        </div>
+      ) : actions ? (
+        <div className="flex shrink-0 flex-wrap items-center gap-3">
           {actions}
         </div>
       ) : null}

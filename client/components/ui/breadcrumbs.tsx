@@ -24,8 +24,10 @@ export function Breadcrumbs({
     <nav
       aria-label="Breadcrumb"
       className={cn(
-        "mb-4 flex flex-wrap items-center gap-1.5 text-[12px] leading-none",
-        isEditorial ? "text-mt-muted" : "text-muted",
+        "flex flex-wrap items-center gap-1.5 leading-none",
+        isEditorial
+          ? "text-[11px] font-semibold tracking-[0.16em] text-mt-rose-ink/75 uppercase"
+          : "mb-4 text-[12px] text-muted",
         className,
       )}
     >
@@ -39,7 +41,10 @@ export function Breadcrumbs({
             >
               {idx > 0 ? (
                 <ChevronRight
-                  className="size-3 shrink-0 opacity-55"
+                  className={cn(
+                    "size-3 shrink-0",
+                    isEditorial ? "text-mt-rose-ink/55" : "opacity-55",
+                  )}
                   aria-hidden
                 />
               ) : null}
@@ -47,8 +52,10 @@ export function Breadcrumbs({
                 <Link
                   href={item.href}
                   className={cn(
-                    "font-medium transition-colors",
-                    isEditorial ? "hover:text-mt-burgundy" : "hover:text-ink",
+                    "cursor-pointer transition-colors underline-offset-4 hover:underline",
+                    isEditorial
+                      ? "font-semibold text-mt-rose-ink/75 hover:text-mt-burgundy"
+                      : "font-medium hover:text-ink",
                   )}
                 >
                   {item.label}
@@ -58,7 +65,7 @@ export function Breadcrumbs({
                   aria-current={isLast ? "page" : undefined}
                   className={cn(
                     "font-semibold",
-                    isEditorial ? "text-mt-ink" : "text-ink",
+                    isEditorial ? "text-mt-rose-ink" : "text-ink",
                   )}
                 >
                   {item.label}
