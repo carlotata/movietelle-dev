@@ -1,6 +1,7 @@
 "use client";
 
 import { PublicContainer } from "@/components/layout/public/public-container";
+import { PublicPageHeading } from "@/components/layout/public/public-page-heading";
 import { buttonStyles } from "@/components/ui/button";
 import { ListErrorState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -80,25 +81,20 @@ export function MarketplaceHostsView() {
   });
 
   return (
-    <PublicContainer padding={false} className="py-16">
-      <div className="max-w-2xl">
-        <p className="text-[11px] font-semibold tracking-[0.16em] text-primary uppercase">
-          Marketplace
-        </p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-ink">
-          Book stays from independent hosts
-        </h1>
-        <p className="mt-3 text-sm leading-6 text-muted">
-          Each host runs their own catalog, rates, and guest policies. Pick a
-          host to browse only their properties.
-        </p>
-        <Link
-          href="/become-a-host"
-          className={`${buttonStyles({ variant: "secondary" })} mt-6 inline-flex`}
-        >
-          List your properties
-        </Link>
-      </div>
+    <PublicContainer>
+      <PublicPageHeading
+        eyebrow="Marketplace"
+        title="Book stays from independent hosts"
+        description="Each host runs their own catalog, rates, and guest policies. Pick a host to browse only their properties."
+        actions={
+          <Link
+            href="/become-a-host"
+            className="inline-flex h-[42px] items-center justify-center rounded-[10px] border border-mt-line bg-mt-surface px-4 text-[13px] font-semibold text-mt-ink transition-colors hover:border-mt-ink"
+          >
+            List your properties
+          </Link>
+        }
+      />
 
       <div className="mt-10">
         <MarketplaceExploreSearch />

@@ -69,6 +69,10 @@ export function MarketplaceSearchResultsView() {
   return (
     <PublicContainer>
       <PublicPageHeading
+        breadcrumbs={[
+          { label: "Explore hosts", href: "/explore" },
+          { label: "Search" },
+        ]}
         eyebrow="Marketplace"
         title="Stays across all hosts"
         description="Search availability from every approved property manager on MovieTelle."
