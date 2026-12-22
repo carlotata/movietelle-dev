@@ -1,0 +1,130 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import { Check, ChevronDown } from "lucide-react";
+import { cn } from "@/lib/cn";
+
+export interface CustomSelectOption {
+  value: string;
+  label: string;
+}
+
+export function CustomSelect({
+  value,
+  onChange,
+  options,
+  placeholder = "Select an option",
+  ariaLabel,
+  className,
+  buttonClassName,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  options: CustomSelectOption[];
+  placeholder?: string;
+  ariaLabel?: string;
+  className?: string;
+  buttonClassName?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const [dropUp, setDropUp] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const listId = useId();
+
+  const selected = options.find((opt) => opt.value === value);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleOutside = (event: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [open]);
+
+  function toggle() {
+    if (!open && rootRef.current) {
+      const rect = rootRef.current.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      setDropUp(spaceBelow < 240 && rect.top > spaceBelow);
+    }
+    setOpen((prev) => !prev);
+  }
+
+  return (
+    <div ref={rootRef} className={cn("mt-cselect relative", className)}>
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-label={ariaLabel}
+        onClick={toggle}
+        className={cn(
+          "flex h-[42px] w-full items-center justify-between gap-2 rounded-[10px] border border-mt-line bg-mt-surface px-3.5 text-left text-[13.5px] font-medium text-mt-ink transition-colors hover:border-mt-ink/40 focus-visible:outline-2 focus-visible:outline-mt-burgundy",
+          buttonClassName,
+        )}
+      >
+        <span className="truncate">
+          {selected ? selected.label : placeholder}
+        </span>
+        <ChevronDown
+          className={cn(
+            "size-4 shrink-0 text-mt-muted transition-transform duration-200",
+            open && "rotate-180",
+          )}
+          aria-hidden
+        />
+      </button>
+
+      {open ? (
+        <ul
+          id={listId}
+          className={cn(
+            "absolute right-0 left-0 z-50 max-h-60 overflow-y-auto rounded-[12px] border border-mt-line bg-mt-surface p-1.5 shadow-[0_14px_38px_rgba(28,23,23,0.12)]",
+            dropUp ? "bottom-[calc(100%+6px)]" : "top-[calc(100%+6px)]",
+          )}
+        >
+          {options.map((opt) => {
+            const isSelected = opt.value === value;
+            return (
+              <li key={opt.value}>
+                <button
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => {
+                    onChange(opt.value);
+                    setOpen(false);
+                  }}
+                  className={cn(
+                    "flex w-full items-center justify-between gap-2 rounded-[8px] px-3 py-2 text-left text-[13px] transition-colors",
+                    isSelected
+                      ? "bg-mt-rose-soft font-semibold text-mt-burgundy"
+                      : "text-mt-ink hover:bg-mt-bg-alt",
+                  )}
+                >
+                  <span className="truncate">{opt.label}</span>
+                  {isSelected ? (
+                    <Check
+                      className="size-3.5 shrink-0 text-mt-burgundy"
+                      aria-hidden
+                    />
+                  ) : null}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+    </div>
+  );
+}

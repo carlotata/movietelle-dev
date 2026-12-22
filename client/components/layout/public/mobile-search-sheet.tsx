@@ -1,0 +1,151 @@
+"use client";
+
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
+import { useRouter } from "next/navigation";
+import { Minus, Plus, Search, X } from "lucide-react";
+import { useAppData } from "@/components/providers/app-data-provider";
+import { CustomSelect } from "@/components/ui/custom-select";
+
+const emptySubscribe = () => () => {};
+
+export function MobileSearchSheet({
+  open,
+  onClose,
+}: {
+  open: boolean;
+  onClose: () => void;
+}) {
+  const router = useRouter();
+  const { data } = useAppData();
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+  const [propertyId, setPropertyId] = useState("all");
+  const [guests, setGuests] = useState(2);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  if (!mounted) return null;
+
+  const propertyOptions = [
+    { value: "all", label: "All properties" },
+    ...data.properties.map((p) => ({
+      value: p.id,
+      label: `${p.name} · ${p.city}`,
+    })),
+  ];
+
+  function handleSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    const params = new URLSearchParams();
+    if (propertyId !== "all") params.set("property", propertyId);
+    params.set("guests", String(guests));
+    onClose();
+    router.push(`/search?${params.toString()}`);
+  }
+
+  return createPortal(
+    <div
+      id="mtMobileSearchSheet"
+      className={`fixed inset-0 z-[100] transition-opacity duration-300 ${
+        open
+          ? "pointer-events-auto opacity-100"
+          : "pointer-events-none opacity-0"
+      }`}
+      aria-hidden={!open}
+    >
+      <button
+        type="button"
+        aria-label="Close search"
+        className="absolute inset-0 bg-mt-ink-deep/50 backdrop-blur-[2px]"
+        onClick={onClose}
+      />
+      <section
+        aria-label="Search stays"
+        className={`absolute inset-x-0 bottom-0 rounded-t-[20px] border-t border-mt-line bg-mt-bg p-5 pb-7 shadow-[0_-16px_48px_rgba(20,16,16,0.22)] transition-transform duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          open ? "translate-y-0" : "translate-y-full"
+        }`}
+      >
+        <div className="mb-4 flex items-center justify-between">
+          <div>
+            <p className="text-[10.5px] font-semibold tracking-[0.16em] text-mt-rose-ink uppercase">
+              Direct booking
+            </p>
+            <h2 className="font-heading text-xl font-medium text-mt-ink">
+              Find your stay
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close search"
+            className="flex size-9 items-center justify-center rounded-[10px] border border-mt-line bg-mt-surface text-mt-ink"
+          >
+            <X className="size-4" aria-hidden />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <p className="mb-1.5 block text-[11px] font-semibold tracking-[0.12em] text-mt-muted uppercase">
+              Property
+            </p>
+            <CustomSelect
+              value={propertyId}
+              onChange={setPropertyId}
+              options={propertyOptions}
+              ariaLabel="Select property"
+            />
+          </div>
+
+          <div className="flex items-center justify-between rounded-[12px] border border-mt-line bg-mt-surface px-4 py-3">
+            <div>
+              <p className="text-[13.5px] font-semibold text-mt-ink">Guests</p>
+              <p className="text-[12px] text-mt-muted">Adults &amp; children</p>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                aria-label="Decrease guests"
+                onClick={() => setGuests((g) => Math.max(1, g - 1))}
+                className="flex size-8 items-center justify-center rounded-full border border-mt-line text-mt-ink transition-colors hover:border-mt-ink"
+              >
+                <Minus className="size-3.5" aria-hidden />
+              </button>
+              <span className="min-w-5 text-center text-sm font-semibold text-mt-ink">
+                {guests}
+              </span>
+              <button
+                type="button"
+                aria-label="Increase guests"
+                onClick={() => setGuests((g) => Math.min(8, g + 1))}
+                className="flex size-8 items-center justify-center rounded-full border border-mt-line text-mt-ink transition-colors hover:border-mt-ink"
+              >
+                <Plus className="size-3.5" aria-hidden />
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="flex h-[42px] w-full items-center justify-center gap-2 rounded-[10px] bg-mt-burgundy text-[13.5px] font-semibold text-white transition-colors hover:bg-mt-burgundy-hover"
+          >
+            <Search className="size-4" aria-hidden />
+            <span>Search stays</span>
+          </button>
+        </form>
+      </section>
+    </div>,
+    document.body,
+  );
+}
