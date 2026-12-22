@@ -333,3 +333,13 @@
     color: var(--mt-muted);
   }
 }
+
+/* Restore familiar pointer cursor on all enabled interactive controls (Tailwind v4 sets button to default) */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  summary {
+    cursor: pointer;
+  }
+}
