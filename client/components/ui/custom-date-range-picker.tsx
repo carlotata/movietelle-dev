@@ -61,6 +61,14 @@ export function CustomDateRangePicker({
   const [open, setOpen] = useState(false);
   const [dropUp, setDropUp] = useState(false);
   const [selectingEnd, setSelectingEnd] = useState(false);
+  const [hoverDate, setHoverDate] = useState<string | null>(null);
+  const [dragAnchor, setDragAnchor] = useState<string | null>(null);
+
+  const isDraggingRef = useRef(false);
+  const dragAnchorRef = useRef<string | null>(null);
+  const dragMovedRef = useRef(false);
+  const hoverDateRef = useRef<string | null>(null);
+  const suppressNextClickRef = useRef(false);
 
   const initial = parseIsoDate(checkIn) ??
     parseIsoDate(min ?? "") ?? { year: 2026, month: 11 };
@@ -75,21 +83,49 @@ export function CustomDateRangePicker({
       if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
         setOpen(false);
         setSelectingEnd(false);
+        setHoverDate(null);
+        setDragAnchor(null);
+        isDraggingRef.current = false;
       }
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
         setSelectingEnd(false);
+        setHoverDate(null);
+        setDragAnchor(null);
+        isDraggingRef.current = false;
+      }
+    };
+    const onPointerUp = () => {
+      if (!isDraggingRef.current) return;
+      const anchor = dragAnchorRef.current;
+      const target = hoverDateRef.current;
+      const moved = dragMovedRef.current;
+      isDraggingRef.current = false;
+      dragAnchorRef.current = null;
+      dragMovedRef.current = false;
+      setDragAnchor(null);
+
+      if (moved && anchor && target && target !== anchor) {
+        const start = anchor < target ? anchor : target;
+        const end = anchor < target ? target : anchor;
+        suppressNextClickRef.current = true;
+        onChange({ checkIn: start, checkOut: end });
+        setSelectingEnd(false);
+        setHoverDate(null);
+        setOpen(false);
       }
     };
     document.addEventListener("mousedown", onOutside);
     document.addEventListener("keydown", onKey);
+    window.addEventListener("pointerup", onPointerUp);
     return () => {
       document.removeEventListener("mousedown", onOutside);
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerup", onPointerUp);
     };
-  }, [open]);
+  }, [open, onChange]);
 
   const cells = useMemo(() => {
     const firstDay = new Date(viewYear, viewMonth, 1).getDay();
@@ -104,9 +140,24 @@ export function CustomDateRangePicker({
     return list;
   }, [viewMonth, viewYear]);
 
+  // Compute effective preview range for drag or hover-to-end
+  let previewStart = checkIn;
+  let previewEnd = checkOut;
+  if (dragAnchor && hoverDate && hoverDate !== dragAnchor) {
+    previewStart = dragAnchor < hoverDate ? dragAnchor : hoverDate;
+    previewEnd = dragAnchor < hoverDate ? hoverDate : dragAnchor;
+  } else if (selectingEnd && checkIn && hoverDate && hoverDate > checkIn) {
+    previewStart = checkIn;
+    previewEnd = hoverDate;
+  }
+
   const nights =
     checkIn && checkOut && checkOut > checkIn
       ? nightsBetween(checkIn, checkOut)
+      : 0;
+  const previewNights =
+    previewStart && previewEnd && previewEnd > previewStart
+      ? nightsBetween(previewStart, previewEnd)
       : 0;
 
   function toggle() {
@@ -122,6 +173,8 @@ export function CustomDateRangePicker({
         setDropUp(spaceBelow < 360 && rect.top > spaceBelow);
       }
       setSelectingEnd(false);
+      setHoverDate(null);
+      setDragAnchor(null);
     }
     setOpen((prev) => !prev);
   }
@@ -144,14 +197,52 @@ export function CustomDateRangePicker({
     }
   }
 
+  function handleDayPointerDown(
+    e: React.PointerEvent<HTMLButtonElement>,
+    iso: string,
+    disabled: boolean,
+  ) {
+    if (disabled || e.pointerType !== "mouse" || e.button !== 0) return;
+    // If already waiting for second click in tap-start/tap-end mode and clicking a valid end date, let click handle it cleanly
+    if (selectingEnd && checkIn && iso > checkIn) return;
+    isDraggingRef.current = true;
+    dragAnchorRef.current = iso;
+    dragMovedRef.current = false;
+    hoverDateRef.current = iso;
+    setDragAnchor(iso);
+    setHoverDate(iso);
+    onChange({ checkIn: iso, checkOut: "" });
+    setSelectingEnd(true);
+    suppressNextClickRef.current = true;
+  }
+
+  function handleDayPointerEnter(iso: string, disabled: boolean) {
+    if (disabled) return;
+    hoverDateRef.current = iso;
+    setHoverDate(iso);
+    if (
+      isDraggingRef.current &&
+      dragAnchorRef.current &&
+      iso !== dragAnchorRef.current
+    ) {
+      dragMovedRef.current = true;
+    }
+  }
+
   function handleDayClick(iso: string) {
+    if (suppressNextClickRef.current) {
+      suppressNextClickRef.current = false;
+      return;
+    }
     if (!selectingEnd || !checkIn || iso <= checkIn) {
       onChange({ checkIn: iso, checkOut: "" });
       setSelectingEnd(true);
+      setHoverDate(null);
       return;
     }
     onChange({ checkIn, checkOut: iso });
     setSelectingEnd(false);
+    setHoverDate(null);
     setOpen(false);
   }
 
@@ -186,8 +277,14 @@ export function CustomDateRangePicker({
       {open ? (
         <div
           id={panelId}
+          onMouseLeave={() => {
+            if (!isDraggingRef.current) {
+              setHoverDate(null);
+              hoverDateRef.current = null;
+            }
+          }}
           className={cn(
-            "absolute left-0 z-50 w-[304px] max-w-[calc(100vw-32px)] rounded-[16px] border border-mt-line bg-mt-surface p-4 text-mt-ink shadow-[0_20px_50px_rgba(28,23,23,0.14)]",
+            "absolute left-0 z-50 w-[304px] max-w-[calc(100vw-32px)] rounded-[16px] border border-mt-line bg-mt-surface p-4 text-mt-ink shadow-[0_20px_50px_rgba(28,23,23,0.14)] select-none",
             dropUp ? "bottom-[calc(100%+8px)]" : "top-[calc(100%+8px)]",
           )}
         >
@@ -227,19 +324,25 @@ export function CustomDateRangePicker({
                 return <span key={cell.iso} className="h-[34px]" />;
               }
               const disabled = Boolean(min && cell.iso < min);
-              const isStart = cell.iso === checkIn;
-              const isEnd = cell.iso === checkOut;
+              const isStart = cell.iso === previewStart;
+              const isEnd = Boolean(previewEnd) && cell.iso === previewEnd;
               const isEdge = isStart || isEnd;
               const inRange =
-                Boolean(checkIn && checkOut) &&
-                cell.iso > checkIn &&
-                cell.iso < checkOut;
+                Boolean(previewStart && previewEnd) &&
+                cell.iso > previewStart &&
+                cell.iso < previewEnd;
 
               return (
                 <button
                   key={cell.iso}
                   type="button"
                   disabled={disabled}
+                  onPointerDown={(e) =>
+                    handleDayPointerDown(e, cell.iso, disabled)
+                  }
+                  onPointerEnter={() =>
+                    handleDayPointerEnter(cell.iso, disabled)
+                  }
                   onClick={() => handleDayClick(cell.iso)}
                   className={cn(
                     "flex h-[34px] w-full items-center justify-center text-[12.5px] font-medium transition-colors",
@@ -260,15 +363,15 @@ export function CustomDateRangePicker({
 
           <div className="mt-2.5 flex items-center justify-between border-t border-mt-line pt-2.5 text-[11.5px] text-mt-muted">
             <span>
-              {selectingEnd
+              {selectingEnd && !previewNights
                 ? "Select check-out date"
-                : nights > 0
-                  ? `${nights} ${nights === 1 ? "night" : "nights"} selected`
-                  : "Select check-in date"}
+                : previewNights > 0
+                  ? `${previewNights} ${previewNights === 1 ? "night" : "nights"} selected`
+                  : "Drag or tap check-in"}
             </span>
             <span className="font-medium text-mt-burgundy">
-              {nights > 0
-                ? `${formatShortDate(checkIn)} → ${formatShortDate(checkOut)}`
+              {previewNights > 0
+                ? `${formatShortDate(previewStart)} → ${formatShortDate(previewEnd)}`
                 : "Direct rates"}
             </span>
           </div>
