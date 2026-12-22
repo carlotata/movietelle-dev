@@ -1,7 +1,6 @@
 "use client";
 
 import { StaySearchBar } from "@/components/public/stay-search-bar";
-import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useToday } from "@/hooks/use-today";
 import { addDays } from "@/lib/dates";
@@ -103,11 +102,11 @@ export function MarketplaceExploreSearch({
       childrenCount={children}
       onChildrenChange={setChildren}
       extraField={
-        <Field
-          label="Max budget (PHP)"
+        <label
           htmlFor="explore-max-total"
-          className="lg:w-[140px] lg:shrink-0"
+          className="inline-flex items-center gap-2 text-[12px] text-mt-muted"
         >
+          <span>Max budget (PHP)</span>
           <Input
             id="explore-max-total"
             type="number"
@@ -116,9 +115,9 @@ export function MarketplaceExploreSearch({
             value={maxTotal}
             onChange={(event) => setMaxTotal(event.target.value)}
             placeholder="Any"
-            className="h-[42px] rounded-[10px] border-mt-line bg-mt-surface text-[13.5px] font-medium text-mt-ink"
+            className="h-8 w-28 rounded-[8px] border-mt-line bg-mt-surface px-2.5 text-[12.5px] font-medium text-mt-ink"
           />
-        </Field>
+        </label>
       }
       submitLabel="Search all hosts"
       error={error}

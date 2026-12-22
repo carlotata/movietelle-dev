@@ -97,7 +97,7 @@ export function MarketplaceHostsView() {
         }
       />
 
-      <div className="mt-10">
+      <div className="mt-6">
         <MarketplaceExploreSearch />
       </div>
 

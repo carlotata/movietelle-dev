@@ -99,7 +99,7 @@ export function PropertyListingView() {
         }
       />
 
-      <div className="mt-8 flex flex-col gap-3 rounded-card border border-line bg-surface p-4 shadow-subtle sm:flex-row sm:items-center">
+      <div className="mt-6 flex flex-col gap-3 rounded-card border border-line bg-surface p-4 shadow-subtle sm:flex-row sm:items-center">
         <SearchInput
           value={query}
           onChange={(event) => setQuery(event.target.value)}

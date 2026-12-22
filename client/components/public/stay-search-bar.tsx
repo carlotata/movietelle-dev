@@ -137,17 +137,16 @@ export function StaySearchBar({
             ariaLabel="Number of children"
           />
         </Field>
-        {extraField}
         <Button
           type="submit"
           variant="primary"
-          className="h-[42px] w-full rounded-[10px] px-5 text-[13.5px] font-semibold sm:col-span-2 lg:w-auto lg:shrink-0"
+          className="h-[42px] w-full rounded-[10px] px-5 text-[13.5px] font-semibold sm:col-span-2 lg:w-[168px] lg:shrink-0"
         >
           <Search className="size-4" aria-hidden />
           {submitLabel}
         </Button>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[12px] text-mt-muted">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-mt-line/60 pt-3 text-[12px] text-mt-muted">
         <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span className="flex items-center gap-1.5 font-medium text-mt-ink">
             <CalendarDays className="size-3.5 text-mt-burgundy" aria-hidden />
@@ -161,11 +160,14 @@ export function StaySearchBar({
             {summaryNote ? ` · ${summaryNote}` : ""}
           </span>
         </p>
-        {error ? (
-          <p role="alert" className="text-xs font-medium text-danger">
-            {error}
-          </p>
-        ) : null}
+        <div className="flex flex-wrap items-center gap-3">
+          {extraField}
+          {error ? (
+            <p role="alert" className="text-xs font-medium text-danger">
+              {error}
+            </p>
+          ) : null}
+        </div>
       </div>
     </form>
   );
