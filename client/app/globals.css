@@ -76,6 +76,20 @@
   --color-danger: var(--m-danger);
   --color-info: var(--m-info);
 
+  --color-mt-bg: var(--mt-bg);
+  --color-mt-bg-alt: var(--mt-bg-alt);
+  --color-mt-surface: var(--mt-surface);
+  --color-mt-ink: var(--mt-ink);
+  --color-mt-ink-deep: var(--mt-ink-deep);
+  --color-mt-muted: var(--mt-muted);
+  --color-mt-rose: var(--mt-rose);
+  --color-mt-rose-deep: var(--mt-rose-deep);
+  --color-mt-rose-soft: var(--mt-rose-soft);
+  --color-mt-rose-ink: var(--mt-rose-ink);
+  --color-mt-burgundy: var(--mt-burgundy);
+  --color-mt-burgundy-hover: var(--mt-burgundy-hover);
+  --color-mt-line: var(--mt-line);
+
   --font-sans: var(--mt-font-body);
   --font-heading: var(--mt-font-heading);
   --font-brand: var(--mt-font-brand);

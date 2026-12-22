@@ -1,12 +1,11 @@
+import { MarketplaceHostsView } from "@/components/public/marketplace-hosts-view";
 import type { Metadata } from "next";
-import { HostsDirectoryView } from "@/components/public/hosts-directory";
 
 export const metadata: Metadata = {
-  title: "Hosts",
-  description:
-    "Browse independent hosts and verified properties on MovieTelle.",
+  title: "Explore hosts",
+  description: "Browse independent hosts and book direct on MovieTelle.",
 };
 
-export default function ExploreHostsPage() {
-  return <HostsDirectoryView />;
+export default function ExplorePage() {
+  return <MarketplaceHostsView />;
 }

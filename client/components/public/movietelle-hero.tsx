@@ -195,7 +195,8 @@ export function MovietelleHero() {
       `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     if (checkin) params.set("checkIn", toYmd(checkin));
     if (checkout) params.set("checkOut", toYmd(checkout));
-    params.set("guests", String(totalGuests));
+    params.set("adults", String(adults));
+    params.set("children", String(childrenCount));
     router.push(`/search?${params.toString()}`);
   }
 

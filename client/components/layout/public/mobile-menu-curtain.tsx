@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import { usePublicHrefFromPath } from "@/hooks/use-public-href";
 import { cn } from "@/lib/cn";
 
 const MOBILE_NAV_ITEMS = [
@@ -11,30 +12,35 @@ const MOBILE_NAV_ITEMS = [
     label: "Rooms",
     meta: "Suites & live rates",
     matches: ["/search", "/book"],
+    scoped: true,
   },
   {
     href: "/properties",
     label: "Properties",
     meta: "Residences",
-    matches: ["/properties", "/for-guests"],
+    matches: ["/properties"],
+    scoped: true,
   },
   {
     href: "/check-in",
     label: "Self Check-in",
     meta: "Pre-arrival & PIN",
-    matches: ["/check-in", "/qr"],
+    matches: ["/check-in"],
+    scoped: false,
   },
   {
     href: "/check-out",
     label: "Express Check-out",
     meta: "Departure",
     matches: ["/check-out"],
+    scoped: false,
   },
   {
     href: "/become-a-host",
     label: "For Hosts",
     meta: "List your property",
     matches: ["/become-a-host", "/explore"],
+    scoped: false,
   },
 ] as const;
 
@@ -80,6 +86,7 @@ export function MobileMenuCurtain({
     () => true,
     () => false,
   );
+  const publicHref = usePublicHrefFromPath();
 
   if (!mounted) return null;
 
@@ -94,10 +101,13 @@ export function MobileMenuCurtain({
         <nav aria-label="Mobile navigation" className="mt-fm-list w-full">
           {MOBILE_NAV_ITEMS.map((item) => {
             const active = isItemActive(pathname, item.matches);
+            const resolvedHref = item.scoped
+              ? publicHref(item.href)
+              : item.href;
             return (
               <Link
                 key={item.href}
-                href={item.href}
+                href={resolvedHref}
                 onClick={onClose}
                 className={cn("mt-fm-link", active && "is-current")}
               >
@@ -121,7 +131,7 @@ export function MobileMenuCurtain({
 
       <div className="mt-fm-foot">
         <Link
-          href="/search"
+          href={publicHref("/search")}
           onClick={onClose}
           className="btn-primary"
           style={{ width: "100%" }}

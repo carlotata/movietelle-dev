@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useAppData } from "@/components/providers/app-data-provider";
+import { usePublicHrefFromPath } from "@/hooks/use-public-href";
 import { cn } from "@/lib/cn";
 import { MobileMenuCurtain } from "./mobile-menu-curtain";
 
@@ -45,7 +46,7 @@ const NAV_PREVIEWS: Record<PreviewKey, NavPreview> = {
     href: "/properties",
     links: [
       { label: "All properties", href: "/properties" },
-      { label: "For Guests", href: "/for-guests" },
+      { label: "Explore hosts", href: "/explore" },
     ],
     image: "/images/movietelle/exterior.jpg",
   },
@@ -142,8 +143,25 @@ function PublicHeaderInner({
   reserveSpace?: boolean;
 }) {
   const pathname = usePathname();
+  const publicHref = usePublicHrefFromPath();
   const { data, ready } = useAppData();
   const isHome = pathname === "/";
+
+  const resolveHref = useCallback(
+    (href: string) => {
+      if (
+        href === "/" ||
+        href.startsWith("/explore") ||
+        href.startsWith("/become-a-host") ||
+        href.startsWith("/check-in") ||
+        href.startsWith("/check-out")
+      ) {
+        return href;
+      }
+      return publicHref(href);
+    },
+    [publicHref],
+  );
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hoveredPreview, setHoveredPreview] = useState<PreviewKey | null>(null);
@@ -259,7 +277,7 @@ function PublicHeaderInner({
 
               <nav className="nav-links" aria-label="Public site">
                 <Link
-                  href="/search"
+                  href={resolveHref("/search")}
                   onMouseEnter={() => setHoveredPreview("Rooms")}
                   onClick={() => setHoveredPreview(null)}
                   className={cn(
@@ -273,13 +291,12 @@ function PublicHeaderInner({
                   <ChevronSvg />
                 </Link>
                 <Link
-                  href="/properties"
+                  href={resolveHref("/properties")}
                   onMouseEnter={() => setHoveredPreview("Properties")}
                   onClick={() => setHoveredPreview(null)}
                   className={cn(
                     "nav-item",
-                    matchesRoute(pathname, ["/properties", "/for-guests"]) &&
-                      "is-current",
+                    matchesRoute(pathname, ["/properties"]) && "is-current",
                     hoveredPreview === "Properties" && "is-hovered",
                   )}
                 >
@@ -292,11 +309,8 @@ function PublicHeaderInner({
                   onClick={() => setHoveredPreview(null)}
                   className={cn(
                     "nav-item",
-                    matchesRoute(pathname, [
-                      "/check-in",
-                      "/check-out",
-                      "/qr",
-                    ]) && "is-current",
+                    matchesRoute(pathname, ["/check-in", "/check-out"]) &&
+                      "is-current",
                     hoveredPreview === "Check-in" && "is-hovered",
                   )}
                 >
@@ -320,7 +334,7 @@ function PublicHeaderInner({
               </nav>
 
               <Link
-                href="/search"
+                href={resolveHref("/search")}
                 onClick={() => setHoveredPreview(null)}
                 className="nav-cta"
               >
@@ -367,7 +381,7 @@ function PublicHeaderInner({
                           liveRooms.map((rt) => (
                             <Link
                               key={rt.id}
-                              href={`/book/${rt.id}`}
+                              href={resolveHref(`/book/${rt.id}`)}
                               onClick={() => setHoveredPreview(null)}
                               className="inline-flex items-center gap-1.5 rounded-full border border-current/15 px-2.5 py-1 text-[11px] font-medium transition-colors hover:border-current/40"
                             >
@@ -394,7 +408,7 @@ function PublicHeaderInner({
                           liveProperties.map((prop) => (
                             <Link
                               key={prop.id}
-                              href={`/properties/${prop.slug}`}
+                              href={resolveHref(`/properties/${prop.slug}`)}
                               onClick={() => setHoveredPreview(null)}
                               className="inline-flex items-center gap-1.5 rounded-full border border-current/15 px-2.5 py-1 text-[11px] font-medium transition-colors hover:border-current/40"
                             >
@@ -414,7 +428,7 @@ function PublicHeaderInner({
                         (item) => (
                           <Link
                             key={item.href}
-                            href={item.href}
+                            href={resolveHref(item.href)}
                             onClick={
                               item.href === "/"
                                 ? handleHomeClick
@@ -442,7 +456,7 @@ function PublicHeaderInner({
                     </div>
                   </div>
                   <Link
-                    href={preview?.href ?? "/search"}
+                    href={resolveHref(preview?.href ?? "/search")}
                     onClick={() => setHoveredPreview(null)}
                     className="preview-thumb relative"
                   >

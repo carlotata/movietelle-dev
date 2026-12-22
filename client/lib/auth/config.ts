@@ -17,8 +17,6 @@ export const neonAuthPublicRoutes = [
   "/explore",
   "/explore/search",
   "/become-a-host",
-  "/for-guests",
-  "/staff",
   "/hosts",
   "/properties",
   "/book",
@@ -26,5 +24,4 @@ export const neonAuthPublicRoutes = [
   "/search",
   "/check-in",
   "/check-out",
-  "/qr",
 ] as const;

@@ -49,7 +49,8 @@ export function MobileSearchSheet({
     event.preventDefault();
     const params = new URLSearchParams();
     if (propertyId !== "all") params.set("property", propertyId);
-    params.set("guests", String(guests));
+    params.set("adults", String(guests));
+    params.set("children", "0");
     onClose();
     router.push(`/search?${params.toString()}`);
   }

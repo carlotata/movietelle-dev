@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useRouteHostSlug } from "@/hooks/use-public-href";
+import { hostDeskHref } from "@/lib/host-desk-path";
 import { FooterYear } from "./footer-year";
 
 function formatCebuTime(): string {
@@ -21,6 +23,7 @@ function formatCebuTime(): string {
 
 export function PublicFooter() {
   const [cebuClock, setCebuClock] = useState("--:-- PHT");
+  const hostSlug = useRouteHostSlug();
 
   useEffect(() => {
     const update = () => setCebuClock(formatCebuTime());
@@ -194,13 +197,13 @@ export function PublicFooter() {
                   <Link href="/properties">All properties</Link>
                 </li>
                 <li>
+                  <Link href="/explore">Explore hosts</Link>
+                </li>
+                <li>
                   <Link href="/check-in">Self check-in</Link>
                 </li>
                 <li>
                   <Link href="/check-out">Express check-out</Link>
-                </li>
-                <li>
-                  <Link href="/for-guests">Guest guide</Link>
                 </li>
                 <li>
                   <Link href="/#direct-faqs">Booking FAQs</Link>
@@ -215,10 +218,12 @@ export function PublicFooter() {
                   <Link href="/become-a-host">List your property</Link>
                 </li>
                 <li>
-                  <Link href="/explore">Host portfolios</Link>
+                  <Link href="/explore/search">Marketplace search</Link>
                 </li>
                 <li>
-                  <Link href="/staff">Staff arrivals desk</Link>
+                  <Link href={hostDeskHref(hostSlug, "dashboard")}>
+                    Staff dashboard
+                  </Link>
                 </li>
               </ul>
             </div>
