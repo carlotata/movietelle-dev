@@ -5,7 +5,6 @@ import {
   PublicActionLink,
   PublicPageHeading,
 } from "@/components/layout/public/public-page-heading";
-import { PublicHeaderSearch } from "@/components/layout/public/public-header-search";
 import { FeaturedProperties } from "@/components/public/featured-properties";
 import { HostRating } from "@/components/public/host-rating";
 import { HostReviewsPanel } from "@/components/public/host-reviews-panel";
@@ -91,16 +90,10 @@ export function HostStorefront({ slug: slugProp }: { slug?: string }) {
           backHref="/explore"
           backLabel="Back to marketplace"
           actions={
-            <>
-              <PublicHeaderSearch
-                mode="availability"
-                placeholder="Search host stays…"
-              />
-              <PublicActionLink
-                href={publicHref("/properties")}
-                label="All properties"
-              />
-            </>
+            <PublicActionLink
+              href={publicHref("/properties")}
+              label="All properties"
+            />
           }
         />
 

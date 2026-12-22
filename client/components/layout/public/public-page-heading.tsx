@@ -90,11 +90,11 @@ export function PublicPageHeading({
         className,
       )}
     >
-      <div className="max-w-2xl">
+      <div className="max-w-3xl">
         {breadcrumbs && breadcrumbs.length > 0 ? (
           <Breadcrumbs items={breadcrumbs} tone="editorial" />
         ) : eyebrow ? (
-          <p className="text-[11px] font-semibold tracking-[0.16em] text-mt-rose-ink uppercase">
+          <p className="min-h-[18px] text-[11px] leading-[18px] font-semibold tracking-[0.16em] text-mt-rose-ink uppercase">
             {eyebrow}
           </p>
         ) : null}

@@ -26,7 +26,7 @@ export function Breadcrumbs({
       className={cn(
         "flex flex-wrap items-center gap-1.5 leading-none",
         isEditorial
-          ? "text-[11px] font-semibold tracking-[0.16em] text-mt-rose-ink/75 uppercase"
+          ? "min-h-[18px] text-[11px] leading-[18px] font-semibold tracking-[0.16em] text-mt-rose-ink/75 uppercase"
           : "mb-4 text-[12px] text-muted",
         className,
       )}

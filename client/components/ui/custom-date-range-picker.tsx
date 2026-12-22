@@ -60,7 +60,9 @@ export function CustomDateRangePicker({
 }) {
   const [open, setOpen] = useState(false);
   const [dropUp, setDropUp] = useState(false);
-  const [selectingEnd, setSelectingEnd] = useState(false);
+  const [alignRight, setAlignRight] = useState(false);
+  const [draftStart, setDraftStart] = useState<string | null>(null);
+  const [draftEnd, setDraftEnd] = useState<string | null>(null);
   const [hoverDate, setHoverDate] = useState<string | null>(null);
   const [dragAnchor, setDragAnchor] = useState<string | null>(null);
 
@@ -82,7 +84,8 @@ export function CustomDateRangePicker({
     const onOutside = (e: MouseEvent) => {
       if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
         setOpen(false);
-        setSelectingEnd(false);
+        setDraftStart(null);
+        setDraftEnd(null);
         setHoverDate(null);
         setDragAnchor(null);
         isDraggingRef.current = false;
@@ -91,7 +94,8 @@ export function CustomDateRangePicker({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
-        setSelectingEnd(false);
+        setDraftStart(null);
+        setDraftEnd(null);
         setHoverDate(null);
         setDragAnchor(null);
         isDraggingRef.current = false;
@@ -111,19 +115,31 @@ export function CustomDateRangePicker({
         const start = anchor < target ? anchor : target;
         const end = anchor < target ? target : anchor;
         suppressNextClickRef.current = true;
-        onChange({ checkIn: start, checkOut: end });
-        setSelectingEnd(false);
+        setDraftStart(start);
+        setDraftEnd(end);
         setHoverDate(null);
-        setOpen(false);
       }
     };
+    const updatePosition = () => {
+      if (!rootRef.current) return;
+      const rect = rootRef.current.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const spaceAbove = rect.top;
+      setDropUp(spaceBelow < 380 && spaceAbove > spaceBelow);
+      setAlignRight(rect.left + 304 > window.innerWidth - 16);
+    };
+    updatePosition();
     document.addEventListener("mousedown", onOutside);
     document.addEventListener("keydown", onKey);
     window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("resize", updatePosition, { passive: true });
+    window.addEventListener("scroll", updatePosition, { passive: true });
     return () => {
       document.removeEventListener("mousedown", onOutside);
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition);
     };
   }, [open, onChange]);
 
@@ -140,14 +156,14 @@ export function CustomDateRangePicker({
     return list;
   }, [viewMonth, viewYear]);
 
-  // Compute effective preview range for drag or hover-to-end
-  let previewStart = checkIn;
-  let previewEnd = checkOut;
+  // Compute effective preview range (starts with no tiles selected on open)
+  let previewStart = draftStart ?? "";
+  let previewEnd = draftEnd ?? "";
   if (dragAnchor && hoverDate && hoverDate !== dragAnchor) {
     previewStart = dragAnchor < hoverDate ? dragAnchor : hoverDate;
     previewEnd = dragAnchor < hoverDate ? hoverDate : dragAnchor;
-  } else if (selectingEnd && checkIn && hoverDate && hoverDate > checkIn) {
-    previewStart = checkIn;
+  } else if (draftStart && !draftEnd && hoverDate && hoverDate > draftStart) {
+    previewStart = draftStart;
     previewEnd = hoverDate;
   }
 
@@ -170,9 +186,12 @@ export function CustomDateRangePicker({
       if (rootRef.current) {
         const rect = rootRef.current.getBoundingClientRect();
         const spaceBelow = window.innerHeight - rect.bottom;
-        setDropUp(spaceBelow < 360 && rect.top > spaceBelow);
+        const spaceAbove = rect.top;
+        setDropUp(spaceBelow < 380 && spaceAbove > spaceBelow);
+        setAlignRight(rect.left + 304 > window.innerWidth - 16);
       }
-      setSelectingEnd(false);
+      setDraftStart(null);
+      setDraftEnd(null);
       setHoverDate(null);
       setDragAnchor(null);
     }
@@ -203,16 +222,15 @@ export function CustomDateRangePicker({
     disabled: boolean,
   ) {
     if (disabled || e.pointerType !== "mouse" || e.button !== 0) return;
-    // If already waiting for second click in tap-start/tap-end mode and clicking a valid end date, let click handle it cleanly
-    if (selectingEnd && checkIn && iso > checkIn) return;
+    if (draftStart && !draftEnd && iso > draftStart) return;
     isDraggingRef.current = true;
     dragAnchorRef.current = iso;
     dragMovedRef.current = false;
     hoverDateRef.current = iso;
     setDragAnchor(iso);
     setHoverDate(iso);
-    onChange({ checkIn: iso, checkOut: "" });
-    setSelectingEnd(true);
+    setDraftStart(iso);
+    setDraftEnd(null);
     suppressNextClickRef.current = true;
   }
 
@@ -234,16 +252,14 @@ export function CustomDateRangePicker({
       suppressNextClickRef.current = false;
       return;
     }
-    if (!selectingEnd || !checkIn || iso <= checkIn) {
-      onChange({ checkIn: iso, checkOut: "" });
-      setSelectingEnd(true);
-      setHoverDate(null);
+    if (!draftStart || (draftStart && draftEnd) || iso <= draftStart) {
+      setDraftStart(iso);
+      setDraftEnd(null);
+      setHoverDate(iso);
       return;
     }
-    onChange({ checkIn, checkOut: iso });
-    setSelectingEnd(false);
+    setDraftEnd(iso);
     setHoverDate(null);
-    setOpen(false);
   }
 
   return (
@@ -284,7 +300,8 @@ export function CustomDateRangePicker({
             }
           }}
           className={cn(
-            "absolute left-0 z-50 w-[304px] max-w-[calc(100vw-32px)] rounded-[16px] border border-mt-line bg-mt-surface p-4 text-mt-ink shadow-[0_20px_50px_rgba(28,23,23,0.14)] select-none",
+            "absolute z-50 max-h-[min(80dvh,420px)] w-[304px] max-w-[calc(100vw-24px)] overflow-y-auto rounded-[16px] border border-mt-line bg-mt-surface p-4 text-mt-ink shadow-[0_20px_50px_rgba(28,23,23,0.14)] select-none",
+            alignRight ? "right-0" : "left-0",
             dropUp ? "bottom-[calc(100%+8px)]" : "top-[calc(100%+8px)]",
           )}
         >
@@ -363,17 +380,25 @@ export function CustomDateRangePicker({
 
           <div className="mt-2.5 flex items-center justify-between border-t border-mt-line pt-2.5 text-[11.5px] text-mt-muted">
             <span>
-              {selectingEnd && !previewNights
-                ? "Select check-out date"
+              {draftStart && !draftEnd
+                ? "Pick check-out date"
                 : previewNights > 0
-                  ? `${previewNights} ${previewNights === 1 ? "night" : "nights"} selected`
-                  : "Drag or tap check-in"}
+                  ? `${previewNights} ${previewNights === 1 ? "night" : "nights"} · ${formatShortDate(previewStart)} → ${formatShortDate(previewEnd)}`
+                  : "Pick or drag check-in"}
             </span>
-            <span className="font-medium text-mt-burgundy">
-              {previewNights > 0
-                ? `${formatShortDate(previewStart)} → ${formatShortDate(previewEnd)}`
-                : "Direct rates"}
-            </span>
+            <button
+              type="button"
+              disabled={!draftStart || !draftEnd}
+              onClick={() => {
+                if (draftStart && draftEnd) {
+                  onChange({ checkIn: draftStart, checkOut: draftEnd });
+                  setOpen(false);
+                }
+              }}
+              className="cursor-pointer rounded-full bg-mt-burgundy px-3 py-1 text-[11px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Save
+            </button>
           </div>
         </div>
       ) : null}

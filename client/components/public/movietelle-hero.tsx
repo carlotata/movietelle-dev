@@ -61,7 +61,15 @@ export function MovietelleHero() {
   const [checkout, setCheckout] = useState(() => new Date(2026, 11, 25));
   const [calYear, setCalYear] = useState(2026);
   const [calMonth, setCalMonth] = useState(11);
-  const [pickingCheckout, setPickingCheckout] = useState(false);
+  const [draftStart, setDraftStart] = useState<Date | null>(null);
+  const [draftEnd, setDraftEnd] = useState<Date | null>(null);
+  const [dragAnchor, setDragAnchor] = useState<Date | null>(null);
+  const [hoverDate, setHoverDate] = useState<Date | null>(null);
+  const isDraggingRef = useRef(false);
+  const dragAnchorRef = useRef<Date | null>(null);
+  const dragMovedRef = useRef(false);
+  const hoverDateRef = useRef<Date | null>(null);
+  const suppressNextClickRef = useRef(false);
   const [adults, setAdults] = useState(2);
   const [childrenCount, setChildrenCount] = useState(0);
 
@@ -110,11 +118,32 @@ export function MovietelleHero() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpenField(null);
     };
+    const onPointerUp = () => {
+      if (!isDraggingRef.current) return;
+      const anchor = dragAnchorRef.current;
+      const target = hoverDateRef.current;
+      const moved = dragMovedRef.current;
+      isDraggingRef.current = false;
+      dragAnchorRef.current = null;
+      dragMovedRef.current = false;
+      setDragAnchor(null);
+      setHoverDate(null);
+
+      if (moved && anchor && target && !sameDay(anchor, target)) {
+        const start = anchor < target ? anchor : target;
+        const end = anchor < target ? target : anchor;
+        suppressNextClickRef.current = true;
+        setDraftStart(start);
+        setDraftEnd(end);
+      }
+    };
     document.addEventListener("mousedown", onOutside);
     document.addEventListener("keydown", onKey);
+    window.addEventListener("pointerup", onPointerUp);
     return () => {
       document.removeEventListener("mousedown", onOutside);
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerup", onPointerUp);
     };
   }, [openField]);
 
@@ -125,6 +154,31 @@ export function MovietelleHero() {
     1,
     Math.round((checkout.getTime() - checkin.getTime()) / 86400000),
   );
+
+  const previewStart =
+    dragAnchor && hoverDate && !sameDay(dragAnchor, hoverDate)
+      ? dragAnchor < hoverDate
+        ? dragAnchor
+        : hoverDate
+      : draftStart;
+  const previewEnd =
+    dragAnchor && hoverDate && !sameDay(dragAnchor, hoverDate)
+      ? dragAnchor < hoverDate
+        ? hoverDate
+        : dragAnchor
+      : draftStart && !draftEnd && hoverDate && hoverDate > draftStart
+        ? hoverDate
+        : draftEnd;
+
+  const previewNights =
+    previewStart && previewEnd && previewEnd > previewStart
+      ? Math.max(
+          1,
+          Math.round(
+            (previewEnd.getTime() - previewStart.getTime()) / 86400000,
+          ),
+        )
+      : 0;
 
   const calendarCells = useMemo(() => {
     const first = new Date(calYear, calMonth, 1);
@@ -139,8 +193,11 @@ export function MovietelleHero() {
         dayNum,
         date: cur,
         disabled: cur < minDate,
-        isEdge: sameDay(cur, checkin) || sameDay(cur, checkout),
-        inRange: cur > checkin && cur < checkout,
+        isEdge: sameDay(cur, previewStart) || sameDay(cur, previewEnd),
+        inRange:
+          Boolean(previewStart && previewEnd) &&
+          cur > previewStart! &&
+          cur < previewEnd!,
       };
     });
     return {
@@ -151,19 +208,56 @@ export function MovietelleHero() {
       blanks,
       days,
     };
-  }, [calYear, calMonth, checkin, checkout]);
+  }, [calYear, calMonth, previewStart, previewEnd]);
+
+  function openDatesCalendar() {
+    setOpenField((f) => {
+      if (f === "checkin") return null;
+      setDraftStart(null);
+      setDraftEnd(null);
+      setHoverDate(null);
+      setDragAnchor(null);
+      return "checkin";
+    });
+  }
+
+  function handleDayPointerDown(
+    e: React.PointerEvent<HTMLButtonElement>,
+    picked: Date,
+    disabled: boolean,
+  ) {
+    if (disabled || e.button !== 0) return;
+    isDraggingRef.current = true;
+    dragAnchorRef.current = picked;
+    dragMovedRef.current = false;
+    hoverDateRef.current = picked;
+    setDragAnchor(picked);
+    setHoverDate(picked);
+  }
+
+  function handleDayPointerEnter(picked: Date, disabled: boolean) {
+    if (disabled) return;
+    hoverDateRef.current = picked;
+    setHoverDate(picked);
+    if (
+      isDraggingRef.current &&
+      dragAnchorRef.current &&
+      !sameDay(picked, dragAnchorRef.current)
+    ) {
+      dragMovedRef.current = true;
+    }
+  }
 
   function handleDayPick(picked: Date) {
-    if (!pickingCheckout || picked <= checkin) {
-      setCheckin(picked);
-      setCheckout(
-        new Date(picked.getFullYear(), picked.getMonth(), picked.getDate() + 2),
-      );
-      setPickingCheckout(true);
+    if (suppressNextClickRef.current) {
+      suppressNextClickRef.current = false;
+      return;
+    }
+    if (!draftStart || (draftStart && draftEnd) || picked <= draftStart) {
+      setDraftStart(picked);
+      setDraftEnd(null);
     } else {
-      setCheckout(picked);
-      setPickingCheckout(false);
-      setOpenField(null);
+      setDraftEnd(picked);
     }
   }
 
@@ -410,22 +504,36 @@ export function MovietelleHero() {
               </div>
             </div>
 
-            {/* Custom Check-in Calendar Trigger */}
+            {/* Unified Check-in → Check-out Stay Dates Trigger */}
             <div
               id="dockFieldCheckin"
-              className={cn("dock-field", openField === "checkin" && "is-open")}
+              className={cn(
+                "dock-field sm:col-span-2",
+                openField === "checkin" && "is-open",
+              )}
             >
-              <span className="dock-label">Check-in</span>
+              <span className="dock-label">Check-in &rarr; Check-out</span>
               <button
                 id="dockCheckinTrigger"
                 type="button"
                 className="dock-trigger"
+                aria-label="Select check-in and check-out dates"
                 aria-expanded={openField === "checkin"}
-                onClick={() =>
-                  setOpenField((f) => (f === "checkin" ? null : "checkin"))
-                }
+                onClick={openDatesCalendar}
               >
-                <span id="dockCheckinVal">{fmtShortDate(checkin)}</span>
+                <span
+                  id="dockCheckinVal"
+                  className="flex items-center gap-2 truncate"
+                >
+                  <span>{fmtShortDate(checkin)}</span>
+                  <span className="text-mt-muted" aria-hidden="true">
+                    &rarr;
+                  </span>
+                  <span id="dockCheckoutVal">{fmtShortDate(checkout)}</span>
+                  <span className="rounded-full bg-mt-rose-soft px-2 py-0.5 text-[11px] font-semibold text-mt-burgundy">
+                    {nights}n
+                  </span>
+                </span>
                 <svg
                   className="dock-trigger-chevron"
                   width="14"
@@ -446,8 +554,14 @@ export function MovietelleHero() {
               </button>
               <div
                 id="dockCalendarPopover"
-                className="dock-popover cal-popover"
+                className="dock-popover cal-popover select-none"
                 aria-label="Select stay dates"
+                onMouseLeave={() => {
+                  if (!isDraggingRef.current) {
+                    setHoverDate(null);
+                    hoverDateRef.current = null;
+                  }
+                }}
               >
                 <div className="cal-head">
                   <button
@@ -491,10 +605,21 @@ export function MovietelleHero() {
                       type="button"
                       disabled={d.disabled}
                       className={cn(
-                        "cal-day-btn",
-                        d.isEdge && "is-edge",
-                        d.inRange && "is-in-range",
+                        "flex h-[34px] w-full items-center justify-center text-[12.5px] font-medium transition-colors",
+                        d.isEdge
+                          ? "cursor-pointer rounded-[8px] bg-mt-burgundy font-semibold text-white"
+                          : d.inRange
+                            ? "cursor-pointer rounded-[4px] bg-mt-burgundy/10 font-medium text-mt-burgundy"
+                            : d.disabled
+                              ? "cursor-default rounded-[8px] text-mt-ink opacity-30"
+                              : "cursor-pointer rounded-[8px] text-mt-ink hover:bg-mt-bg-alt",
                       )}
+                      onPointerDown={(e) =>
+                        handleDayPointerDown(e, d.date, d.disabled)
+                      }
+                      onPointerEnter={() =>
+                        handleDayPointerEnter(d.date, d.disabled)
+                      }
                       onClick={() => handleDayPick(d.date)}
                     >
                       {d.dayNum}
@@ -503,44 +628,28 @@ export function MovietelleHero() {
                 </div>
                 <div className="cal-foot-hint">
                   <span id="calRangeSummary">
-                    {nights} {nights === 1 ? "night" : "nights"} selected
+                    {draftStart && !draftEnd
+                      ? "Pick check-out date"
+                      : previewNights > 0
+                        ? `${previewNights} ${previewNights === 1 ? "night" : "nights"} selected`
+                        : "Pick or drag check-in"}
                   </span>
-                  <span>Direct rates</span>
+                  <button
+                    type="button"
+                    disabled={!draftStart || !draftEnd}
+                    onClick={() => {
+                      if (draftStart && draftEnd) {
+                        setCheckin(draftStart);
+                        setCheckout(draftEnd);
+                        setOpenField(null);
+                      }
+                    }}
+                    className="cursor-pointer rounded-full bg-mt-burgundy px-3 py-1 text-[11px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    Save
+                  </button>
                 </div>
               </div>
-            </div>
-
-            {/* Custom Check-out Trigger (opens same calendar popover) */}
-            <div id="dockFieldCheckout" className="dock-field">
-              <span className="dock-label">Check-out</span>
-              <button
-                id="dockCheckoutTrigger"
-                type="button"
-                className="dock-trigger"
-                aria-expanded={openField === "checkin"}
-                onClick={() =>
-                  setOpenField((f) => (f === "checkin" ? null : "checkin"))
-                }
-              >
-                <span id="dockCheckoutVal">{fmtShortDate(checkout)}</span>
-                <svg
-                  className="dock-trigger-chevron"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect width="18" height="18" x="3" y="4" rx="2" />
-                  <path d="M16 2v4" />
-                  <path d="M8 2v4" />
-                  <path d="M3 10h18" />
-                </svg>
-              </button>
             </div>
 
             {/* Custom Guests Stepper Dropdown */}

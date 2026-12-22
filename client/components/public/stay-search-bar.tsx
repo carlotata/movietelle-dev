@@ -3,10 +3,9 @@
 import { Button } from "@/components/ui/button";
 import { CustomDateRangePicker } from "@/components/ui/custom-date-range-picker";
 import { CustomSelect } from "@/components/ui/custom-select";
-import { Field } from "@/components/ui/field";
 import { cn } from "@/lib/cn";
 import { nightsBetween } from "@/lib/dates";
-import { CalendarDays, Search, Users } from "lucide-react";
+import { CalendarDays, SlidersHorizontal, Users } from "lucide-react";
 
 const ADULT_OPTIONS = [1, 2, 3, 4, 5, 6].map((count) => ({
   value: String(count),
@@ -79,29 +78,31 @@ export function StaySearchBar({
       onSubmit={onSubmit}
       noValidate
       aria-label={ariaLabel}
-      className={cn(
-        "grid gap-3",
-        variant === "hero" &&
-          "rounded-[16px] border border-mt-line bg-mt-surface p-4 shadow-raised sm:p-5",
-        variant === "card" &&
-          "rounded-[16px] border border-mt-line bg-mt-surface p-4 shadow-[0_10px_30px_rgba(28,23,23,0.05)] sm:p-5",
-        className,
-      )}
+      className={cn("grid gap-2.5", className)}
     >
-      <div className="grid gap-3 sm:grid-cols-2 lg:flex lg:items-end">
-        <Field
-          label={whereLabel}
-          htmlFor={whereHtmlFor}
-          className="lg:min-w-0 lg:flex-[1.15]"
-        >
+      <div
+        className={cn(
+          "grid gap-3 rounded-[12px] border border-mt-line bg-mt-surface p-3.5 sm:grid-cols-2 lg:flex lg:items-end lg:gap-3",
+          variant === "hero" && "shadow-raised",
+        )}
+      >
+        <div className="min-w-0 lg:flex-[1.2]">
+          <label
+            htmlFor={whereHtmlFor}
+            className="mb-1 block text-[11px] font-medium text-mt-muted"
+          >
+            {whereLabel}
+          </label>
           {whereField}
-        </Field>
-        <Field
-          label="Stay dates"
-          htmlFor={`${idPrefix}-stay-dates`}
-          required={datesRequired}
-          className="lg:min-w-0 lg:flex-[1.35]"
-        >
+        </div>
+
+        <div className="min-w-0 lg:flex-[1.35]">
+          <label
+            htmlFor={`${idPrefix}-stay-dates`}
+            className="mb-1 block text-[11px] font-medium text-mt-muted"
+          >
+            Stay dates{datesRequired ? " *" : ""}
+          </label>
           <CustomDateRangePicker
             id={`${idPrefix}-stay-dates`}
             checkIn={checkIn}
@@ -110,43 +111,54 @@ export function StaySearchBar({
             onChange={onDatesChange}
             ariaLabel="Select check-in and check-out dates"
           />
-        </Field>
-        <Field
-          label="Adults"
-          htmlFor={`${idPrefix}-adults`}
-          className="lg:w-[132px] lg:shrink-0"
-        >
-          <CustomSelect
-            id={`${idPrefix}-adults`}
-            value={String(adults)}
-            onChange={(next) => onAdultsChange(Number(next))}
-            options={ADULT_OPTIONS}
-            ariaLabel="Number of adults"
-          />
-        </Field>
-        <Field
-          label="Children"
-          htmlFor={`${idPrefix}-children`}
-          className="lg:w-[138px] lg:shrink-0"
-        >
-          <CustomSelect
-            id={`${idPrefix}-children`}
-            value={String(childrenCount)}
-            onChange={(next) => onChildrenChange(Number(next))}
-            options={CHILD_OPTIONS}
-            ariaLabel="Number of children"
-          />
-        </Field>
-        <Button
-          type="submit"
-          variant="primary"
-          className="h-[42px] w-full rounded-[10px] px-5 text-[13.5px] font-semibold sm:col-span-2 lg:w-[168px] lg:shrink-0"
-        >
-          <Search className="size-4" aria-hidden />
-          {submitLabel}
-        </Button>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2.5 sm:col-span-2 lg:col-span-1 lg:flex lg:shrink-0 lg:items-end lg:gap-2.5">
+          <div className="lg:w-[120px]">
+            <label
+              htmlFor={`${idPrefix}-adults`}
+              className="mb-1 block text-[11px] font-medium text-mt-muted"
+            >
+              Adults
+            </label>
+            <CustomSelect
+              id={`${idPrefix}-adults`}
+              value={String(adults)}
+              onChange={(next) => onAdultsChange(Number(next))}
+              options={ADULT_OPTIONS}
+              ariaLabel="Number of adults"
+            />
+          </div>
+          <div className="lg:w-[126px]">
+            <label
+              htmlFor={`${idPrefix}-children`}
+              className="mb-1 block text-[11px] font-medium text-mt-muted"
+            >
+              Children
+            </label>
+            <CustomSelect
+              id={`${idPrefix}-children`}
+              value={String(childrenCount)}
+              onChange={(next) => onChildrenChange(Number(next))}
+              options={CHILD_OPTIONS}
+              ariaLabel="Number of children"
+            />
+          </div>
+        </div>
+
+        <div className="sm:col-span-2 lg:col-span-1 lg:shrink-0">
+          <Button
+            type="submit"
+            variant="primary"
+            className="h-[42px] w-full rounded-[10px] px-5 text-[13.5px] font-semibold lg:w-auto lg:min-w-[136px]"
+          >
+            <SlidersHorizontal className="size-3.5" aria-hidden />
+            {submitLabel}
+          </Button>
+        </div>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-mt-line/60 pt-3 text-[12px] text-mt-muted">
+
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-2 text-[12px] text-mt-muted">
         <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span className="flex items-center gap-1.5 font-medium text-mt-ink">
             <CalendarDays className="size-3.5 text-mt-burgundy" aria-hidden />

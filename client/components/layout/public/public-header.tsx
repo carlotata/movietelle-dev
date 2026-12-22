@@ -26,31 +26,22 @@ interface NavPreview {
 const NAV_PREVIEWS: Record<PreviewKey, NavPreview> = {
   Properties: {
     kicker: "Properties",
-    headline: "Self-check-in residences",
-    description:
-      "Browse available residences with live room inventory, smart-lock entry, and direct booking.",
+    headline: "Find your kind of stay",
+    description: "Compare locations, room types, and nightly rates.",
     href: "/properties",
-    links: [
-      { label: "All properties", href: "/properties" },
-      { label: "Search availability", href: "/search" },
-    ],
+    links: [{ label: "Properties", href: "/properties" }],
   },
   Rooms: {
     kicker: "Availability",
-    headline: "Compare room types & live rates",
-    description:
-      "Check open dates, nightly rates, and instant deposit options across active room types.",
+    headline: "Rooms for your dates",
+    description: "Check open dates, live rates, and instant deposits.",
     href: "/search",
-    links: [
-      { label: "Available rooms", href: "/search" },
-      { label: "Marketplace search", href: "/explore/search" },
-    ],
+    links: [{ label: "Rooms for your dates", href: "/search" }],
   },
   "Check-in": {
     kicker: "Guest Portal",
-    headline: "Contactless self check-in & check-out",
-    description:
-      "Complete pre-arrival verification to receive your door PIN, or confirm your departure in minutes.",
+    headline: "Self check-in & check-out",
+    description: "Verify your ID, get your door PIN, or check out fast.",
     href: "/check-in",
     links: [
       { label: "Self Check-in", href: "/check-in" },
@@ -58,14 +49,14 @@ const NAV_PREVIEWS: Record<PreviewKey, NavPreview> = {
     ],
   },
   Host: {
-    kicker: "Hosts",
-    headline: "Independent hosts on MovieTelle",
-    description:
-      "Browse property managers, compare portfolios, and book direct on each host storefront.",
+    kicker: "Marketplace",
+    headline: "Stays from independent hosts",
+    description: "Browse verified hosts and book direct on each storefront.",
     href: "/explore",
     links: [
-      { label: "Explore hosts", href: "/explore" },
-      { label: "Become a Host", href: "/become-a-host" },
+      { label: "Marketplace", href: "/explore" },
+      { label: "Stays across all hosts", href: "/explore/search" },
+      { label: "Become a host", href: "/become-a-host" },
     ],
   },
 };
@@ -294,7 +285,7 @@ function PublicHeaderInner({
                     hoveredPreview === "Rooms" && "is-hovered",
                   )}
                 >
-                  <span>Rooms</span>
+                  <span>Availability</span>
                   <ChevronSvg />
                 </Link>
                 <Link
@@ -322,7 +313,7 @@ function PublicHeaderInner({
                     hoveredPreview === "Host" && "is-hovered",
                   )}
                 >
-                  <span>Hosts</span>
+                  <span>Marketplace</span>
                   <ChevronSvg />
                 </Link>
               </nav>

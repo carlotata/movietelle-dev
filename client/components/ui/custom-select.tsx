@@ -93,7 +93,7 @@ export function CustomSelect({
         <ul
           id={listId}
           className={cn(
-            "absolute right-0 left-0 z-50 max-h-60 overflow-y-auto rounded-[12px] border border-mt-line bg-mt-surface p-1.5 shadow-[0_14px_38px_rgba(28,23,23,0.12)]",
+            "absolute right-0 left-0 z-50 max-h-60 space-y-[2px] overflow-y-auto rounded-[12px] border border-mt-line bg-mt-surface p-1.5 shadow-[0_14px_38px_rgba(28,23,23,0.12)]",
             dropUp ? "bottom-[calc(100%+6px)]" : "top-[calc(100%+6px)]",
           )}
         >
@@ -102,7 +102,6 @@ export function CustomSelect({
             return (
               <li key={opt.value}>
                 <button
-        id={id}
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => {

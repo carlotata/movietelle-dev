@@ -15,7 +15,7 @@ export default function CheckInStartPage() {
       <GuestPageHeading
         eyebrow="Self check-in"
         title="Welcome. Let's get you settled in."
-        description="Register before you arrive, or complete the same short form at the property. It takes about four minutes."
+        description="Complete your guest registration in minutes before you arrive."
         actions={
           <PublicActionLink href="/check-out" label="Guest check-out" />
         }

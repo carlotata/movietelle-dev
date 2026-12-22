@@ -119,7 +119,7 @@ export function MarketplaceExploreSearch({
           />
         </label>
       }
-      submitLabel="Search all hosts"
+      submitLabel="Apply filters"
       error={error}
       className={className}
     />

@@ -1,10 +1,13 @@
 "use client";
 
 import { HostRating } from "@/components/public/host-rating";
-import { PublicHeaderSearch } from "@/components/layout/public/public-header-search";
+import { MarketplaceExploreSearch } from "@/components/public/marketplace-explore-search";
 import { Badge } from "@/components/ui/badge";
 import { PublicContainer } from "@/components/layout/public/public-container";
-import { PublicPageHeading } from "@/components/layout/public/public-page-heading";
+import {
+  PublicActionLink,
+  PublicPageHeading,
+} from "@/components/layout/public/public-page-heading";
 import { buttonStyles } from "@/components/ui/button";
 import { EmptyState, ListErrorState } from "@/components/ui/empty-state";
 import { PageSkeleton } from "@/components/ui/skeleton";
@@ -78,19 +81,22 @@ export function MarketplaceSearchResultsView() {
         backHref="/explore"
         backLabel="Back to marketplace"
         actions={
-          <PublicHeaderSearch
-            mode="marketplace"
-            placeholder="Search all hosts…"
-            initial={{
-              checkIn,
-              checkOut,
-              adults,
-              children,
-              location: q,
-            }}
-          />
+          <PublicActionLink href="/become-a-host" label="Become a host" />
         }
       />
+
+      <div className="mt-6">
+        <MarketplaceExploreSearch
+          defaultValues={{
+            checkIn,
+            checkOut,
+            adults,
+            children,
+            location: q,
+            maxTotal: maxTotalParam ?? "",
+          }}
+        />
+      </div>
 
       {!ready ? (
         <div className="mt-8 rounded-[14px] border border-mt-line bg-mt-surface">
@@ -187,7 +193,6 @@ export function MarketplaceSearchResultsView() {
           ))}
         </ul>
       ) : null}
-
     </PublicContainer>
   );
 }

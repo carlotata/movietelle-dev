@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
-const RAIL_HEIGHTS = ["16%", "56%", "100%"] as const;
+const RAIL_HEIGHTS = [16, 56, 100] as const;
 
 const RITUAL_STEPS = [
   {
@@ -36,11 +36,16 @@ const RITUAL_STEPS = [
 
 export function ArrivalRitualSection() {
   const [activeStep, setActiveStep] = useState(0);
+  const [railPct, setRailPct] = useState<number>(RAIL_HEIGHTS[0]);
+  const [allCompleted, setAllCompleted] = useState(false);
+  const [isScrollDriven, setIsScrollDriven] = useState(false);
   const phoneReelRef = useRef<HTMLDivElement>(null);
+  const stepsRef = useRef<HTMLDivElement>(null);
+  const activeStepRef = useRef(0);
   const programmaticRef = useRef(false);
   const lockTimerRef = useRef<number | null>(null);
 
-  function scrollPhoneToStep(idx: number) {
+  function syncPhoneToStep(idx: number) {
     const reel = phoneReelRef.current;
     const slide = reel?.children[idx] as HTMLElement | undefined;
     programmaticRef.current = true;
@@ -48,10 +53,18 @@ export function ArrivalRitualSection() {
     if (reel && slide) {
       reel.scrollTo({ top: slide.offsetTop - 6, behavior: "smooth" });
     }
-    setActiveStep(idx);
     lockTimerRef.current = window.setTimeout(() => {
       programmaticRef.current = false;
     }, 520);
+  }
+
+  function scrollPhoneToStep(idx: number) {
+    setIsScrollDriven(false);
+    setAllCompleted(false);
+    activeStepRef.current = idx;
+    setActiveStep(idx);
+    setRailPct(RAIL_HEIGHTS[idx] ?? 16);
+    syncPhoneToStep(idx);
   }
 
   useEffect(() => {
@@ -63,8 +76,16 @@ export function ArrivalRitualSection() {
         if (programmaticRef.current) return;
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            const idx = Number((entry.target as HTMLElement).dataset.phoneSlide);
-            if (!Number.isNaN(idx)) setActiveStep(idx);
+            const idx = Number(
+              (entry.target as HTMLElement).dataset.phoneSlide,
+            );
+            if (!Number.isNaN(idx)) {
+              setIsScrollDriven(false);
+              setAllCompleted(false);
+              activeStepRef.current = idx;
+              setActiveStep(idx);
+              setRailPct(RAIL_HEIGHTS[idx] ?? 16);
+            }
           }
         }
       },
@@ -75,6 +96,74 @@ export function ArrivalRitualSection() {
     return () => {
       observer.disconnect();
       if (lockTimerRef.current) window.clearTimeout(lockTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateFromScroll = () => {
+      rafId = 0;
+      const container = stepsRef.current;
+      if (!container) return;
+
+      const stepEls = Array.from(
+        container.querySelectorAll<HTMLButtonElement>(".ritual-step-btn"),
+      );
+      if (stepEls.length < 3) return;
+
+      const rects = stepEls.map((el) => el.getBoundingClientRect());
+      const centers = rects.map((r) => r.top + r.height / 2);
+      const firstCenter = centers[0]!;
+      const lastCenter = centers[centers.length - 1]!;
+      const span = lastCenter - firstCenter;
+      if (span <= 0) return;
+
+      const triggerY = window.innerHeight * 0.54;
+      const rawProgress = (triggerY - firstCenter) / span;
+      const clampedPct = Math.max(0, Math.min(100, rawProgress * 100));
+
+      setIsScrollDriven(true);
+      setRailPct(clampedPct);
+
+      const mid01 = centers[0]! + (centers[1]! - centers[0]!) * 0.55;
+      const mid12 = centers[1]! + (centers[2]! - centers[1]!) * 0.55;
+      const doneThreshold = rects[2]!.top + rects[2]!.height * 0.72;
+
+      let nextStep = 0;
+      let nextCompleted = false;
+
+      if (triggerY >= doneThreshold) {
+        nextStep = 2;
+        nextCompleted = true;
+      } else if (triggerY >= mid12) {
+        nextStep = 2;
+      } else if (triggerY >= mid01) {
+        nextStep = 1;
+      } else {
+        nextStep = 0;
+      }
+
+      setAllCompleted(nextCompleted);
+      if (nextStep !== activeStepRef.current) {
+        activeStepRef.current = nextStep;
+        setActiveStep(nextStep);
+        syncPhoneToStep(nextStep);
+      }
+    };
+
+    const onScrollOrResize = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(updateFromScroll);
+    };
+
+    updateFromScroll();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);
 
@@ -300,17 +389,24 @@ export function ArrivalRitualSection() {
               door PIN.
             </p>
 
-            <div id="ritualSteps" className="ritual-steps">
+            <div ref={stepsRef} id="ritualSteps" className="ritual-steps">
               <div className="ritual-rail-track" aria-hidden="true">
                 <div
                   id="ritualRailFill"
                   className="ritual-rail-fill"
-                  style={{ height: RAIL_HEIGHTS[activeStep] ?? "16%" }}
+                  style={{
+                    height: `${railPct}%`,
+                    transition: isScrollDriven
+                      ? "height 90ms linear"
+                      : undefined,
+                  }}
                 />
               </div>
 
               {RITUAL_STEPS.map((step, idx) => {
-                const isActive = idx === activeStep;
+                const isCompleted =
+                  allCompleted && idx === RITUAL_STEPS.length - 1;
+                const isActive = !allCompleted && idx === activeStep;
                 const isPassed = idx <= activeStep;
                 return (
                   <button
@@ -321,6 +417,7 @@ export function ArrivalRitualSection() {
                       "ritual-step-btn",
                       isActive && "is-active",
                       isPassed && "is-passed",
+                      isCompleted && "is-completed",
                     )}
                     onClick={() => scrollPhoneToStep(idx)}
                   >
