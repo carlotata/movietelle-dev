@@ -14,8 +14,8 @@ import {
   type MarketplaceHost,
 } from "@/services/http/marketplace-api";
 import { useQuery } from "@tanstack/react-query";
+import { PublicHeaderSearch } from "@/components/layout/public/public-header-search";
 import { HostRating } from "@/components/public/host-rating";
-import { MarketplaceExploreSearch } from "@/components/public/marketplace-explore-search";
 import { Badge } from "@/components/ui/badge";
 import { Building2, MapPin } from "lucide-react";
 import Link from "next/link";
@@ -90,16 +90,18 @@ export function MarketplaceHostsView() {
         title="Book stays from independent hosts"
         description="Each host runs their own catalog, rates, and guest policies. Pick a host to browse only their properties."
         actions={
-          <PublicActionLink
-            href="/become-a-host"
-            label="List your properties"
-          />
+          <>
+            <PublicHeaderSearch
+              mode="marketplace"
+              placeholder="Search all hosts…"
+            />
+            <PublicActionLink
+              href="/become-a-host"
+              label="List your properties"
+            />
+          </>
         }
       />
-
-      <div className="mt-6">
-        <MarketplaceExploreSearch />
-      </div>
 
       {query.isLoading ? (
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">

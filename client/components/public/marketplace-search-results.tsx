@@ -1,7 +1,7 @@
 "use client";
 
 import { HostRating } from "@/components/public/host-rating";
-import { MarketplaceExploreSearch } from "@/components/public/marketplace-explore-search";
+import { PublicHeaderSearch } from "@/components/layout/public/public-header-search";
 import { Badge } from "@/components/ui/badge";
 import { PublicContainer } from "@/components/layout/public/public-container";
 import { PublicPageHeading } from "@/components/layout/public/public-page-heading";
@@ -77,23 +77,20 @@ export function MarketplaceSearchResultsView() {
         description="Search availability from every approved property manager on MovieTelle."
         backHref="/explore"
         backLabel="Back to marketplace"
+        actions={
+          <PublicHeaderSearch
+            mode="marketplace"
+            placeholder="Search all hosts…"
+            initial={{
+              checkIn,
+              checkOut,
+              adults,
+              children,
+              location: q,
+            }}
+          />
+        }
       />
-
-      <div className="mt-6">
-        <MarketplaceExploreSearch
-          key={[checkIn, checkOut, adults, children, q, maxTotalParam].join(
-            "|",
-          )}
-          defaultValues={{
-            checkIn,
-            checkOut,
-            adults,
-            children,
-            location: q,
-            maxTotal: maxTotalParam ?? "",
-          }}
-        />
-      </div>
 
       {!ready ? (
         <p className="mt-8 text-sm text-muted">

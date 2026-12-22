@@ -5,6 +5,7 @@ import {
   PublicActionLink,
   PublicPageHeading,
 } from "@/components/layout/public/public-page-heading";
+import { PublicHeaderSearch } from "@/components/layout/public/public-header-search";
 import { useAppData } from "@/components/providers/app-data-provider";
 import { PropertyCard } from "@/components/public/property-card";
 import { Button } from "@/components/ui/button";
@@ -92,10 +93,16 @@ export function PropertyListingView() {
         title="Find your kind of stay"
         description="Compare locations, room types, and nightly rates before choosing your dates."
         actions={
-          <PublicActionLink
-            href={publicHref("/search")}
-            label="Check room availability"
-          />
+          <>
+            <PublicHeaderSearch
+              mode="availability"
+              placeholder="Search stays…"
+            />
+            <PublicActionLink
+              href={publicHref("/search")}
+              label="Check room availability"
+            />
+          </>
         }
       />
 

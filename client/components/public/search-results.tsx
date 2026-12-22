@@ -5,9 +5,9 @@ import {
   PublicActionLink,
   PublicPageHeading,
 } from "@/components/layout/public/public-page-heading";
+import { PublicHeaderSearch } from "@/components/layout/public/public-header-search";
 import { useAppData } from "@/components/providers/app-data-provider";
 import { usePublicHref } from "@/hooks/use-public-href";
-import { BookingSearchForm } from "@/components/public/booking-search-form";
 import { RoomTypeCard } from "@/components/public/room-type-card";
 import { Badge } from "@/components/ui/badge";
 import { buttonStyles } from "@/components/ui/button";
@@ -100,27 +100,25 @@ export function SearchResultsView() {
           </>
         }
         actions={
-          <PublicActionLink
-            href={publicHref("/properties")}
-            label="Browse properties"
-          />
+          <>
+            <PublicHeaderSearch
+              mode="availability"
+              placeholder="Search stays…"
+              initial={{
+                property: propertySlug,
+                checkIn,
+                checkOut,
+                adults,
+                children,
+              }}
+            />
+            <PublicActionLink
+              href={publicHref("/properties")}
+              label="Browse properties"
+            />
+          </>
         }
       />
-
-      <div className="mt-6">
-        <BookingSearchForm
-          key={`${propertySlug}|${checkIn}|${checkOut}|${adults}|${children}`}
-          variant="card"
-          submitLabel="Update search"
-          initial={{
-            property: propertySlug,
-            checkIn,
-            checkOut,
-            adults,
-            children,
-          }}
-        />
-      </div>
 
       {!validation.valid ? (
         <div className="mt-6 rounded-card border border-danger/20 bg-danger/6">
