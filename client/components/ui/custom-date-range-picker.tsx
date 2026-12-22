@@ -176,7 +176,7 @@ export function CustomDateRangePicker({
           </span>
           {nights > 0 ? (
             <span className="shrink-0 rounded-full bg-mt-rose-soft px-2 py-0.5 text-[11px] font-semibold text-mt-burgundy">
-              {nights} {nights === 1 ? "night" : "nights"}
+              {nights}n
             </span>
           ) : null}
         </span>
@@ -187,7 +187,7 @@ export function CustomDateRangePicker({
         <div
           id={panelId}
           className={cn(
-            "absolute right-0 left-0 z-50 min-w-[288px] rounded-[14px] border border-mt-line bg-mt-surface p-3.5 text-mt-ink shadow-[0_18px_44px_rgba(28,23,23,0.14)]",
+            "absolute left-0 z-50 w-[304px] max-w-[calc(100vw-32px)] rounded-[16px] border border-mt-line bg-mt-surface p-4 text-mt-ink shadow-[0_20px_50px_rgba(28,23,23,0.14)]",
             dropUp ? "bottom-[calc(100%+8px)]" : "top-[calc(100%+8px)]",
           )}
         >
@@ -196,35 +196,35 @@ export function CustomDateRangePicker({
               type="button"
               onClick={prevMonth}
               aria-label="Previous month"
-              className="flex size-7 cursor-pointer items-center justify-center rounded-full border border-mt-line text-mt-ink transition-colors hover:border-mt-ink"
+              className="flex size-7 cursor-pointer items-center justify-center rounded-[8px] border border-mt-line bg-mt-bg text-mt-ink transition-colors hover:border-mt-burgundy hover:text-mt-burgundy"
             >
               <ChevronLeft className="size-3.5" aria-hidden />
             </button>
-            <span className="text-[13px] font-semibold text-mt-ink">
+            <span className="font-[family-name:var(--font-brand)] text-[12px] font-bold tracking-[0.1em] text-mt-ink uppercase">
               {MONTH_NAMES[viewMonth]} {viewYear}
             </span>
             <button
               type="button"
               onClick={nextMonth}
               aria-label="Next month"
-              className="flex size-7 cursor-pointer items-center justify-center rounded-full border border-mt-line text-mt-ink transition-colors hover:border-mt-ink"
+              className="flex size-7 cursor-pointer items-center justify-center rounded-[8px] border border-mt-line bg-mt-bg text-mt-ink transition-colors hover:border-mt-burgundy hover:text-mt-burgundy"
             >
               <ChevronRight className="size-3.5" aria-hidden />
             </button>
           </div>
 
-          <div className="mb-1.5 grid grid-cols-7 text-center text-[11px] font-medium text-mt-muted">
+          <div className="mb-1.5 grid grid-cols-7 gap-[3px] text-center text-[10.5px] font-semibold text-mt-muted">
             {WEEKDAYS.map((day) => (
-              <span key={day} className="py-1">
+              <span key={day} className="pb-1.5">
                 {day}
               </span>
             ))}
           </div>
 
-          <div className="grid grid-cols-7 gap-1">
+          <div className="grid grid-cols-7 gap-[3px]">
             {cells.map((cell) => {
               if (cell.day === null) {
-                return <span key={cell.iso} className="h-8" />;
+                return <span key={cell.iso} className="h-[34px]" />;
               }
               const disabled = Boolean(min && cell.iso < min);
               const isStart = cell.iso === checkIn;
@@ -242,14 +242,14 @@ export function CustomDateRangePicker({
                   disabled={disabled}
                   onClick={() => handleDayClick(cell.iso)}
                   className={cn(
-                    "flex h-8 w-full items-center justify-center rounded-[8px] text-[12.5px] font-medium transition-colors",
+                    "flex h-[34px] w-full items-center justify-center text-[12.5px] font-medium transition-colors",
                     isEdge
-                      ? "cursor-pointer bg-mt-burgundy font-semibold text-white"
+                      ? "cursor-pointer rounded-[8px] bg-mt-burgundy font-semibold text-white"
                       : inRange
-                        ? "cursor-pointer bg-mt-rose-soft font-medium text-mt-burgundy"
+                        ? "cursor-pointer rounded-[4px] bg-mt-burgundy/10 font-medium text-mt-burgundy"
                         : disabled
-                          ? "cursor-not-allowed text-mt-muted/40"
-                          : "cursor-pointer text-mt-ink hover:bg-mt-rose-soft hover:text-mt-burgundy",
+                          ? "cursor-default rounded-[8px] text-mt-ink opacity-30"
+                          : "cursor-pointer rounded-[8px] text-mt-ink hover:bg-mt-bg-alt",
                   )}
                 >
                   {cell.day}
@@ -258,19 +258,19 @@ export function CustomDateRangePicker({
             })}
           </div>
 
-          <div className="mt-3 flex items-center justify-between border-t border-mt-line pt-2.5 text-[11.5px]">
-            <span className="text-mt-muted">
+          <div className="mt-2.5 flex items-center justify-between border-t border-mt-line pt-2.5 text-[11.5px] text-mt-muted">
+            <span>
               {selectingEnd
                 ? "Select check-out date"
                 : nights > 0
                   ? `${nights} ${nights === 1 ? "night" : "nights"} selected`
                   : "Select check-in date"}
             </span>
-            {nights > 0 ? (
-              <span className="font-semibold text-mt-burgundy">
-                {formatShortDate(checkIn)} → {formatShortDate(checkOut)}
-              </span>
-            ) : null}
+            <span className="font-medium text-mt-burgundy">
+              {nights > 0
+                ? `${formatShortDate(checkIn)} → ${formatShortDate(checkOut)}`
+                : "Direct rates"}
+            </span>
           </div>
         </div>
       ) : null}

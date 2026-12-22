@@ -108,6 +108,7 @@ export function SearchResultsView() {
 
       <div className="mt-6">
         <BookingSearchForm
+          key={`${propertySlug}|${checkIn}|${checkOut}|${adults}|${children}`}
           variant="card"
           submitLabel="Update search"
           initial={{

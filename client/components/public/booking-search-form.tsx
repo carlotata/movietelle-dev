@@ -117,15 +117,15 @@ export function BookingSearchForm({
       noValidate
       aria-label="Search room availability"
       className={cn(
-        "grid gap-4",
+        "grid gap-3",
         variant === "hero" &&
-          "rounded-card border border-line bg-surface p-5 shadow-raised sm:p-6",
+          "rounded-[16px] border border-mt-line bg-mt-surface p-4 shadow-raised sm:p-5",
         variant === "card" &&
-          "rounded-card border border-line bg-surface p-5 shadow-subtle",
+          "rounded-[16px] border border-mt-line bg-mt-surface p-4 shadow-[0_10px_30px_rgba(28,23,23,0.05)] sm:p-5",
         className,
       )}
     >
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1.45fr)_minmax(0,0.75fr)_minmax(0,0.75fr)_auto] lg:items-end">
         <Field label="Where" htmlFor="search-property">
           <CustomSelect
             id="search-property"
@@ -135,11 +135,7 @@ export function BookingSearchForm({
             ariaLabel="Select property"
           />
         </Field>
-        <Field
-          label="Stay dates"
-          htmlFor="search-stay-dates"
-          className="lg:col-span-2"
-        >
+        <Field label="Stay dates" htmlFor="search-stay-dates">
           <CustomDateRangePicker
             id="search-stay-dates"
             checkIn={effectiveValues.checkIn}
@@ -152,30 +148,36 @@ export function BookingSearchForm({
             ariaLabel="Select check-in and check-out dates"
           />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="Adults" htmlFor="search-adults">
-            <CustomSelect
-              id="search-adults"
-              value={String(values.adults)}
-              onChange={(next) => update("adults", Number(next))}
-              options={ADULT_OPTIONS}
-              ariaLabel="Number of adults"
-            />
-          </Field>
-          <Field label="Children" htmlFor="search-children">
-            <CustomSelect
-              id="search-children"
-              value={String(values.children)}
-              onChange={(next) => update("children", Number(next))}
-              options={CHILD_OPTIONS}
-              ariaLabel="Number of children"
-            />
-          </Field>
-        </div>
+        <Field label="Adults" htmlFor="search-adults">
+          <CustomSelect
+            id="search-adults"
+            value={String(values.adults)}
+            onChange={(next) => update("adults", Number(next))}
+            options={ADULT_OPTIONS}
+            ariaLabel="Number of adults"
+          />
+        </Field>
+        <Field label="Children" htmlFor="search-children">
+          <CustomSelect
+            id="search-children"
+            value={String(values.children)}
+            onChange={(next) => update("children", Number(next))}
+            options={CHILD_OPTIONS}
+            ariaLabel="Number of children"
+          />
+        </Field>
+        <Button
+          type="submit"
+          variant="primary"
+          className="h-[42px] w-full rounded-[10px] px-5 text-[13.5px] font-semibold sm:col-span-2 lg:col-span-1 lg:w-auto"
+        >
+          <Search className="size-4" aria-hidden />
+          {submitLabel}
+        </Button>
       </div>
-      <div className="flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-muted">
-          <span className="flex items-center gap-1.5 font-medium text-ink">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[12px] text-mt-muted">
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span className="flex items-center gap-1.5 font-medium text-mt-ink">
             <CalendarDays className="size-3.5 text-mt-burgundy" aria-hidden />
             {nights > 0
               ? `${nights} ${nights === 1 ? "night" : "nights"} stay`
@@ -187,16 +189,12 @@ export function BookingSearchForm({
             confirmation
           </span>
         </p>
-        <Button type="submit" variant="primary" size="lg">
-          <Search className="size-4" aria-hidden />
-          {submitLabel}
-        </Button>
+        {error ? (
+          <p role="alert" className="text-xs font-medium text-danger">
+            {error}
+          </p>
+        ) : null}
       </div>
-      {error ? (
-        <p role="alert" className="text-xs leading-5 text-danger">
-          {error}
-        </p>
-      ) : null}
     </form>
   );
 }

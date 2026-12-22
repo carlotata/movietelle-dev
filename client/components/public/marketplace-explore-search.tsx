@@ -86,13 +86,13 @@ export function MarketplaceExploreSearch({
   return (
     <form
       onSubmit={submit}
-      className={`rounded-card border border-line bg-surface p-5 shadow-subtle ${className ?? ""}`}
+      className={`grid gap-3 rounded-[16px] border border-mt-line bg-mt-surface p-4 shadow-[0_10px_30px_rgba(28,23,23,0.05)] sm:p-5 ${className ?? ""}`}
     >
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
-        <Field label="Location" htmlFor="explore-location">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1.4fr)_minmax(0,0.72fr)_minmax(0,0.72fr)_minmax(0,0.85fr)_auto] lg:items-end">
+        <Field label="Where" htmlFor="explore-location">
           <div className="relative">
             <MapPin
-              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted"
+              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-mt-muted"
               aria-hidden
             />
             <Input
@@ -100,16 +100,11 @@ export function MarketplaceExploreSearch({
               value={location}
               onChange={(event) => setLocation(event.target.value)}
               placeholder="City or property"
-              className="pl-9"
+              className="h-[42px] rounded-[10px] border-mt-line bg-mt-surface pl-9 text-[13.5px] font-medium text-mt-ink"
             />
           </div>
         </Field>
-        <Field
-          label="Stay dates"
-          htmlFor="explore-stay-dates"
-          required
-          className="lg:col-span-2"
-        >
+        <Field label="Stay dates" htmlFor="explore-stay-dates" required>
           <CustomDateRangePicker
             id="explore-stay-dates"
             checkIn={effectiveCheckIn}
@@ -141,11 +136,7 @@ export function MarketplaceExploreSearch({
             ariaLabel="Number of children"
           />
         </Field>
-        <Field
-          label="Max stay total"
-          htmlFor="explore-max-total"
-          hint="Optional budget (PHP)."
-        >
+        <Field label="Max budget (PHP)" htmlFor="explore-max-total">
           <Input
             id="explore-max-total"
             type="number"
@@ -154,17 +145,21 @@ export function MarketplaceExploreSearch({
             value={maxTotal}
             onChange={(event) => setMaxTotal(event.target.value)}
             placeholder="Any"
+            className="h-[42px] rounded-[10px] border-mt-line bg-mt-surface text-[13.5px] font-medium text-mt-ink"
           />
         </Field>
+        <Button
+          type="submit"
+          variant="primary"
+          className="h-[42px] w-full rounded-[10px] px-5 text-[13.5px] font-semibold sm:col-span-2 lg:col-span-1 lg:w-auto"
+        >
+          <Search className="size-4" aria-hidden />
+          Search all hosts
+        </Button>
       </div>
-      {error ? (
-        <p role="alert" className="mt-3 text-sm text-danger">
-          {error}
-        </p>
-      ) : null}
-      <div className="mt-4 flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-muted">
-          <span className="flex items-center gap-1.5 font-medium text-ink">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[12px] text-mt-muted">
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span className="flex items-center gap-1.5 font-medium text-mt-ink">
             <CalendarDays className="size-3.5 text-mt-burgundy" aria-hidden />
             {nights > 0
               ? `${nights} ${nights === 1 ? "night" : "nights"} stay`
@@ -175,10 +170,11 @@ export function MarketplaceExploreSearch({
             {totalGuests} {totalGuests === 1 ? "guest" : "guests"}
           </span>
         </p>
-        <Button type="submit" className="w-full sm:w-auto">
-          <Search className="size-4" aria-hidden />
-          Search all hosts
-        </Button>
+        {error ? (
+          <p role="alert" className="text-xs font-medium text-danger">
+            {error}
+          </p>
+        ) : null}
       </div>
     </form>
   );
