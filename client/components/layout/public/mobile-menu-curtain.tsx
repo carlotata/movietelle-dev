@@ -12,6 +12,7 @@ const MOBILE_NAV_ITEMS = [
     label: "Hosts",
     meta: "Independent portfolios",
     matches: ["/explore"],
+    exact: true,
     scoped: false,
   },
   {
@@ -19,6 +20,7 @@ const MOBILE_NAV_ITEMS = [
     label: "Marketplace",
     meta: "Search all hosts",
     matches: ["/explore/search"],
+    exact: false,
     scoped: false,
   },
   {
@@ -26,6 +28,7 @@ const MOBILE_NAV_ITEMS = [
     label: "Rooms",
     meta: "Suites & live rates",
     matches: ["/search", "/book"],
+    exact: false,
     scoped: true,
   },
   {
@@ -33,6 +36,7 @@ const MOBILE_NAV_ITEMS = [
     label: "Properties",
     meta: "Residences",
     matches: ["/properties"],
+    exact: false,
     scoped: true,
   },
   {
@@ -40,6 +44,7 @@ const MOBILE_NAV_ITEMS = [
     label: "Check-in",
     meta: "Pre-arrival & PIN",
     matches: ["/check-in"],
+    exact: false,
     scoped: false,
   },
   {
@@ -47,6 +52,7 @@ const MOBILE_NAV_ITEMS = [
     label: "Check-out",
     meta: "Express departure",
     matches: ["/check-out"],
+    exact: false,
     scoped: false,
   },
   {
@@ -54,14 +60,21 @@ const MOBILE_NAV_ITEMS = [
     label: "Become a Host",
     meta: "List your property",
     matches: ["/become-a-host"],
+    exact: false,
     scoped: false,
   },
 ] as const;
 
-function isItemActive(pathname: string | null, prefixes: readonly string[]) {
+function isItemActive(
+  pathname: string | null,
+  prefixes: readonly string[],
+  exact: boolean,
+) {
   if (!pathname) return false;
-  return prefixes.some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  return prefixes.some((prefix) =>
+    exact
+      ? pathname === prefix
+      : pathname === prefix || pathname.startsWith(`${prefix}/`),
   );
 }
 
@@ -114,7 +127,7 @@ export function MobileMenuCurtain({
       <div className="mt-fm-body">
         <nav aria-label="Mobile navigation" className="mt-fm-list w-full">
           {MOBILE_NAV_ITEMS.map((item) => {
-            const active = isItemActive(pathname, item.matches);
+            const active = isItemActive(pathname, item.matches, item.exact);
             const resolvedHref = item.scoped
               ? publicHref(item.href)
               : item.href;
