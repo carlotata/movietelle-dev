@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
@@ -22,45 +21,41 @@ interface NavPreview {
   description: string;
   href: string;
   links: NavPreviewLink[];
-  image: string;
 }
 
 const NAV_PREVIEWS: Record<PreviewKey, NavPreview> = {
-  Rooms: {
-    kicker: "Rooms & Suites",
-    headline: "Compare room types, specs & live rates",
-    description:
-      "Browse Cinema Suites, Express Studios, and Bunk Lofts with live availability and 30% deposit options.",
-    href: "/search",
-    links: [
-      { label: "Available rooms", href: "/search" },
-      { label: "Home", href: "/" },
-    ],
-    image: "/images/movietelle/it-park-cinema-suite.jpg",
-  },
   Properties: {
     kicker: "Properties",
-    headline: "24/7 self-check-in residences",
+    headline: "Self-check-in residences",
     description:
-      "Explore managed MovieTelle locations with verified photography, smart-lock entry, and local desk support.",
+      "Browse available residences with live room inventory, smart-lock entry, and direct booking.",
     href: "/properties",
     links: [
       { label: "All properties", href: "/properties" },
-      { label: "Explore hosts", href: "/explore" },
+      { label: "Search availability", href: "/search" },
     ],
-    image: "/images/movietelle/exterior.jpg",
+  },
+  Rooms: {
+    kicker: "Availability",
+    headline: "Compare room types & live rates",
+    description:
+      "Check open dates, nightly rates, and instant deposit options across active room types.",
+    href: "/search",
+    links: [
+      { label: "Available rooms", href: "/search" },
+      { label: "Marketplace search", href: "/explore/search" },
+    ],
   },
   "Check-in": {
     kicker: "Guest Portal",
     headline: "Contactless self check-in & check-out",
     description:
-      "Upload your ID before arrival, receive your smart-lock door PIN, or confirm your departure in minutes.",
+      "Complete pre-arrival verification to receive your door PIN, or confirm your departure in minutes.",
     href: "/check-in",
     links: [
       { label: "Self Check-in", href: "/check-in" },
       { label: "Express Check-out", href: "/check-out" },
     ],
-    image: "/images/movietelle/lobby-lounge.jpg",
   },
   Host: {
     kicker: "Hosts",
@@ -69,10 +64,9 @@ const NAV_PREVIEWS: Record<PreviewKey, NavPreview> = {
       "Browse property managers, compare portfolios, and book direct on each host storefront.",
     href: "/explore",
     links: [
-      { label: "Explore marketplace", href: "/explore" },
+      { label: "Explore hosts", href: "/explore" },
       { label: "Become a Host", href: "/become-a-host" },
     ],
-    image: "/images/movietelle/lapu-lapu-bunk-loft.jpg",
   },
 };
 
@@ -277,17 +271,16 @@ function PublicHeaderInner({
 
               <nav className="nav-links" aria-label="Public site">
                 <Link
-                  href="/explore"
-                  onMouseEnter={() => setHoveredPreview("Host")}
+                  href={resolveHref("/properties")}
+                  onMouseEnter={() => setHoveredPreview("Properties")}
                   onClick={() => setHoveredPreview(null)}
                   className={cn(
                     "nav-item",
-                    matchesRoute(pathname, ["/explore", "/become-a-host"]) &&
-                      "is-current",
-                    hoveredPreview === "Host" && "is-hovered",
+                    matchesRoute(pathname, ["/properties"]) && "is-current",
+                    hoveredPreview === "Properties" && "is-hovered",
                   )}
                 >
-                  <span>Hosts</span>
+                  <span>Properties</span>
                   <ChevronSvg />
                 </Link>
                 <Link
@@ -305,19 +298,6 @@ function PublicHeaderInner({
                   <ChevronSvg />
                 </Link>
                 <Link
-                  href={resolveHref("/properties")}
-                  onMouseEnter={() => setHoveredPreview("Properties")}
-                  onClick={() => setHoveredPreview(null)}
-                  className={cn(
-                    "nav-item",
-                    matchesRoute(pathname, ["/properties"]) && "is-current",
-                    hoveredPreview === "Properties" && "is-hovered",
-                  )}
-                >
-                  <span>Properties</span>
-                  <ChevronSvg />
-                </Link>
-                <Link
                   href="/check-in"
                   onMouseEnter={() => setHoveredPreview("Check-in")}
                   onClick={() => setHoveredPreview(null)}
@@ -329,6 +309,20 @@ function PublicHeaderInner({
                   )}
                 >
                   <span>Check-in</span>
+                  <ChevronSvg />
+                </Link>
+                <Link
+                  href="/explore"
+                  onMouseEnter={() => setHoveredPreview("Host")}
+                  onClick={() => setHoveredPreview(null)}
+                  className={cn(
+                    "nav-item",
+                    matchesRoute(pathname, ["/explore", "/become-a-host"]) &&
+                      "is-current",
+                    hoveredPreview === "Host" && "is-hovered",
+                  )}
+                >
+                  <span>Hosts</span>
                   <ChevronSvg />
                 </Link>
               </nav>
@@ -455,21 +449,6 @@ function PublicHeaderInner({
                       )}
                     </div>
                   </div>
-                  <Link
-                    href={resolveHref(preview?.href ?? "/search")}
-                    onClick={() => setHoveredPreview(null)}
-                    className="preview-thumb relative"
-                  >
-                    <Image
-                      src={
-                        preview?.image ?? "/images/movietelle/suite-bedroom.jpg"
-                      }
-                      alt={preview?.headline ?? "Room preview"}
-                      fill
-                      sizes="144px"
-                      className="object-cover"
-                    />
-                  </Link>
                 </div>
               </div>
             </div>

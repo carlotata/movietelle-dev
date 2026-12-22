@@ -35,7 +35,7 @@
   display: flex;
   justify-content: center;
   padding: 16px 20px 0;
-  transition: padding 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: padding 340ms ease-in-out;
 }
 .site-header.is-scrolled { padding-top: 10px; }
 
@@ -47,7 +47,7 @@
   align-items: center;
   width: 100%;
   max-width: 1120px;
-  transition: max-width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: max-width 360ms ease-in-out;
 }
 
 .nav-shell {
@@ -63,11 +63,14 @@
   -webkit-backdrop-filter: none;
   overflow: hidden;
   transition:
-    width 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 240ms ease,
-    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 240ms ease;
+    width 360ms ease-in-out,
+    padding 340ms ease-in-out,
+    border-radius 340ms ease-in-out,
+    background-color 320ms ease-in-out,
+    color 260ms ease-in-out,
+    box-shadow 320ms ease-in-out,
+    border-color 280ms ease-in-out,
+    backdrop-filter 320ms ease-in-out;
 }
 
 /* Resting Light-on-Dark (Home photography hero, Rooms, Check-in, Staff) */
@@ -4544,100 +4547,86 @@ body.mt-menu-open .mt-burger span:nth-child(3) {
 }
 
   
-/* === V26 ALIVE TWO-STATE ARCHITECTURAL KEY-DOT & HOUSE-CHEVRON TRIGGER === */
+/* === CLEAN STANDARD HAMBURGER ICON (NO GLOW) === */
 .mobile-menu-btn {
-  width: 42px !important;
-  height: 42px !important;
-  border-radius: 12px !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 10px !important;
   border: 1px solid transparent !important;
-  transition: background 260ms ease, border-color 260ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  background: transparent !important;
+  cursor: pointer !important;
+  transition: background-color 220ms ease-in-out, transform 180ms ease-in-out !important;
+}
+.mobile-menu-btn:hover {
+  background: rgba(28, 23, 23, 0.05) !important;
+}
+body[data-nav-tone="dark"] .site-header:not(.is-scrolled) .mobile-menu-btn:hover {
+  background: rgba(255, 255, 255, 0.10) !important;
 }
 .mobile-menu-btn:active {
-  transform: scale(0.92) !important;
+  transform: scale(0.94) !important;
 }
 body.mt-menu-open .mobile-menu-btn {
-  background: rgba(92, 26, 38, 0.055) !important;
-  border-color: rgba(92, 26, 38, 0.16) !important;
+  background: transparent !important;
+  border-color: transparent !important;
 }
 
 .mt-burger {
   position: relative !important;
-  width: 24px !important;
-  height: 16px !important;
+  width: 20px !important;
+  height: 14px !important;
   display: inline-block !important;
 }
-/* Closed state: upper beam (22px), bottom-left key-dot (5px), staggered lower beam (14px) */
 .mt-burger span:nth-child(1) {
-  top: 2px !important;
-  left: 1px !important;
-  width: 22px !important;
-  height: 1.8px !important;
+  top: 1px !important;
+  left: 0 !important;
+  width: 20px !important;
+  height: 1.75px !important;
   border-radius: 2px !important;
   background: currentColor !important;
   transform: rotate(0deg) !important;
   transform-origin: center center !important;
-  transition:
-    transform 380ms cubic-bezier(0.34, 1.32, 0.64, 1),
-    top 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    left 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 320ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition: transform 240ms ease-in-out, top 240ms ease-in-out !important;
 }
 .mt-burger span:nth-child(2) {
-  top: 10px !important;
-  left: 1px !important;
-  width: 5px !important;
-  height: 5px !important;
-  border-radius: 999px !important;
-  background: #d2a09f !important;
+  top: 6px !important;
+  left: 0 !important;
+  width: 20px !important;
+  height: 1.75px !important;
+  border-radius: 2px !important;
+  background: currentColor !important;
   opacity: 1 !important;
-  transform: scale(1) !important;
-  box-shadow: 0 0 0 0 rgba(92, 26, 38, 0) !important;
-  transition:
-    left 400ms cubic-bezier(0.34, 1.42, 0.64, 1) 45ms,
-    top 360ms cubic-bezier(0.34, 1.42, 0.64, 1) 45ms,
-    transform 340ms cubic-bezier(0.34, 1.42, 0.64, 1) 45ms,
-    background 240ms ease,
-    box-shadow 300ms ease 80ms !important;
-}
-.site-header.is-scrolled .mt-burger span:nth-child(2),
-body[data-nav-tone="light"] .site-header:not(.is-scrolled) .mt-burger span:nth-child(2),
-body.mt-menu-open .mt-burger span:nth-child(2) {
-  background: #5c1a26 !important;
+  transform: none !important;
+  box-shadow: none !important;
+  transition: opacity 200ms ease-in-out !important;
 }
 .mt-burger span:nth-child(3) {
-  top: 11.75px !important;
-  left: 9px !important;
-  width: 14px !important;
-  height: 1.8px !important;
+  top: 11px !important;
+  left: 0 !important;
+  width: 20px !important;
+  height: 1.75px !important;
   border-radius: 2px !important;
   background: currentColor !important;
   transform: rotate(0deg) !important;
   transform-origin: center center !important;
-  transition:
-    transform 380ms cubic-bezier(0.34, 1.32, 0.64, 1),
-    top 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    left 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 320ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition: transform 240ms ease-in-out, top 240ms ease-in-out !important;
 }
 
-/* Open state: bespoke upward architectural house-chevron + centered Burgundy doorway key-dot (no generic X) */
+/* Open state: crisp symmetrical close X */
 body.mt-menu-open .mt-burger span:nth-child(1) {
-  top: 5.5px !important;
-  left: 2.5px !important;
-  width: 11px !important;
-  transform: rotate(-38deg) !important;
+  top: 6px !important;
+  left: 0 !important;
+  width: 20px !important;
+  transform: rotate(45deg) !important;
 }
 body.mt-menu-open .mt-burger span:nth-child(2) {
-  top: 10.5px !important;
-  left: 9.5px !important;
-  opacity: 1 !important;
-  transform: scale(1.12) !important;
-  box-shadow: 0 0 0 2.5px rgba(92, 26, 38, 0.14) !important;
+  opacity: 0 !important;
+  box-shadow: none !important;
 }
 body.mt-menu-open .mt-burger span:nth-child(3) {
-  top: 5.5px !important;
-  left: 10.5px !important;
-  width: 11px !important;
-  transform: rotate(38deg) !important;
+  top: 6px !important;
+  left: 0 !important;
+  width: 20px !important;
+  transform: rotate(-45deg) !important;
 }
 

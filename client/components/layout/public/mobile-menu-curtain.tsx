@@ -6,62 +6,77 @@ import Link from "next/link";
 import { usePublicHrefFromPath } from "@/hooks/use-public-href";
 import { cn } from "@/lib/cn";
 
-const MOBILE_NAV_ITEMS = [
+const MOBILE_NAV_GROUPS = [
   {
-    href: "/explore",
+    label: "Stay",
+    items: [
+      {
+        href: "/properties",
+        label: "Properties",
+        meta: "Residences",
+        matches: ["/properties"],
+        exact: false,
+        scoped: true,
+      },
+      {
+        href: "/search",
+        label: "Rooms",
+        meta: "Suites & live rates",
+        matches: ["/search", "/book"],
+        exact: false,
+        scoped: true,
+      },
+      {
+        href: "/explore/search",
+        label: "Marketplace",
+        meta: "Search all hosts",
+        matches: ["/explore/search"],
+        exact: false,
+        scoped: false,
+      },
+    ],
+  },
+  {
+    label: "Guest Portal",
+    items: [
+      {
+        href: "/check-in",
+        label: "Check-in",
+        meta: "Pre-arrival & PIN",
+        matches: ["/check-in"],
+        exact: false,
+        scoped: false,
+      },
+      {
+        href: "/check-out",
+        label: "Check-out",
+        meta: "Express departure",
+        matches: ["/check-out"],
+        exact: false,
+        scoped: false,
+      },
+    ],
+  },
+  {
     label: "Hosts",
-    meta: "Independent portfolios",
-    matches: ["/explore"],
-    exact: true,
-    scoped: false,
-  },
-  {
-    href: "/explore/search",
-    label: "Marketplace",
-    meta: "Search all hosts",
-    matches: ["/explore/search"],
-    exact: false,
-    scoped: false,
-  },
-  {
-    href: "/search",
-    label: "Rooms",
-    meta: "Suites & live rates",
-    matches: ["/search", "/book"],
-    exact: false,
-    scoped: true,
-  },
-  {
-    href: "/properties",
-    label: "Properties",
-    meta: "Residences",
-    matches: ["/properties"],
-    exact: false,
-    scoped: true,
-  },
-  {
-    href: "/check-in",
-    label: "Check-in",
-    meta: "Pre-arrival & PIN",
-    matches: ["/check-in"],
-    exact: false,
-    scoped: false,
-  },
-  {
-    href: "/check-out",
-    label: "Check-out",
-    meta: "Express departure",
-    matches: ["/check-out"],
-    exact: false,
-    scoped: false,
-  },
-  {
-    href: "/become-a-host",
-    label: "Become a Host",
-    meta: "List your property",
-    matches: ["/become-a-host"],
-    exact: false,
-    scoped: false,
+    items: [
+      {
+        href: "/explore",
+        label: "Host Directory",
+        meta: "Independent portfolios",
+        matches: ["/explore"],
+        exact: true,
+        scoped: false,
+      },
+      {
+        href: "/become-a-host",
+        label: "Become a Host",
+        meta: "List your property",
+        matches: ["/become-a-host"],
+        exact: false,
+        scoped: false,
+      },
+    ],
   },
 ] as const;
 
@@ -125,37 +140,53 @@ export function MobileMenuCurtain({
       aria-hidden={!open}
     >
       <div className="mt-fm-body">
-        <nav aria-label="Mobile navigation" className="mt-fm-list w-full">
-          {MOBILE_NAV_ITEMS.map((item) => {
-            const active = isItemActive(pathname, item.matches, item.exact);
-            const resolvedHref = item.scoped
-              ? publicHref(item.href)
-              : item.href;
-            return (
-              <Link
-                key={item.href}
-                href={resolvedHref}
-                onClick={onClose}
-                className={cn(
-                  "mt-fm-link first:border-t-0",
-                  active && "is-current",
-                )}
-              >
-                <span className="mt-fm-left">
-                  <span className="mt-fm-lead-arrow" aria-hidden="true">
-                    <ArrowSvg size={16} />
-                  </span>
-                  <span>{item.label}</span>
-                </span>
-                <span className="mt-fm-right">
-                  <span className="mt-fm-link-meta">{item.meta}</span>
-                  <span className="mt-fm-arrow" aria-hidden="true">
-                    <ArrowSvg size={13} />
-                  </span>
-                </span>
-              </Link>
-            );
-          })}
+        <nav
+          aria-label="Mobile navigation"
+          className="mt-fm-list w-full space-y-5"
+        >
+          {MOBILE_NAV_GROUPS.map((group) => (
+            <div key={group.label} className="w-full">
+              <p className="mb-1.5 text-[10px] font-semibold tracking-[0.16em] text-mt-muted/80 uppercase">
+                {group.label}
+              </p>
+              <div className="w-full">
+                {group.items.map((item) => {
+                  const active = isItemActive(
+                    pathname,
+                    item.matches,
+                    item.exact,
+                  );
+                  const resolvedHref = item.scoped
+                    ? publicHref(item.href)
+                    : item.href;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={resolvedHref}
+                      onClick={onClose}
+                      className={cn(
+                        "mt-fm-link first:border-t-0",
+                        active && "is-current",
+                      )}
+                    >
+                      <span className="mt-fm-left">
+                        <span className="mt-fm-lead-arrow" aria-hidden="true">
+                          <ArrowSvg size={16} />
+                        </span>
+                        <span>{item.label}</span>
+                      </span>
+                      <span className="mt-fm-right">
+                        <span className="mt-fm-link-meta">{item.meta}</span>
+                        <span className="mt-fm-arrow" aria-hidden="true">
+                          <ArrowSvg size={13} />
+                        </span>
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </nav>
       </div>
 
