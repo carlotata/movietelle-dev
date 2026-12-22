@@ -93,9 +93,13 @@ export function MarketplaceSearchResultsView() {
       />
 
       {!ready ? (
-        <p className="mt-8 text-sm text-muted">
-          Choose dates above to search the marketplace.
-        </p>
+        <div className="mt-8 rounded-[14px] border border-mt-line bg-mt-surface">
+          <EmptyState
+            icon={<Search className="size-4 text-mt-muted" aria-hidden />}
+            title="Choose your stay dates"
+            description="Use the search bar above to pick check-in and check-out dates across all hosts."
+          />
+        </div>
       ) : null}
 
       {ready && query.isPending ? (
@@ -114,9 +118,9 @@ export function MarketplaceSearchResultsView() {
       ) : null}
 
       {ready && query.isSuccess && query.data.length === 0 ? (
-        <div className="mt-8 rounded-card border border-line bg-surface">
+        <div className="mt-8 rounded-[14px] border border-mt-line bg-mt-surface">
           <EmptyState
-            icon={<Search className="size-4 text-muted" aria-hidden />}
+            icon={<Search className="size-4 text-mt-muted" aria-hidden />}
             title="No matching stays"
             description="Try different dates, guest counts, or a broader location."
           />

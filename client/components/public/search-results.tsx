@@ -184,9 +184,9 @@ export function SearchResultsView() {
           </div>
         </div>
       ) : (
-        <div className="mt-6 rounded-card border border-line bg-surface">
+        <div className="mt-8 rounded-[14px] border border-mt-line bg-mt-surface">
           <EmptyState
-            icon={<Search className="size-4" aria-hidden />}
+            icon={<Search className="size-4 text-mt-muted" aria-hidden />}
             title="No rooms available for these dates"
             description="Try different dates, a larger property, or fewer guests. Rooms held by another booking are not shown."
             action={

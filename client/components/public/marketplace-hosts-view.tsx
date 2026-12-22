@@ -130,9 +130,9 @@ export function MarketplaceHostsView() {
       ) : null}
 
       {query.isSuccess && query.data.length === 0 ? (
-        <div className="mt-10 rounded-card border border-line bg-surface">
+        <div className="mt-8 rounded-[14px] border border-mt-line bg-mt-surface">
           <EmptyState
-            icon={<MapPin className="size-4 text-muted" aria-hidden />}
+            icon={<MapPin className="size-4 text-mt-muted" aria-hidden />}
             title="No hosts listed yet"
             description="Approved property managers will appear here once they publish their storefronts."
             action={

@@ -11,7 +11,6 @@ import { PropertyCard } from "@/components/public/property-card";
 import { Button } from "@/components/ui/button";
 import { CustomSelect } from "@/components/ui/custom-select";
 import { EmptyState } from "@/components/ui/empty-state";
-import { SearchInput } from "@/components/ui/input";
 import { PageSkeleton } from "@/components/ui/skeleton";
 import { usePublicHref } from "@/hooks/use-public-href";
 import { Building2, MapPin, Search } from "lucide-react";
@@ -20,7 +19,6 @@ import { useMemo, useState } from "react";
 export function PropertyListingView() {
   const { data, ready } = useAppData();
   const publicHref = usePublicHref();
-  const [query, setQuery] = useState("");
   const [city, setCity] = useState("all");
   const [sort, setSort] = useState("recommended");
 
@@ -33,22 +31,11 @@ export function PropertyListingView() {
   );
 
   const rows = useMemo(() => {
-    const term = query.trim().toLowerCase();
     const filtered = data.properties.filter((property) => {
       if (city !== "all" && property.city !== city) {
         return false;
       }
-      if (!term) {
-        return true;
-      }
-      return [
-        property.name,
-        property.city,
-        property.province,
-        property.address,
-        property.description,
-        ...property.amenities,
-      ].some((value) => value.toLowerCase().includes(term));
+      return true;
     });
     const withRates = filtered.map((property) => {
       const types = data.roomTypes.filter(
@@ -78,13 +65,13 @@ export function PropertyListingView() {
       );
     }
     return withRates;
-  }, [city, data.properties, data.roomTypes, query, sort]);
+  }, [city, data.properties, data.roomTypes, sort]);
 
   if (!ready) {
     return <PageSkeleton />;
   }
 
-  const hasActiveFilters = query.trim().length > 0 || city !== "all";
+  const hasActiveFilters = city !== "all";
 
   return (
     <PublicContainer>
@@ -106,15 +93,12 @@ export function PropertyListingView() {
         }
       />
 
-      <div className="mt-6 flex flex-col gap-3 rounded-card border border-line bg-surface p-4 shadow-subtle sm:flex-row sm:items-center">
-        <SearchInput
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search by property, city, or amenity…"
-          aria-label="Search properties"
-          className="w-full sm:max-w-sm"
-        />
-        <div className="flex flex-wrap gap-2 sm:ml-auto">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <p className="flex items-center gap-1.5 text-xs text-mt-muted">
+          <Building2 className="size-3.5" aria-hidden />
+          {rows.length} {rows.length === 1 ? "property" : "properties"}
+        </p>
+        <div className="flex flex-wrap gap-2">
           <CustomSelect
             value={city}
             onChange={setCity}
@@ -141,34 +125,28 @@ export function PropertyListingView() {
       </div>
 
       {rows.length ? (
-        <>
-          <p className="mt-5 flex items-center gap-1.5 text-xs text-muted">
-            <Building2 className="size-3.5" aria-hidden />
-            {rows.length} {rows.length === 1 ? "property" : "properties"}
-          </p>
-          <div className="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {rows.map(({ property, startingRate, roomTypeCount }) => (
-              <PropertyCard
-                key={property.id}
-                property={property}
-                startingRate={startingRate}
-                roomTypeCount={roomTypeCount}
-              />
-            ))}
-          </div>
-        </>
+        <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {rows.map(({ property, startingRate, roomTypeCount }) => (
+            <PropertyCard
+              key={property.id}
+              property={property}
+              startingRate={startingRate}
+              roomTypeCount={roomTypeCount}
+            />
+          ))}
+        </div>
       ) : (
-        <div className="mt-6 rounded-card border border-line bg-surface">
+        <div className="mt-8 rounded-[14px] border border-mt-line bg-mt-surface">
           <EmptyState
             icon={<Search className="size-4" aria-hidden />}
             title={
               hasActiveFilters
-                ? "No properties match your search"
+                ? "No properties match your filter"
                 : "No properties listed yet"
             }
             description={
               hasActiveFilters
-                ? "Try another city, amenity, or clear your filters."
+                ? "Try another location or clear your filter."
                 : "Properties will appear here once published in this workspace."
             }
             action={
@@ -177,12 +155,9 @@ export function PropertyListingView() {
                   type="button"
                   variant="secondary"
                   size="sm"
-                  onClick={() => {
-                    setQuery("");
-                    setCity("all");
-                  }}
+                  onClick={() => setCity("all")}
                 >
-                  Clear filters
+                  Clear filter
                 </Button>
               ) : undefined
             }
