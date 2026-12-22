@@ -96,11 +96,19 @@ export function SearchResultsView() {
               : ""}
           </>
         }
+        actions={
+          <Link
+            href={publicHref("/properties")}
+            className="cursor-pointer text-[13px] font-medium text-mt-muted underline decoration-mt-line underline-offset-4 transition-colors hover:text-mt-burgundy hover:decoration-mt-burgundy"
+          >
+            Browse properties
+          </Link>
+        }
       />
 
       <div className="mt-6">
         <BookingSearchForm
-          variant="inline"
+          variant="card"
           submitLabel="Update search"
           initial={{
             property: propertySlug,

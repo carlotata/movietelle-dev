@@ -4,15 +4,19 @@ import { PublicContainer } from "@/components/layout/public/public-container";
 import { PublicPageHeading } from "@/components/layout/public/public-page-heading";
 import { useAppData } from "@/components/providers/app-data-provider";
 import { PropertyCard } from "@/components/public/property-card";
+import { Button } from "@/components/ui/button";
 import { CustomSelect } from "@/components/ui/custom-select";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SearchInput } from "@/components/ui/input";
 import { PageSkeleton } from "@/components/ui/skeleton";
+import { usePublicHref } from "@/hooks/use-public-href";
 import { Building2, MapPin, Search } from "lucide-react";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 
 export function PropertyListingView() {
   const { data, ready } = useAppData();
+  const publicHref = usePublicHref();
   const [query, setQuery] = useState("");
   const [city, setCity] = useState("all");
   const [sort, setSort] = useState("recommended");
@@ -77,97 +81,112 @@ export function PropertyListingView() {
     return <PageSkeleton />;
   }
 
+  const hasActiveFilters = query.trim().length > 0 || city !== "all";
+
   return (
-    <section className="relative overflow-hidden bg-[#FBF8F5]">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        <div
-          className="absolute inset-0 opacity-60"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px rgba(92, 58, 58, 0.07) 1px, transparent 0)",
-            backgroundSize: "24px 24px",
-          }}
-        />
-        <div className="absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
-        <div className="absolute top-10 -left-10 h-52 w-52 rounded-full bg-[#D2A09F]/20 blur-3xl" />
-        <div className="absolute -right-10 bottom-8 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
-      </div>
-      <PublicContainer className="relative">
-        <PublicPageHeading
-          eyebrow="The collection"
-          title="Find your kind of stay"
-          description="Every property is looked after by our own team. Compare locations, room types, and nightly rates before choosing your dates."
-        />
+    <PublicContainer>
+      <PublicPageHeading
+        eyebrow="Properties"
+        title="Find your kind of stay"
+        description="Compare locations, room types, and nightly rates before choosing your dates."
+        actions={
+          <Link
+            href={publicHref("/search")}
+            className="cursor-pointer text-[13px] font-medium text-mt-muted underline decoration-mt-line underline-offset-4 transition-colors hover:text-mt-burgundy hover:decoration-mt-burgundy"
+          >
+            Check room availability
+          </Link>
+        }
+      />
 
-        <div className="mt-8 flex flex-col gap-3 rounded-card border border-line bg-surface p-4 shadow-subtle sm:flex-row sm:items-center">
-          <SearchInput
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search by property, city, or amenity…"
-            aria-label="Search properties"
-            className="w-full sm:max-w-sm"
+      <div className="mt-8 flex flex-col gap-3 rounded-card border border-line bg-surface p-4 shadow-subtle sm:flex-row sm:items-center">
+        <SearchInput
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search by property, city, or amenity…"
+          aria-label="Search properties"
+          className="w-full sm:max-w-sm"
+        />
+        <div className="flex flex-wrap gap-2 sm:ml-auto">
+          <CustomSelect
+            value={city}
+            onChange={setCity}
+            ariaLabel="Filter by city"
+            className="w-44"
+            options={[
+              { value: "all", label: "All locations" },
+              ...cities.map((item) => ({ value: item, label: item })),
+            ]}
           />
-          <div className="flex flex-wrap gap-2 sm:ml-auto">
-            <CustomSelect
-              value={city}
-              onChange={setCity}
-              ariaLabel="Filter by city"
-              className="w-44"
-              options={[
-                { value: "all", label: "All locations" },
-                ...cities.map((item) => ({ value: item, label: item })),
-              ]}
-            />
-            <CustomSelect
-              value={sort}
-              onChange={setSort}
-              ariaLabel="Sort properties"
-              className="w-44"
-              options={[
-                { value: "recommended", label: "Recommended" },
-                { value: "price-low", label: "Price: low to high" },
-                { value: "price-high", label: "Price: high to low" },
-                { value: "name", label: "Name A–Z" },
-              ]}
-            />
-          </div>
+          <CustomSelect
+            value={sort}
+            onChange={setSort}
+            ariaLabel="Sort properties"
+            className="w-44"
+            options={[
+              { value: "recommended", label: "Recommended" },
+              { value: "price-low", label: "Price: low to high" },
+              { value: "price-high", label: "Price: high to low" },
+              { value: "name", label: "Name A–Z" },
+            ]}
+          />
         </div>
+      </div>
 
-        {rows.length ? (
-          <>
-            <p className="mt-5 flex items-center gap-1.5 text-xs text-muted">
-              <Building2 className="size-3.5" aria-hidden />
-              {rows.length} {rows.length === 1 ? "property" : "properties"}
-            </p>
-            <div className="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {rows.map(({ property, startingRate, roomTypeCount }) => (
-                <PropertyCard
-                  key={property.id}
-                  property={property}
-                  startingRate={startingRate}
-                  roomTypeCount={roomTypeCount}
-                />
-              ))}
-            </div>
-          </>
-        ) : (
-          <div className="mt-6 rounded-card border border-line bg-surface">
-            <EmptyState
-              icon={<Search className="size-4" aria-hidden />}
-              title="No properties match your search"
-              description="Try another city, amenity, or property name."
-            />
+      {rows.length ? (
+        <>
+          <p className="mt-5 flex items-center gap-1.5 text-xs text-muted">
+            <Building2 className="size-3.5" aria-hidden />
+            {rows.length} {rows.length === 1 ? "property" : "properties"}
+          </p>
+          <div className="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {rows.map(({ property, startingRate, roomTypeCount }) => (
+              <PropertyCard
+                key={property.id}
+                property={property}
+                startingRate={startingRate}
+                roomTypeCount={roomTypeCount}
+              />
+            ))}
           </div>
-        )}
+        </>
+      ) : (
+        <div className="mt-6 rounded-card border border-line bg-surface">
+          <EmptyState
+            icon={<Search className="size-4" aria-hidden />}
+            title={
+              hasActiveFilters
+                ? "No properties match your search"
+                : "No properties listed yet"
+            }
+            description={
+              hasActiveFilters
+                ? "Try another city, amenity, or clear your filters."
+                : "Properties will appear here once published in this workspace."
+            }
+            action={
+              hasActiveFilters ? (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    setQuery("");
+                    setCity("all");
+                  }}
+                >
+                  Clear filters
+                </Button>
+              ) : undefined
+            }
+          />
+        </div>
+      )}
 
-        <p className="mt-8 flex items-center gap-1.5 text-[11px] text-muted">
-          <MapPin className="size-3.5" aria-hidden />
-          Availability and rates reflect live workspace data for each property.
-        </p>
-      </PublicContainer>
-    </section>
+      <p className="mt-8 flex items-center gap-1.5 text-[11px] text-muted">
+        <MapPin className="size-3.5" aria-hidden />
+        Availability and rates reflect live workspace data for each property.
+      </p>
+    </PublicContainer>
   );
 }
