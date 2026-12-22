@@ -88,8 +88,12 @@ export function MarketplaceExploreSearch({
       onSubmit={submit}
       className={`grid gap-3 rounded-[16px] border border-mt-line bg-mt-surface p-4 shadow-[0_10px_30px_rgba(28,23,23,0.05)] sm:p-5 ${className ?? ""}`}
     >
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1.4fr)_minmax(0,0.72fr)_minmax(0,0.72fr)_minmax(0,0.85fr)_auto] lg:items-end">
-        <Field label="Where" htmlFor="explore-location">
+      <div className="grid gap-3 sm:grid-cols-2 lg:flex lg:items-end">
+        <Field
+          label="Where"
+          htmlFor="explore-location"
+          className="lg:min-w-0 lg:flex-[1.15]"
+        >
           <div className="relative">
             <MapPin
               className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-mt-muted"
@@ -104,7 +108,12 @@ export function MarketplaceExploreSearch({
             />
           </div>
         </Field>
-        <Field label="Stay dates" htmlFor="explore-stay-dates" required>
+        <Field
+          label="Stay dates"
+          htmlFor="explore-stay-dates"
+          required
+          className="lg:min-w-0 lg:flex-[1.35]"
+        >
           <CustomDateRangePicker
             id="explore-stay-dates"
             checkIn={effectiveCheckIn}
@@ -118,7 +127,11 @@ export function MarketplaceExploreSearch({
             ariaLabel="Select check-in and check-out dates"
           />
         </Field>
-        <Field label="Adults" htmlFor="explore-adults">
+        <Field
+          label="Adults"
+          htmlFor="explore-adults"
+          className="lg:w-[132px] lg:shrink-0"
+        >
           <CustomSelect
             id="explore-adults"
             value={String(adults)}
@@ -127,7 +140,11 @@ export function MarketplaceExploreSearch({
             ariaLabel="Number of adults"
           />
         </Field>
-        <Field label="Children" htmlFor="explore-children">
+        <Field
+          label="Children"
+          htmlFor="explore-children"
+          className="lg:w-[138px] lg:shrink-0"
+        >
           <CustomSelect
             id="explore-children"
             value={String(children)}
@@ -136,7 +153,11 @@ export function MarketplaceExploreSearch({
             ariaLabel="Number of children"
           />
         </Field>
-        <Field label="Max budget (PHP)" htmlFor="explore-max-total">
+        <Field
+          label="Max budget (PHP)"
+          htmlFor="explore-max-total"
+          className="lg:w-[140px] lg:shrink-0"
+        >
           <Input
             id="explore-max-total"
             type="number"
@@ -151,7 +172,7 @@ export function MarketplaceExploreSearch({
         <Button
           type="submit"
           variant="primary"
-          className="h-[42px] w-full rounded-[10px] px-5 text-[13.5px] font-semibold sm:col-span-2 lg:col-span-1 lg:w-auto"
+          className="h-[42px] w-full rounded-[10px] px-5 text-[13.5px] font-semibold sm:col-span-2 lg:w-auto lg:shrink-0"
         >
           <Search className="size-4" aria-hidden />
           Search all hosts

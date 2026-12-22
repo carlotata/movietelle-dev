@@ -125,8 +125,12 @@ export function BookingSearchForm({
         className,
       )}
     >
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1.45fr)_minmax(0,0.75fr)_minmax(0,0.75fr)_auto] lg:items-end">
-        <Field label="Where" htmlFor="search-property">
+      <div className="grid gap-3 sm:grid-cols-2 lg:flex lg:items-end">
+        <Field
+          label="Where"
+          htmlFor="search-property"
+          className="lg:min-w-0 lg:flex-[1.2]"
+        >
           <CustomSelect
             id="search-property"
             value={values.property}
@@ -135,7 +139,11 @@ export function BookingSearchForm({
             ariaLabel="Select property"
           />
         </Field>
-        <Field label="Stay dates" htmlFor="search-stay-dates">
+        <Field
+          label="Stay dates"
+          htmlFor="search-stay-dates"
+          className="lg:min-w-0 lg:flex-[1.4]"
+        >
           <CustomDateRangePicker
             id="search-stay-dates"
             checkIn={effectiveValues.checkIn}
@@ -148,7 +156,11 @@ export function BookingSearchForm({
             ariaLabel="Select check-in and check-out dates"
           />
         </Field>
-        <Field label="Adults" htmlFor="search-adults">
+        <Field
+          label="Adults"
+          htmlFor="search-adults"
+          className="lg:w-[140px] lg:shrink-0"
+        >
           <CustomSelect
             id="search-adults"
             value={String(values.adults)}
@@ -157,7 +169,11 @@ export function BookingSearchForm({
             ariaLabel="Number of adults"
           />
         </Field>
-        <Field label="Children" htmlFor="search-children">
+        <Field
+          label="Children"
+          htmlFor="search-children"
+          className="lg:w-[146px] lg:shrink-0"
+        >
           <CustomSelect
             id="search-children"
             value={String(values.children)}
@@ -169,7 +185,7 @@ export function BookingSearchForm({
         <Button
           type="submit"
           variant="primary"
-          className="h-[42px] w-full rounded-[10px] px-5 text-[13.5px] font-semibold sm:col-span-2 lg:col-span-1 lg:w-auto"
+          className="h-[42px] w-full rounded-[10px] px-5 text-[13.5px] font-semibold sm:col-span-2 lg:w-auto lg:shrink-0"
         >
           <Search className="size-4" aria-hidden />
           {submitLabel}

@@ -1,7 +1,10 @@
 "use client";
 
 import { PublicContainer } from "@/components/layout/public/public-container";
-import { PublicPageHeading } from "@/components/layout/public/public-page-heading";
+import {
+  PublicActionLink,
+  PublicPageHeading,
+} from "@/components/layout/public/public-page-heading";
 import { useAppData } from "@/components/providers/app-data-provider";
 import { usePublicHref } from "@/hooks/use-public-href";
 import { BookingSearchForm } from "@/components/public/booking-search-form";
@@ -97,12 +100,10 @@ export function SearchResultsView() {
           </>
         }
         actions={
-          <Link
+          <PublicActionLink
             href={publicHref("/properties")}
-            className="cursor-pointer text-[13px] font-medium text-mt-muted underline decoration-mt-line underline-offset-4 transition-colors hover:text-mt-burgundy hover:decoration-mt-burgundy"
-          >
-            Browse properties
-          </Link>
+            label="Browse properties"
+          />
         }
       />
 
