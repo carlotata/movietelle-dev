@@ -140,9 +140,14 @@ export function BecomeAHostView() {
   return (
     <PublicContainer>
       <PublicPageHeading
-        eyebrow="For Hosts"
-        title="List your units on MovieTelle"
-        description="Create a host workspace for your portfolio. After a quick marketplace review, guests can discover you on Explore, book on your storefront, and check in through your team desk."
+        breadcrumbs={[
+          { label: "Marketplace", href: "/explore" },
+          { label: "Become a host" },
+        ]}
+        title="List your properties on MovieTelle"
+        description="Create your host workspace to publish stays and manage bookings directly."
+        backHref="/explore"
+        backLabel="Back to marketplace"
         actions={<PublicActionLink href="/explore" label="Explore hosts" />}
       />
 
@@ -210,16 +215,6 @@ export function BecomeAHostView() {
             </Button>
           </form>
         )}
-
-        <Link
-          href="/explore"
-          className={buttonStyles({
-            variant: "ghost",
-            className: "mt-6 inline-flex",
-          })}
-        >
-          Back to marketplace
-        </Link>
       </div>
     </PublicContainer>
   );

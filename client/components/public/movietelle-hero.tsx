@@ -771,10 +771,18 @@ export function MovietelleHero() {
           </button>
         </form>
 
-        <div className="hero-foot-links">
-          <Link href="/explore">Browse independent hosts ↗</Link>
-          <Link href="/become-a-host">
-            Have a property? Host on MovieTelle ↗
+        <div className="hero-foot-links flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[12px] sm:text-[13px]">
+          <Link
+            href="/explore"
+            className="underline-offset-4 transition-colors hover:text-white hover:underline"
+          >
+            Browse independent hosts ↗
+          </Link>
+          <Link
+            href="/become-a-host"
+            className="underline-offset-4 transition-colors hover:text-white hover:underline"
+          >
+            Host on MovieTelle ↗
           </Link>
         </div>
       </div>

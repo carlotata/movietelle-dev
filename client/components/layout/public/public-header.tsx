@@ -237,6 +237,7 @@ function PublicHeaderInner({
     <>
       <header
         id="siteHeader"
+        data-nav-tone={isHome ? "dark" : "light"}
         className={cn("site-header", scrolled && "is-scrolled")}
       >
         <div

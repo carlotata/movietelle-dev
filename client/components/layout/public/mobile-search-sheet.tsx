@@ -110,7 +110,7 @@ export function MobileSearchSheet({
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="flex size-9 cursor-pointer items-center justify-center rounded-[10px] border border-mt-line bg-mt-surface text-mt-ink transition-colors hover:border-mt-ink/40"
+            className="flex size-9 cursor-pointer items-center justify-center rounded-[10px] text-mt-muted transition-colors hover:text-mt-ink"
           >
             <X className="size-4" aria-hidden />
           </button>
@@ -145,7 +145,7 @@ export function MobileSearchSheet({
             />
           </div>
 
-          <div className="flex items-center justify-between rounded-[12px] border border-mt-line bg-mt-surface px-4 py-3">
+          <div className="flex items-center justify-between pt-1">
             <div>
               <p className="text-[13.5px] font-semibold text-mt-ink">Guests</p>
               <p className="text-[12px] text-mt-muted">Adults &amp; children</p>
@@ -172,16 +172,6 @@ export function MobileSearchSheet({
               </button>
             </div>
           </div>
-
-          {nights > 0 ? (
-            <div className="flex items-center justify-between rounded-[10px] border border-mt-line/80 bg-mt-surface-alt/60 px-3.5 py-2.5 text-[12.5px]">
-              <span className="text-mt-muted">Calculated stay</span>
-              <span className="font-semibold text-mt-ink">
-                {nights} {nights === 1 ? "night" : "nights"} · {guests}{" "}
-                {guests === 1 ? "guest" : "guests"}
-              </span>
-            </div>
-          ) : null}
 
           <button
             type="submit"

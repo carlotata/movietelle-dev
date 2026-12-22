@@ -41,7 +41,7 @@ const HOURS = Array.from({ length: 24 }, (_, i) => i);
 const AUTOPLAY_MS = 4000;
 /** Shared section-label style so the Location and Room type pickers match. */
 const PICKER_LABEL_CLASS =
-  "text-[10px] font-medium tracking-[0.14em] text-[#FAF7F2]/45 uppercase";
+  "text-[10px] font-medium tracking-[0.14em] text-mt-bg/45 uppercase";
 
 function formatHour(hour: number): string {
   const h24 = hour % 24;
@@ -248,7 +248,7 @@ export function ScheduleDrawerModal({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
             onClick={onClose}
-            className="pointer-events-auto absolute inset-0 bg-[#1C1717]/25 backdrop-blur-[2px]"
+            className="pointer-events-auto absolute inset-0 bg-mt-ink/25 backdrop-blur-[2px]"
           />
 
           {/* LEFT SLIDE-IN PANEL (Mobile: bottom sheet 3/4 height, no liquid glass; Desktop: Left Schedule Panel) */}
@@ -263,13 +263,13 @@ export function ScheduleDrawerModal({
             }
             className="pointer-events-auto relative z-10 flex h-[75svh] w-full flex-col rounded-t-[24px] rounded-b-none border-0 bg-transparent p-0 shadow-none backdrop-blur-none lg:h-[min(640px,82svh)] lg:w-[440px] lg:rounded-[26px] lg:border lg:border-white/65 lg:bg-white/20 lg:p-2.5 lg:shadow-[0_24px_64px_rgb(28_23_23/0.22)] lg:backdrop-blur-md"
           >
-            <div className="scrollbar-dark flex flex-1 flex-col justify-between overflow-y-auto rounded-t-[24px] rounded-b-none border-0 bg-[#1C1717] p-4 text-left text-[#FAF7F2] shadow-inner sm:p-5 lg:rounded-[18px] lg:border lg:border-white/12 lg:bg-[#1C1717]/95">
+            <div className="scrollbar-dark flex flex-1 flex-col justify-between overflow-y-auto rounded-t-[24px] rounded-b-none border-0 bg-mt-ink p-4 text-left text-mt-bg shadow-inner sm:p-5 lg:rounded-[18px] lg:border lg:border-white/12 lg:bg-mt-ink/95">
               <div>
                 {/* Mobile drag handle */}
                 <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20 lg:hidden" />
 
-                <div className="sticky top-0 z-20 -mx-4 -mt-4 flex items-center justify-between gap-3 rounded-t-[24px] bg-[#1C1717] px-4 pt-4 pb-2 sm:-mx-5 sm:-mt-5 sm:px-5 sm:pt-5 lg:static lg:mx-0 lg:mt-0 lg:rounded-none lg:bg-transparent lg:p-0">
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#D2A09F]">
+                <div className="sticky top-0 z-20 -mx-4 -mt-4 flex items-center justify-between gap-3 rounded-t-[24px] bg-mt-ink px-4 pt-4 pb-2 sm:-mx-5 sm:-mt-5 sm:px-5 sm:pt-5 lg:static lg:mx-0 lg:mt-0 lg:rounded-none lg:bg-transparent lg:p-0">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-mt-rose">
                     <MapPin className="size-3.5" aria-hidden />
                     <span>{location.name} · Open 24/7</span>
                   </div>
@@ -277,12 +277,12 @@ export function ScheduleDrawerModal({
                     type="button"
                     onClick={onClose}
                     aria-label="Close schedule"
-                    className="inline-flex items-center justify-center p-1 text-[#FAF7F2]/80 transition-colors hover:text-white"
+                    className="inline-flex items-center justify-center p-1 text-mt-bg/80 transition-colors hover:text-white"
                   >
                     <X className="size-4.5" aria-hidden />
                   </button>
                 </div>
-                <h2 className="mt-1 font-heading text-xl font-medium text-[#FAF7F2]">
+                <h2 className="mt-1 font-heading text-xl font-medium text-mt-bg">
                   Select hours to estimate your stay
                 </h2>
 
@@ -293,8 +293,8 @@ export function ScheduleDrawerModal({
                     onClick={() => setMobileTab("schedule")}
                     className={`rounded-full py-1.5 text-[12px] font-semibold transition-colors ${
                       mobileTab === "schedule"
-                        ? "bg-[#FAF7F2] text-[#1C1717]"
-                        : "text-[#FAF7F2]/75"
+                        ? "bg-mt-bg text-mt-ink"
+                        : "text-mt-bg/75"
                     }`}
                   >
                     Schedule
@@ -304,8 +304,8 @@ export function ScheduleDrawerModal({
                     onClick={() => setMobileTab("photos")}
                     className={`rounded-full py-1.5 text-[12px] font-semibold transition-colors ${
                       mobileTab === "photos"
-                        ? "bg-[#FAF7F2] text-[#1C1717]"
-                        : "text-[#FAF7F2]/75"
+                        ? "bg-mt-bg text-mt-ink"
+                        : "text-mt-bg/75"
                     }`}
                   >
                     Photos ({images.length})
@@ -338,8 +338,8 @@ export function ScheduleDrawerModal({
                           }}
                           className={
                             isSelected
-                              ? "flex min-h-[46px] min-w-0 flex-col items-center justify-center rounded-xl bg-[#FAF7F2] px-2 py-2 text-center text-[#1C1717]"
-                              : "flex min-h-[46px] min-w-0 flex-col items-center justify-center rounded-xl bg-white/8 px-2 py-2 text-center text-[#FAF7F2]/80 transition-colors hover:bg-white/15 hover:text-white"
+                              ? "flex min-h-[46px] min-w-0 flex-col items-center justify-center rounded-xl bg-mt-bg px-2 py-2 text-center text-mt-ink"
+                              : "flex min-h-[46px] min-w-0 flex-col items-center justify-center rounded-xl bg-white/8 px-2 py-2 text-center text-mt-bg/80 transition-colors hover:bg-white/15 hover:text-white"
                           }
                         >
                           <span className="block w-full truncate text-[12px] leading-tight font-semibold">
@@ -363,7 +363,7 @@ export function ScheduleDrawerModal({
                     onFocus={() => setCarouselPaused(true)}
                     onBlur={() => setCarouselPaused(false)}
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/15 bg-[#141010]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/15 bg-mt-ink-deep">
                       <AnimatePresence
                         mode="wait"
                         custom={direction}
@@ -394,8 +394,8 @@ export function ScheduleDrawerModal({
                               sizes="100vw"
                               className="object-cover"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#1C1717]/80 via-transparent to-transparent" />
-                            <p className="absolute bottom-2.5 left-3 text-[12px] font-medium text-[#FAF7F2]">
+                            <div className="absolute inset-0 bg-gradient-to-t from-mt-ink/80 via-transparent to-transparent" />
+                            <p className="absolute bottom-2.5 left-3 text-[12px] font-medium text-mt-bg">
                               {currentImage.caption}
                             </p>
                           </motion.div>
@@ -411,7 +411,7 @@ export function ScheduleDrawerModal({
                             onClick={() => goToImage(idx)}
                             className={`relative aspect-[16/10] overflow-hidden rounded-xl border ${
                               idx === imageIndex
-                                ? "border-[#D2A09F] ring-1 ring-[#D2A09F]"
+                                ? "border-mt-rose ring-1 ring-mt-rose"
                                 : "border-white/15 opacity-70"
                             }`}
                           >
@@ -433,11 +433,11 @@ export function ScheduleDrawerModal({
                 <div
                   className={`mt-4 ${mobileTab === "photos" ? "hidden lg:block" : "block"}`}
                 >
-                  <div className="mb-2 flex flex-col gap-1.5 text-[11px] text-[#FAF7F2]/60 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="mb-2 flex flex-col gap-1.5 text-[11px] text-mt-bg/60 sm:flex-row sm:items-center sm:justify-between">
                     <span className="inline-flex items-center gap-1.5">
-                      <Clock className="size-3 text-[#D2A09F]" aria-hidden />
+                      <Clock className="size-3 text-mt-rose" aria-hidden />
                       {coarsePointer ? "Tap hours" : "Tap or drag hours"} · 24/7
-                      <span className="text-[#FAF7F2]/45">
+                      <span className="text-mt-bg/45">
                         · {today ? `Today, ${formatDate(today)}` : "Today"}
                       </span>
                     </span>
@@ -499,12 +499,12 @@ export function ScheduleDrawerModal({
                           }}
                           className={
                             isPast
-                              ? "cursor-not-allowed rounded-xl border border-white/5 bg-transparent px-2 py-2 text-center text-[11.5px] text-[#FAF7F2]/20"
+                              ? "cursor-not-allowed rounded-xl border border-white/5 bg-transparent px-2 py-2 text-center text-[11.5px] text-mt-bg/20"
                               : isBooked
-                                ? "cursor-not-allowed rounded-xl border border-white/5 bg-white/5 px-2 py-2 text-center text-[11.5px] text-[#FAF7F2]/30 line-through"
+                                ? "cursor-not-allowed rounded-xl border border-white/5 bg-white/5 px-2 py-2 text-center text-[11.5px] text-mt-bg/30 line-through"
                                 : isSelected
-                                  ? "rounded-xl border border-[#D2A09F] bg-[#D2A09F] px-2 py-2 text-center text-[11.5px] font-semibold text-[#1C1717] shadow-sm transition-transform active:scale-95"
-                                  : "rounded-xl border border-white/12 bg-white/6 px-2 py-2 text-center text-[11.5px] font-medium text-[#FAF7F2]/85 transition-colors hover:border-[#D2A09F]/60 hover:bg-white/12"
+                                  ? "rounded-xl border border-mt-rose bg-[#D2A09F] px-2 py-2 text-center text-[11.5px] font-semibold text-mt-ink shadow-sm transition-transform active:scale-95"
+                                  : "rounded-xl border border-white/12 bg-white/6 px-2 py-2 text-center text-[11.5px] font-medium text-mt-bg/85 transition-colors hover:border-mt-rose/60 hover:bg-white/12"
                           }
                         >
                           {formatHour(hour)}
@@ -519,21 +519,21 @@ export function ScheduleDrawerModal({
               <div className="mt-4 rounded-2xl border border-white/10 bg-white/5 p-3.5">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <p className="text-[10.5px] font-medium tracking-wider text-[#FAF7F2]/55 uppercase">
+                    <p className="text-[10.5px] font-medium tracking-wider text-mt-bg/55 uppercase">
                       {hoursCount > 0
                         ? `${slotRanges.map(([start, end]) => `${formatHour(start)} – ${formatHour(end + 1)}`).join(", ")} · ${hoursCount} ${hoursCount === 1 ? "hr" : "hrs"}`
                         : "Tap or drag hours to estimate"}
                     </p>
                     <div className="mt-0.5 flex items-baseline gap-2">
-                      <span className="text-xl font-semibold text-[#FAF7F2]">
+                      <span className="text-xl font-semibold text-mt-bg">
                         ₱{estimatedTotal.toLocaleString()}
                       </span>
                       {discount > 0 ? (
-                        <span className="text-[11px] font-medium text-[#D2A09F]">
+                        <span className="text-[11px] font-medium text-mt-rose">
                           -₱{discount} (10% off)
                         </span>
                       ) : (
-                        <span className="text-[11px] text-[#FAF7F2]/50">
+                        <span className="text-[11px] text-mt-bg/50">
                           4+ hrs saves 10%
                         </span>
                       )}
@@ -542,7 +542,7 @@ export function ScheduleDrawerModal({
                       <button
                         type="button"
                         onClick={clearSelection}
-                        className="mt-1 text-[11px] font-medium text-[#D2A09F] underline decoration-[#D2A09F]/40 underline-offset-2 transition-colors hover:text-white"
+                        className="mt-1 text-[11px] font-medium text-mt-rose underline decoration-[#D2A09F]/40 underline-offset-2 transition-colors hover:text-white"
                       >
                         Clear selection
                       </button>
@@ -552,7 +552,7 @@ export function ScheduleDrawerModal({
                     <Link
                       href="/search"
                       onClick={onClose}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF7F2] px-4 py-2 text-[12px] font-semibold text-[#1C1717] transition-colors hover:bg-white"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-mt-bg px-4 py-2 text-[12px] font-semibold text-mt-ink transition-colors hover:bg-white"
                     >
                       Check Room
                       <ArrowRight className="size-3.5" aria-hidden />
@@ -560,7 +560,7 @@ export function ScheduleDrawerModal({
                     <Link
                       href="/search"
                       onClick={onClose}
-                      className="text-[10.5px] font-medium text-[#FAF7F2]/55 underline decoration-[#FAF7F2]/25 underline-offset-2 transition-colors hover:text-[#FAF7F2]"
+                      className="text-[10.5px] font-medium text-mt-bg/55 underline decoration-[#FAF7F2]/25 underline-offset-2 transition-colors hover:text-mt-bg"
                     >
                       Other dates? Browse rooms
                     </Link>
@@ -582,7 +582,7 @@ export function ScheduleDrawerModal({
             onFocus={() => setCarouselPaused(true)}
             onBlur={() => setCarouselPaused(false)}
           >
-            <div className="relative flex-1 overflow-hidden rounded-[18px] border border-white/25 bg-[#1C1717]">
+            <div className="relative flex-1 overflow-hidden rounded-[18px] border border-white/25 bg-mt-ink">
               {currentImage ? (
                 <AnimatePresence mode="wait" custom={direction} initial={false}>
                   <motion.div
@@ -610,13 +610,13 @@ export function ScheduleDrawerModal({
                       sizes="400px"
                       className="object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#1C1717]/85 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-mt-ink/85 via-transparent to-transparent" />
                     <div className="absolute inset-x-3.5 bottom-3.5 flex items-end justify-between gap-2">
                       <div>
-                        <p className="text-[11px] font-medium text-[#D2A09F]">
+                        <p className="text-[11px] font-medium text-mt-rose">
                           {activeRoom?.name}
                         </p>
-                        <p className="text-[12.5px] font-medium text-[#FAF7F2]">
+                        <p className="text-[12.5px] font-medium text-mt-bg">
                           {currentImage.caption}
                         </p>
                       </div>
@@ -632,7 +632,7 @@ export function ScheduleDrawerModal({
                               );
                             }}
                             aria-label="Previous photo"
-                            className="inline-flex size-7 items-center justify-center rounded-full bg-[#1C1717]/75 text-[#FAF7F2] backdrop-blur hover:bg-[#1C1717]"
+                            className="inline-flex size-7 items-center justify-center rounded-full bg-mt-ink/75 text-mt-bg backdrop-blur hover:bg-mt-ink"
                           >
                             <ChevronLeft className="size-3.5" aria-hidden />
                           </button>
@@ -644,7 +644,7 @@ export function ScheduleDrawerModal({
                               setImageIndex((i) => (i + 1) % images.length);
                             }}
                             aria-label="Next photo"
-                            className="inline-flex size-7 items-center justify-center rounded-full bg-[#1C1717]/75 text-[#FAF7F2] backdrop-blur hover:bg-[#1C1717]"
+                            className="inline-flex size-7 items-center justify-center rounded-full bg-mt-ink/75 text-mt-bg backdrop-blur hover:bg-mt-ink"
                           >
                             <ChevronRight className="size-3.5" aria-hidden />
                           </button>

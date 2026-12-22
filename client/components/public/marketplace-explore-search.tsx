@@ -1,12 +1,22 @@
 "use client";
 
 import { StaySearchBar } from "@/components/public/stay-search-bar";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { Input } from "@/components/ui/input";
 import { useToday } from "@/hooks/use-today";
 import { addDays } from "@/lib/dates";
 import { MapPin } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+
+const BUDGET_OPTIONS = [
+  { value: "", label: "Any budget" },
+  { value: "2000", label: "Up to ₱2,000" },
+  { value: "4000", label: "Up to ₱4,000" },
+  { value: "6000", label: "Up to ₱6,000" },
+  { value: "10000", label: "Up to ₱10,000" },
+  { value: "15000", label: "Up to ₱15,000" },
+];
 
 export type MarketplaceExploreSearchDefaults = {
   checkIn?: string;
@@ -102,22 +112,18 @@ export function MarketplaceExploreSearch({
       childrenCount={children}
       onChildrenChange={setChildren}
       extraField={
-        <label
-          htmlFor="explore-max-total"
-          className="inline-flex items-center gap-2 text-[12px] text-mt-muted"
-        >
-          <span>Max budget (PHP)</span>
-          <Input
+        <div className="inline-flex items-center gap-2 text-[12px] text-mt-muted">
+          <span>Budget</span>
+          <CustomSelect
             id="explore-max-total"
-            type="number"
-            min={0}
-            step={100}
             value={maxTotal}
-            onChange={(event) => setMaxTotal(event.target.value)}
-            placeholder="Any"
-            className="h-8 w-28 rounded-[8px] border-mt-line bg-mt-surface px-2.5 text-[12.5px] font-medium text-mt-ink"
+            onChange={setMaxTotal}
+            options={BUDGET_OPTIONS}
+            ariaLabel="Maximum stay budget"
+            className="w-36"
+            buttonClassName="h-8 rounded-[8px] px-2.5 text-[12.5px]"
           />
-        </label>
+        </div>
       }
       submitLabel="Apply filters"
       error={error}

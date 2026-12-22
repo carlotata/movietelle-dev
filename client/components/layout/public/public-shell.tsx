@@ -12,7 +12,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
       >
         Skip to content
       </a>
-      <Suspense fallback={<div className="h-[72px] bg-mt-bg" aria-hidden />}>
+      <Suspense fallback={null}>
         <PublicHeader reserveSpace />
       </Suspense>
       <PublicContent>{children}</PublicContent>
