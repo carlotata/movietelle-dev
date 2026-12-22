@@ -19,11 +19,14 @@ export function PublicBackLink({
     <Link
       href={href}
       className={cn(
-        "inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-medium text-mt-muted underline decoration-mt-line underline-offset-4 transition-colors hover:text-mt-burgundy hover:decoration-mt-burgundy",
+        "group inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-medium text-mt-muted underline decoration-mt-line underline-offset-4 transition-colors duration-150 ease-out hover:text-mt-burgundy hover:decoration-mt-burgundy active:scale-[0.98]",
         className,
       )}
     >
-      <ArrowLeft className="size-3.5 shrink-0" aria-hidden />
+      <ArrowLeft
+        className="size-3.5 shrink-0 transition-transform duration-150 ease-out group-hover:-translate-x-0.5"
+        aria-hidden
+      />
       <span>{label}</span>
     </Link>
   );
@@ -45,12 +48,15 @@ export function PublicActionLink({
     <Link
       href={href}
       className={cn(
-        "inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-medium text-mt-muted underline decoration-mt-line underline-offset-4 transition-colors hover:text-mt-burgundy hover:decoration-mt-burgundy",
+        "group inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-medium text-mt-muted underline decoration-mt-line underline-offset-4 transition-colors duration-150 ease-out hover:text-mt-burgundy hover:decoration-mt-burgundy active:scale-[0.98]",
         className,
       )}
     >
       <span>{label}</span>
-      <ArrowRight className="size-3.5 shrink-0" aria-hidden />
+      <ArrowRight
+        className="size-3.5 shrink-0 transition-transform duration-150 ease-out group-hover:translate-x-0.5"
+        aria-hidden
+      />
     </Link>
   );
 }

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { LogOut } from "lucide-react";
 import { BookingLookupForm } from "@/components/guest/booking-lookup-form";
 import { GuestPageHeading } from "@/components/layout/guest/guest-page-heading";
 import { PublicContainer } from "@/components/layout/public/public-container";
-import { PublicBackLink } from "@/components/layout/public/public-page-heading";
+import {
+  PublicActionLink,
+  PublicBackLink,
+} from "@/components/layout/public/public-page-heading";
 
 export const metadata: Metadata = {
   title: "Guest check-out",
@@ -25,7 +27,7 @@ export default function CheckOutStartPage() {
       />
 
       <div className="grid gap-6 md:grid-cols-[1.15fr_0.85fr]">
-        <div className="mt-sand-surface rounded-[16px] border border-mt-line p-6 sm:p-7">
+        <div className="rounded-[14px] border border-mt-line bg-mt-surface p-6 shadow-[0_1px_2px_rgba(28,23,23,0.04)] sm:p-7">
           <div className="flex items-center gap-2 text-mt-burgundy">
             <LogOut className="size-4" aria-hidden />
             <h2 className="font-heading text-xl font-medium text-mt-ink">
@@ -35,24 +37,21 @@ export default function CheckOutStartPage() {
           <p className="mt-2 text-[13.5px] leading-relaxed text-mt-muted">
             Use the same booking reference and email you used for check-in.
           </p>
-          <div className="mt-6 rounded-[12px] border border-mt-line bg-mt-surface p-5">
+          <div className="mt-5 border-t border-mt-line/70 pt-5">
             <BookingLookupForm redirectBase="/check-out" />
           </div>
         </div>
 
-        <div className="rounded-[16px] border border-mt-line bg-mt-surface p-6 sm:p-7">
+        <div className="rounded-[14px] border border-mt-line bg-mt-surface p-6 shadow-[0_1px_2px_rgba(28,23,23,0.04)] sm:p-7">
           <h2 className="font-heading text-xl font-medium text-mt-ink">
             Not checked in yet?
           </h2>
           <p className="mt-2 text-[13.5px] leading-relaxed text-mt-muted">
             Complete pre-arrival registration before using self check-out.
           </p>
-          <Link
-            href="/check-in"
-            className="mt-5 inline-flex h-[42px] items-center justify-center rounded-[10px] border border-mt-line bg-mt-surface px-5 text-[13px] font-semibold text-mt-ink transition-colors hover:border-mt-ink"
-          >
-            Go to check-in
-          </Link>
+          <div className="mt-5">
+            <PublicActionLink href="/check-in" label="Go to check-in" />
+          </div>
         </div>
       </div>
     </PublicContainer>
