@@ -11,7 +11,14 @@ const MOBILE_NAV_ITEMS = [
     href: "/explore",
     label: "Hosts",
     meta: "Independent portfolios",
-    matches: ["/explore", "/become-a-host"],
+    matches: ["/explore"],
+    scoped: false,
+  },
+  {
+    href: "/explore/search",
+    label: "Marketplace",
+    meta: "Search all hosts",
+    matches: ["/explore/search"],
     scoped: false,
   },
   {
@@ -40,6 +47,13 @@ const MOBILE_NAV_ITEMS = [
     label: "Check-out",
     meta: "Express departure",
     matches: ["/check-out"],
+    scoped: false,
+  },
+  {
+    href: "/become-a-host",
+    label: "Become a Host",
+    meta: "List your property",
+    matches: ["/become-a-host"],
     scoped: false,
   },
 ] as const;
@@ -109,7 +123,10 @@ export function MobileMenuCurtain({
                 key={item.href}
                 href={resolvedHref}
                 onClick={onClose}
-                className={cn("mt-fm-link", active && "is-current")}
+                className={cn(
+                  "mt-fm-link first:border-t-0",
+                  active && "is-current",
+                )}
               >
                 <span className="mt-fm-left">
                   <span className="mt-fm-lead-arrow" aria-hidden="true">

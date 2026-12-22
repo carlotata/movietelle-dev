@@ -29,8 +29,7 @@ export function PublicPageHeading({
       <div className="max-w-2xl">
         {breadcrumbs && breadcrumbs.length > 0 ? (
           <Breadcrumbs items={breadcrumbs} tone="editorial" />
-        ) : null}
-        {eyebrow ? (
+        ) : eyebrow ? (
           <p className="text-[11px] font-semibold tracking-[0.16em] text-mt-rose-ink uppercase">
             {eyebrow}
           </p>

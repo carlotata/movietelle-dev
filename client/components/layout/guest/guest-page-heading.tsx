@@ -30,10 +30,11 @@ export function GuestPageHeading({
       <div className="max-w-2xl">
         {breadcrumbs && breadcrumbs.length > 0 ? (
           <Breadcrumbs items={breadcrumbs} tone="editorial" />
-        ) : null}
-        <p className="text-[11px] font-semibold tracking-[0.16em] text-mt-rose-ink uppercase">
-          {eyebrow}
-        </p>
+        ) : (
+          <p className="text-[11px] font-semibold tracking-[0.16em] text-mt-rose-ink uppercase">
+            {eyebrow}
+          </p>
+        )}
         <h1 className="mt-2 font-heading text-[clamp(30px,4vw,44px)] leading-[1.1] font-medium tracking-[-0.02em] text-mt-ink">
           {title}
         </h1>
