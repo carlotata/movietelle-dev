@@ -3,7 +3,7 @@
 import { PublicContainer } from "@/components/layout/public/public-container";
 import { PublicPageHeading } from "@/components/layout/public/public-page-heading";
 import { buttonStyles } from "@/components/ui/button";
-import { ListErrorState } from "@/components/ui/empty-state";
+import { EmptyState, ListErrorState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatCurrency } from "@/lib/format";
 import {
@@ -89,7 +89,7 @@ export function MarketplaceHostsView() {
         actions={
           <Link
             href="/become-a-host"
-            className="inline-flex h-[42px] items-center justify-center rounded-[10px] border border-mt-line bg-mt-surface px-4 text-[13px] font-semibold text-mt-ink transition-colors hover:border-mt-ink"
+            className="cursor-pointer text-[13px] font-medium text-mt-muted underline decoration-mt-line underline-offset-4 transition-colors hover:text-mt-burgundy hover:decoration-mt-burgundy"
           >
             List your properties
           </Link>
@@ -127,14 +127,21 @@ export function MarketplaceHostsView() {
       ) : null}
 
       {query.isSuccess && query.data.length === 0 ? (
-        <p className="mt-10 flex items-center gap-2 text-sm text-muted">
-          <MapPin className="size-4" aria-hidden />
-          No hosts are listed yet.{" "}
-          <Link href="/become-a-host" className="text-primary hover:underline">
-            List your properties
-          </Link>{" "}
-          to appear here.
-        </p>
+        <div className="mt-10 rounded-card border border-line bg-surface">
+          <EmptyState
+            icon={<MapPin className="size-4 text-muted" aria-hidden />}
+            title="No hosts listed yet"
+            description="Approved property managers will appear here once they publish their storefronts."
+            action={
+              <Link
+                href="/become-a-host"
+                className={buttonStyles({ variant: "secondary" })}
+              >
+                List your properties
+              </Link>
+            }
+          />
+        </div>
       ) : null}
     </PublicContainer>
   );

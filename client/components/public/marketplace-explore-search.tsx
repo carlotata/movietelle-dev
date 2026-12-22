@@ -1,10 +1,12 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { CustomDateRangePicker } from "@/components/ui/custom-date-range-picker";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { Field } from "@/components/ui/field";
-import { Input, Select } from "@/components/ui/input";
+import { Input } from "@/components/ui/input";
 import { useToday } from "@/hooks/use-today";
-import { addDays } from "@/lib/dates";
+import { addDays, nightsBetween } from "@/lib/dates";
 import { CalendarDays, MapPin, Search, Users } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -17,6 +19,19 @@ export type MarketplaceExploreSearchDefaults = {
   location?: string;
   maxTotal?: string;
 };
+
+const ADULT_OPTIONS = [1, 2, 3, 4, 5, 6].map((count) => ({
+  value: String(count),
+  label: `${count} ${count === 1 ? "adult" : "adults"}`,
+}));
+
+const CHILD_OPTIONS = [0, 1, 2, 3, 4].map((count) => ({
+  value: String(count),
+  label:
+    count === 0
+      ? "0 children"
+      : `${count} ${count === 1 ? "child" : "children"}`,
+}));
 
 export function MarketplaceExploreSearch({
   className,
@@ -37,6 +52,11 @@ export function MarketplaceExploreSearch({
 
   const effectiveCheckIn = checkIn || (today ? addDays(today, 1) : "");
   const effectiveCheckOut = checkOut || (today ? addDays(today, 3) : "");
+  const nights =
+    effectiveCheckIn && effectiveCheckOut && effectiveCheckOut > effectiveCheckIn
+      ? nightsBetween(effectiveCheckIn, effectiveCheckOut)
+      : 0;
+  const totalGuests = adults + children;
 
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -84,68 +104,47 @@ export function MarketplaceExploreSearch({
             />
           </div>
         </Field>
-        <Field label="Check-in" htmlFor="explore-check-in" required>
-          <div className="relative">
-            <CalendarDays
-              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted"
-              aria-hidden
-            />
-            <Input
-              id="explore-check-in"
-              type="date"
-              value={effectiveCheckIn}
-              onChange={(event) => setCheckIn(event.target.value)}
-              className="pl-9"
-              required
-            />
-          </div>
-        </Field>
-        <Field label="Check-out" htmlFor="explore-check-out" required>
-          <Input
-            id="explore-check-out"
-            type="date"
-            value={effectiveCheckOut}
-            onChange={(event) => setCheckOut(event.target.value)}
-            required
+        <Field
+          label="Stay dates"
+          htmlFor="explore-stay-dates"
+          required
+          className="lg:col-span-2"
+        >
+          <CustomDateRangePicker
+            id="explore-stay-dates"
+            checkIn={effectiveCheckIn}
+            checkOut={effectiveCheckOut}
+            min={today || undefined}
+            onChange={({ checkIn: nextIn, checkOut: nextOut }) => {
+              setCheckIn(nextIn);
+              setCheckOut(nextOut);
+              setError("");
+            }}
+            ariaLabel="Select check-in and check-out dates"
           />
         </Field>
-        <Field label="Guests" htmlFor="explore-adults">
-          <div className="relative">
-            <Users
-              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted"
-              aria-hidden
-            />
-            <Select
-              id="explore-adults"
-              value={String(adults)}
-              onChange={(event) => setAdults(Number(event.target.value))}
-              className="pl-9"
-            >
-              {[1, 2, 3, 4, 5, 6].map((count) => (
-                <option key={count} value={count}>
-                  {count} {count === 1 ? "adult" : "adults"}
-                </option>
-              ))}
-            </Select>
-          </div>
+        <Field label="Adults" htmlFor="explore-adults">
+          <CustomSelect
+            id="explore-adults"
+            value={String(adults)}
+            onChange={(next) => setAdults(Number(next))}
+            options={ADULT_OPTIONS}
+            ariaLabel="Number of adults"
+          />
         </Field>
         <Field label="Children" htmlFor="explore-children">
-          <Select
+          <CustomSelect
             id="explore-children"
             value={String(children)}
-            onChange={(event) => setChildren(Number(event.target.value))}
-          >
-            {[0, 1, 2, 3, 4].map((count) => (
-              <option key={count} value={count}>
-                {count}
-              </option>
-            ))}
-          </Select>
+            onChange={(next) => setChildren(Number(next))}
+            options={CHILD_OPTIONS}
+            ariaLabel="Number of children"
+          />
         </Field>
         <Field
           label="Max stay total"
           htmlFor="explore-max-total"
-          hint="Optional budget for the whole stay (PHP)."
+          hint="Optional budget (PHP)."
         >
           <Input
             id="explore-max-total"
@@ -158,11 +157,29 @@ export function MarketplaceExploreSearch({
           />
         </Field>
       </div>
-      {error ? <p className="mt-3 text-sm text-danger">{error}</p> : null}
-      <Button type="submit" className="mt-4 w-full md:w-auto">
-        <Search className="size-4" aria-hidden />
-        Search all hosts
-      </Button>
+      {error ? (
+        <p role="alert" className="mt-3 text-sm text-danger">
+          {error}
+        </p>
+      ) : null}
+      <div className="mt-4 flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-muted">
+          <span className="flex items-center gap-1.5 font-medium text-ink">
+            <CalendarDays className="size-3.5 text-mt-burgundy" aria-hidden />
+            {nights > 0
+              ? `${nights} ${nights === 1 ? "night" : "nights"} stay`
+              : "Select stay dates"}
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Users className="size-3.5" aria-hidden />
+            {totalGuests} {totalGuests === 1 ? "guest" : "guests"}
+          </span>
+        </p>
+        <Button type="submit" className="w-full sm:w-auto">
+          <Search className="size-4" aria-hidden />
+          Search all hosts
+        </Button>
+      </div>
     </form>
   );
 }

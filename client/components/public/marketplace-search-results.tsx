@@ -6,8 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { PublicContainer } from "@/components/layout/public/public-container";
 import { PublicPageHeading } from "@/components/layout/public/public-page-heading";
 import { buttonStyles } from "@/components/ui/button";
-import { EmptyState } from "@/components/ui/empty-state";
-import { ListErrorState } from "@/components/ui/empty-state";
+import { EmptyState, ListErrorState } from "@/components/ui/empty-state";
 import { PageSkeleton } from "@/components/ui/skeleton";
 import { formatDate } from "@/lib/dates";
 import { formatCurrency } from "@/lib/format";
@@ -16,7 +15,7 @@ import {
   type MarketplaceSearchResult,
 } from "@/services/http/marketplace-search-api";
 import { useQuery } from "@tanstack/react-query";
-import { Building2, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
@@ -76,6 +75,8 @@ export function MarketplaceSearchResultsView() {
         eyebrow="Marketplace"
         title="Stays across all hosts"
         description="Search availability from every approved property manager on MovieTelle."
+        backHref="/explore"
+        backLabel="Back to hosts"
       />
 
       <div className="mt-6">
@@ -116,7 +117,7 @@ export function MarketplaceSearchResultsView() {
       ) : null}
 
       {ready && query.isSuccess && query.data.length === 0 ? (
-        <div className="mt-8">
+        <div className="mt-8 rounded-card border border-line bg-surface">
           <EmptyState
             icon={<Search className="size-4 text-muted" aria-hidden />}
             title="No matching stays"
@@ -186,16 +187,6 @@ export function MarketplaceSearchResultsView() {
         </ul>
       ) : null}
 
-      <Link
-        href="/explore"
-        className={buttonStyles({
-          variant: "ghost",
-          className: "mt-10 inline-flex",
-        })}
-      >
-        <Building2 className="size-4" aria-hidden />
-        Browse all hosts
-      </Link>
     </PublicContainer>
   );
 }

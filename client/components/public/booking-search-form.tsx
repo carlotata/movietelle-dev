@@ -2,12 +2,13 @@
 
 import { useAppData } from "@/components/providers/app-data-provider";
 import { Button } from "@/components/ui/button";
+import { CustomDateRangePicker } from "@/components/ui/custom-date-range-picker";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { Field } from "@/components/ui/field";
-import { Input, Select } from "@/components/ui/input";
 import { usePublicHref } from "@/hooks/use-public-href";
 import { useToday } from "@/hooks/use-today";
 import { cn } from "@/lib/cn";
-import { addDays } from "@/lib/dates";
+import { addDays, nightsBetween } from "@/lib/dates";
 import { CalendarDays, Search, Users } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -29,6 +30,16 @@ function searchHref(values: BookingSearchValues): string {
   params.set("children", String(values.children));
   return `/search?${params.toString()}`;
 }
+
+const ADULT_OPTIONS = [1, 2, 3, 4, 5, 6].map((count) => ({
+  value: String(count),
+  label: `${count} ${count === 1 ? "adult" : "adults"}`,
+}));
+
+const CHILD_OPTIONS = [0, 1, 2, 3, 4].map((count) => ({
+  value: String(count),
+  label: count === 0 ? "0 children" : `${count} ${count === 1 ? "child" : "children"}`,
+}));
 
 export function BookingSearchForm({
   initial,
@@ -58,6 +69,22 @@ export function BookingSearchForm({
     checkIn: values.checkIn || (today ? addDays(today, 1) : ""),
     checkOut: values.checkOut || (today ? addDays(today, 3) : ""),
   };
+
+  const propertyOptions = [
+    { value: "", label: "Any property" },
+    ...data.properties.map((property) => ({
+      value: property.slug,
+      label: `${property.name} · ${property.city}`,
+    })),
+  ];
+
+  const nights =
+    effectiveValues.checkIn &&
+    effectiveValues.checkOut &&
+    effectiveValues.checkOut > effectiveValues.checkIn
+      ? nightsBetween(effectiveValues.checkIn, effectiveValues.checkOut)
+      : 0;
+  const totalGuests = values.adults + values.children;
 
   const update = <K extends keyof BookingSearchValues>(
     key: K,
@@ -98,94 +125,66 @@ export function BookingSearchForm({
         className,
       )}
     >
-      <div
-        className={cn(
-          "grid gap-4",
-          variant === "inline"
-            ? "sm:grid-cols-2 lg:grid-cols-5"
-            : "sm:grid-cols-2 lg:grid-cols-4",
-        )}
-      >
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Field label="Where" htmlFor="search-property">
-          <Select
+          <CustomSelect
             id="search-property"
             value={values.property}
-            onChange={(event) => update("property", event.target.value)}
-          >
-            <option value="">Any property</option>
-            {data.properties.map((property) => (
-              <option key={property.id} value={property.slug}>
-                {property.name} · {property.city}
-              </option>
-            ))}
-          </Select>
-        </Field>
-        <Field
-          label="Check-in"
-          htmlFor="search-check-in"
-          hint={variant === "hero" ? "From 3:00 PM" : undefined}
-        >
-          <Input
-            id="search-check-in"
-            type="date"
-            min={today || undefined}
-            value={effectiveValues.checkIn}
-            onChange={(event) => update("checkIn", event.target.value)}
+            onChange={(next) => update("property", next)}
+            options={propertyOptions}
+            ariaLabel="Select property"
           />
         </Field>
         <Field
-          label="Check-out"
-          htmlFor="search-check-out"
-          hint={variant === "hero" ? "By 11:00 AM" : undefined}
+          label="Stay dates"
+          htmlFor="search-stay-dates"
+          className="lg:col-span-2"
         >
-          <Input
-            id="search-check-out"
-            type="date"
-            min={effectiveValues.checkIn || today || undefined}
-            value={effectiveValues.checkOut}
-            onChange={(event) => update("checkOut", event.target.value)}
+          <CustomDateRangePicker
+            id="search-stay-dates"
+            checkIn={effectiveValues.checkIn}
+            checkOut={effectiveValues.checkOut}
+            min={today || undefined}
+            onChange={({ checkIn, checkOut }) => {
+              setValues((current) => ({ ...current, checkIn, checkOut }));
+              setError("");
+            }}
+            ariaLabel="Select check-in and check-out dates"
           />
         </Field>
         <div className="grid grid-cols-2 gap-3">
           <Field label="Adults" htmlFor="search-adults">
-            <Select
+            <CustomSelect
               id="search-adults"
-              value={values.adults}
-              onChange={(event) => update("adults", Number(event.target.value))}
-            >
-              {[1, 2, 3, 4, 5, 6].map((count) => (
-                <option key={count} value={count}>
-                  {count}
-                </option>
-              ))}
-            </Select>
+              value={String(values.adults)}
+              onChange={(next) => update("adults", Number(next))}
+              options={ADULT_OPTIONS}
+              ariaLabel="Number of adults"
+            />
           </Field>
           <Field label="Children" htmlFor="search-children">
-            <Select
+            <CustomSelect
               id="search-children"
-              value={values.children}
-              onChange={(event) =>
-                update("children", Number(event.target.value))
-              }
-            >
-              {[0, 1, 2, 3, 4].map((count) => (
-                <option key={count} value={count}>
-                  {count}
-                </option>
-              ))}
-            </Select>
+              value={String(values.children)}
+              onChange={(next) => update("children", Number(next))}
+              options={CHILD_OPTIONS}
+              ariaLabel="Number of children"
+            />
           </Field>
         </div>
       </div>
       <div className="flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted">
-          <span className="flex items-center gap-1.5">
-            <CalendarDays className="size-3.5" aria-hidden />
-            Flexible dates
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-muted">
+          <span className="flex items-center gap-1.5 font-medium text-ink">
+            <CalendarDays className="size-3.5 text-mt-burgundy" aria-hidden />
+            {nights > 0
+              ? `${nights} ${nights === 1 ? "night" : "nights"} stay`
+              : "Select check-in & check-out"}
           </span>
           <span className="flex items-center gap-1.5">
             <Users className="size-3.5" aria-hidden />
-            Instant confirmation
+            {totalGuests} {totalGuests === 1 ? "guest" : "guests"} · Instant
+            confirmation
           </span>
         </p>
         <Button type="submit" variant="primary" size="lg">
