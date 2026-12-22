@@ -4,8 +4,9 @@ import { PublicContainer } from "@/components/layout/public/public-container";
 import { PublicPageHeading } from "@/components/layout/public/public-page-heading";
 import { useAppData } from "@/components/providers/app-data-provider";
 import { PropertyCard } from "@/components/public/property-card";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { EmptyState } from "@/components/ui/empty-state";
-import { SearchInput, Select } from "@/components/ui/input";
+import { SearchInput } from "@/components/ui/input";
 import { PageSkeleton } from "@/components/ui/skeleton";
 import { Building2, MapPin, Search } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -110,42 +111,28 @@ export function PropertyListingView() {
             className="w-full sm:max-w-sm"
           />
           <div className="flex flex-wrap gap-2 sm:ml-auto">
-            <Select
+            <CustomSelect
               value={city}
-              onChange={(event) => setCity(event.target.value)}
-              aria-label="Filter by city"
-              className="w-40"
-            >
-              <option
-                value="all"
-                onMouseEnter={(e) =>
-                  ((e.target as HTMLOptionElement).style.textDecoration =
-                    "underline")
-                }
-                onMouseLeave={(e) =>
-                  ((e.target as HTMLOptionElement).style.textDecoration =
-                    "none")
-                }
-              >
-                All locations
-              </option>
-              {cities.map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </Select>
-            <Select
-              value={sort}
-              onChange={(event) => setSort(event.target.value)}
-              aria-label="Sort properties"
+              onChange={setCity}
+              ariaLabel="Filter by city"
               className="w-44"
-            >
-              <option value="recommended">Recommended</option>
-              <option value="price-low">Price: low to high</option>
-              <option value="price-high">Price: high to low</option>
-              <option value="name">Name A–Z</option>
-            </Select>
+              options={[
+                { value: "all", label: "All locations" },
+                ...cities.map((item) => ({ value: item, label: item })),
+              ]}
+            />
+            <CustomSelect
+              value={sort}
+              onChange={setSort}
+              ariaLabel="Sort properties"
+              className="w-44"
+              options={[
+                { value: "recommended", label: "Recommended" },
+                { value: "price-low", label: "Price: low to high" },
+                { value: "price-high", label: "Price: high to low" },
+                { value: "name", label: "Name A–Z" },
+              ]}
+            />
           </div>
         </div>
 

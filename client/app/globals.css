@@ -111,6 +111,10 @@
     overflow-x: clip;
   }
 
+  .site-header .nav-item::after {
+    display: none !important;
+  }
+
   * {
     border-color: var(--m-line);
   }

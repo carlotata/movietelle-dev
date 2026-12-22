@@ -8,6 +8,13 @@ import { cn } from "@/lib/cn";
 
 const MOBILE_NAV_ITEMS = [
   {
+    href: "/explore",
+    label: "Hosts",
+    meta: "Independent portfolios",
+    matches: ["/explore", "/become-a-host"],
+    scoped: false,
+  },
+  {
     href: "/search",
     label: "Rooms",
     meta: "Suites & live rates",
@@ -23,23 +30,16 @@ const MOBILE_NAV_ITEMS = [
   },
   {
     href: "/check-in",
-    label: "Self Check-in",
+    label: "Check-in",
     meta: "Pre-arrival & PIN",
     matches: ["/check-in"],
     scoped: false,
   },
   {
     href: "/check-out",
-    label: "Express Check-out",
-    meta: "Departure",
+    label: "Check-out",
+    meta: "Express departure",
     matches: ["/check-out"],
-    scoped: false,
-  },
-  {
-    href: "/become-a-host",
-    label: "For Hosts",
-    meta: "List your property",
-    matches: ["/become-a-host", "/explore"],
     scoped: false,
   },
 ] as const;

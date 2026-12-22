@@ -63,14 +63,14 @@ const NAV_PREVIEWS: Record<PreviewKey, NavPreview> = {
     image: "/images/movietelle/lobby-lounge.jpg",
   },
   Host: {
-    kicker: "For Hosts",
-    headline: "List your property & host direct",
+    kicker: "Hosts",
+    headline: "Independent hosts on MovieTelle",
     description:
-      "Onboard your own suites with a unified operations desk, or browse verified portfolios already on MovieTelle.",
-    href: "/become-a-host",
+      "Browse property managers, compare portfolios, and book direct on each host storefront.",
+    href: "/explore",
     links: [
-      { label: "List your property", href: "/become-a-host" },
-      { label: "Host Portfolios", href: "/explore" },
+      { label: "Explore marketplace", href: "/explore" },
+      { label: "Become a Host", href: "/become-a-host" },
     ],
     image: "/images/movietelle/lapu-lapu-bunk-loft.jpg",
   },
@@ -277,6 +277,20 @@ function PublicHeaderInner({
 
               <nav className="nav-links" aria-label="Public site">
                 <Link
+                  href="/explore"
+                  onMouseEnter={() => setHoveredPreview("Host")}
+                  onClick={() => setHoveredPreview(null)}
+                  className={cn(
+                    "nav-item",
+                    matchesRoute(pathname, ["/explore", "/become-a-host"]) &&
+                      "is-current",
+                    hoveredPreview === "Host" && "is-hovered",
+                  )}
+                >
+                  <span>Hosts</span>
+                  <ChevronSvg />
+                </Link>
+                <Link
                   href={resolveHref("/search")}
                   onMouseEnter={() => setHoveredPreview("Rooms")}
                   onClick={() => setHoveredPreview(null)}
@@ -315,20 +329,6 @@ function PublicHeaderInner({
                   )}
                 >
                   <span>Check-in</span>
-                  <ChevronSvg />
-                </Link>
-                <Link
-                  href="/become-a-host"
-                  onMouseEnter={() => setHoveredPreview("Host")}
-                  onClick={() => setHoveredPreview(null)}
-                  className={cn(
-                    "nav-item",
-                    matchesRoute(pathname, ["/become-a-host", "/explore"]) &&
-                      "is-current",
-                    hoveredPreview === "Host" && "is-hovered",
-                  )}
-                >
-                  <span>For Hosts</span>
                   <ChevronSvg />
                 </Link>
               </nav>
