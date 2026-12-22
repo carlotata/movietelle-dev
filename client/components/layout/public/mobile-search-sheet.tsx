@@ -28,9 +28,12 @@ export function MobileSearchSheet({
     () => false,
   );
   const [propertyId, setPropertyId] = useState("all");
-  const [checkIn, setCheckIn] = useState(() => addDays(today, 1));
-  const [checkOut, setCheckOut] = useState(() => addDays(today, 3));
+  const [checkIn, setCheckIn] = useState("");
+  const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState(2);
+
+  const effectiveCheckIn = checkIn || (today ? addDays(today, 1) : "");
+  const effectiveCheckOut = checkOut || (today ? addDays(today, 3) : "");
 
   useEffect(() => {
     if (!open) return;
@@ -52,16 +55,20 @@ export function MobileSearchSheet({
   ];
 
   const nights =
-    checkIn && checkOut && checkOut > checkIn
-      ? nightsBetween(checkIn, checkOut)
+    effectiveCheckIn &&
+    effectiveCheckOut &&
+    effectiveCheckOut > effectiveCheckIn
+      ? nightsBetween(effectiveCheckIn, effectiveCheckOut)
       : 0;
 
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     const params = new URLSearchParams();
     if (propertyId !== "all") params.set("property", propertyId);
-    if (checkIn) params.set("checkIn", checkIn);
-    if (checkOut && checkOut > checkIn) params.set("checkOut", checkOut);
+    if (effectiveCheckIn) params.set("checkIn", effectiveCheckIn);
+    if (effectiveCheckOut && effectiveCheckOut > effectiveCheckIn) {
+      params.set("checkOut", effectiveCheckOut);
+    }
     params.set("adults", String(guests));
     params.set("children", "0");
     onClose();
@@ -127,9 +134,9 @@ export function MobileSearchSheet({
               Stay schedule
             </p>
             <CustomDateRangePicker
-              checkIn={checkIn}
-              checkOut={checkOut}
-              min={today}
+              checkIn={effectiveCheckIn}
+              checkOut={effectiveCheckOut}
+              min={today || undefined}
               onChange={({ checkIn: nextIn, checkOut: nextOut }) => {
                 setCheckIn(nextIn);
                 setCheckOut(nextOut);
