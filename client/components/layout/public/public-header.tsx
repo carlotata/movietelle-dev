@@ -57,6 +57,7 @@ const NAV_PREVIEWS: Record<PreviewKey, NavPreview> = {
       { label: "Marketplace", href: "/explore" },
       { label: "Stays across all hosts", href: "/explore/search" },
       { label: "Become a host", href: "/become-a-host" },
+      { label: "Host sign in", href: "/auth/sign-in" },
     ],
   },
 };

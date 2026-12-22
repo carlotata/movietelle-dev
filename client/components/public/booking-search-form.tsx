@@ -112,6 +112,8 @@ export function BookingSearchForm({
           onChange={(next) => update("property", next)}
           options={propertyOptions}
           ariaLabel="Select property"
+          searchable
+          searchPlaceholder="Search property or city…"
         />
       }
       checkIn={effectiveValues.checkIn}

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { PublicContent } from "./public-content";
 import { PublicFooter } from "./public-footer";
 import { PublicHeader } from "./public-header";
@@ -11,9 +12,13 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
       >
         Skip to content
       </a>
-      <PublicHeader reserveSpace />
+      <Suspense fallback={<div className="h-[72px] bg-mt-bg" aria-hidden />}>
+        <PublicHeader reserveSpace />
+      </Suspense>
       <PublicContent>{children}</PublicContent>
-      <PublicFooter />
+      <Suspense fallback={null}>
+        <PublicFooter />
+      </Suspense>
     </div>
   );
 }

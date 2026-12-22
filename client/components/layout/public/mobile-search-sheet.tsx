@@ -131,7 +131,7 @@ export function MobileSearchSheet({
 
           <div>
             <p className="mb-1.5 block text-[11px] font-semibold tracking-[0.12em] text-mt-muted uppercase">
-              Stay schedule
+              Stay dates
             </p>
             <CustomDateRangePicker
               checkIn={effectiveCheckIn}
@@ -141,7 +141,7 @@ export function MobileSearchSheet({
                 setCheckIn(nextIn);
                 setCheckOut(nextOut);
               }}
-              ariaLabel="Select stay schedule"
+              ariaLabel="Select stay dates"
             />
           </div>
 

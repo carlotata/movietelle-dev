@@ -264,6 +264,11 @@ export function CustomDateRangePicker({
 
   return (
     <div ref={rootRef} className={cn("relative", className)}>
+      {nights > 0 ? (
+        <span className="pointer-events-none absolute -top-2.5 right-2.5 z-10 rounded-full border border-mt-line bg-mt-surface px-2 py-0.5 text-[10.5px] leading-none font-semibold text-mt-burgundy">
+          {nights} {nights === 1 ? "night" : "nights"}
+        </span>
+      ) : null}
       <button
         id={id}
         type="button"
@@ -273,19 +278,12 @@ export function CustomDateRangePicker({
         onClick={toggle}
         className="flex h-[42px] w-full cursor-pointer items-center justify-between gap-2 rounded-[10px] border border-mt-line bg-mt-surface px-3.5 text-left text-[13.5px] font-medium text-mt-ink transition-colors hover:border-mt-ink/40 focus-visible:outline-2 focus-visible:outline-mt-burgundy"
       >
-        <span className="flex min-w-0 items-center gap-2 truncate">
-          <span className="truncate">
-            {checkIn && checkOut
-              ? `${formatShortDate(checkIn)} – ${formatShortDate(checkOut)}`
-              : checkIn
-                ? `${formatShortDate(checkIn)} – Check-out`
-                : "Select stay dates"}
-          </span>
-          {nights > 0 ? (
-            <span className="shrink-0 rounded-full bg-mt-rose-soft px-2 py-0.5 text-[11px] font-semibold text-mt-burgundy">
-              {nights}n
-            </span>
-          ) : null}
+        <span className="truncate">
+          {checkIn && checkOut
+            ? `${formatShortDate(checkIn)} – ${formatShortDate(checkOut)}`
+            : checkIn
+              ? `${formatShortDate(checkIn)} – Check-out`
+              : "Select stay dates"}
         </span>
         <CalendarDays className="size-4 shrink-0 text-mt-muted" aria-hidden />
       </button>

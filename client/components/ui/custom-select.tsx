@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import { Check, ChevronDown } from "lucide-react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { Check, ChevronDown, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 export interface CustomSelectOption {
@@ -16,6 +16,8 @@ export function CustomSelect({
   options,
   placeholder = "Select an option",
   ariaLabel,
+  searchable = false,
+  searchPlaceholder = "Search…",
   className,
   buttonClassName,
 }: {
@@ -25,15 +27,23 @@ export function CustomSelect({
   options: CustomSelectOption[];
   placeholder?: string;
   ariaLabel?: string;
+  searchable?: boolean;
+  searchPlaceholder?: string;
   className?: string;
   buttonClassName?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [dropUp, setDropUp] = useState(false);
+  const [query, setQuery] = useState("");
   const rootRef = useRef<HTMLDivElement>(null);
   const listId = useId();
 
   const selected = options.find((opt) => opt.value === value);
+  const filteredOptions = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!searchable || !q) return options;
+    return options.filter((opt) => opt.label.toLowerCase().includes(q));
+  }, [options, query, searchable]);
 
   useEffect(() => {
     if (!open) return;
@@ -57,7 +67,8 @@ export function CustomSelect({
     if (!open && rootRef.current) {
       const rect = rootRef.current.getBoundingClientRect();
       const spaceBelow = window.innerHeight - rect.bottom;
-      setDropUp(spaceBelow < 240 && rect.top > spaceBelow);
+      setDropUp(spaceBelow < 260 && rect.top > spaceBelow);
+      setQuery("");
     }
     setOpen((prev) => !prev);
   }
@@ -90,43 +101,67 @@ export function CustomSelect({
       </button>
 
       {open ? (
-        <ul
+        <div
           id={listId}
           className={cn(
-            "absolute right-0 left-0 z-50 max-h-60 space-y-[2px] overflow-y-auto rounded-[12px] border border-mt-line bg-mt-surface p-1.5 shadow-[0_14px_38px_rgba(28,23,23,0.12)]",
+            "absolute right-0 left-0 z-50 rounded-[12px] border border-mt-line bg-mt-surface p-1.5 shadow-[0_14px_38px_rgba(28,23,23,0.12)]",
             dropUp ? "bottom-[calc(100%+6px)]" : "top-[calc(100%+6px)]",
           )}
         >
-          {options.map((opt) => {
-            const isSelected = opt.value === value;
-            return (
-              <li key={opt.value}>
-                <button
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => {
-                    onChange(opt.value);
-                    setOpen(false);
-                  }}
-                  className={cn(
-                    "flex w-full items-center justify-between gap-2 rounded-[8px] px-3 py-2 text-left text-[13px] transition-colors",
-                    isSelected
-                      ? "bg-mt-rose-soft font-semibold text-mt-burgundy"
-                      : "text-mt-ink hover:bg-mt-bg-alt",
-                  )}
-                >
-                  <span className="truncate">{opt.label}</span>
-                  {isSelected ? (
-                    <Check
-                      className="size-3.5 shrink-0 text-mt-burgundy"
-                      aria-hidden
-                    />
-                  ) : null}
-                </button>
+          {searchable ? (
+            <div className="relative mb-1.5">
+              <Search
+                className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-mt-muted"
+                aria-hidden
+              />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={searchPlaceholder}
+                aria-label={searchPlaceholder}
+                className="h-8 w-full rounded-[8px] border border-mt-line bg-mt-bg pr-2.5 pl-8 text-[12.5px] text-mt-ink outline-none placeholder:text-mt-muted focus:border-mt-burgundy"
+              />
+            </div>
+          ) : null}
+          <ul className="max-h-56 space-y-[2px] overflow-y-auto">
+            {filteredOptions.length === 0 ? (
+              <li className="px-3 py-2 text-[12.5px] text-mt-muted">
+                No matches
               </li>
-            );
-          })}
-        </ul>
+            ) : (
+              filteredOptions.map((opt) => {
+                const isSelected = opt.value === value;
+                return (
+                  <li key={opt.value}>
+                    <button
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => {
+                        onChange(opt.value);
+                        setOpen(false);
+                      }}
+                      className={cn(
+                        "flex w-full items-center justify-between gap-2 rounded-[8px] px-3 py-2 text-left text-[13px] transition-colors",
+                        isSelected
+                          ? "bg-mt-rose-soft font-semibold text-mt-burgundy"
+                          : "text-mt-ink hover:bg-mt-bg-alt",
+                      )}
+                    >
+                      <span className="truncate">{opt.label}</span>
+                      {isSelected ? (
+                        <Check
+                          className="size-3.5 shrink-0 text-mt-burgundy"
+                          aria-hidden
+                        />
+                      ) : null}
+                    </button>
+                  </li>
+                );
+              })
+            )}
+          </ul>
+        </div>
       ) : null}
     </div>
   );

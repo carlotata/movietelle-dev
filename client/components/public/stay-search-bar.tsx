@@ -82,11 +82,11 @@ export function StaySearchBar({
     >
       <div
         className={cn(
-          "grid gap-3 rounded-[12px] border border-mt-line bg-mt-surface p-3.5 sm:grid-cols-2 lg:flex lg:items-end lg:gap-3",
+          "grid gap-3 rounded-[12px] border border-mt-line bg-mt-surface p-3.5 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_260px_256px_144px] lg:items-end lg:gap-3",
           variant === "hero" && "shadow-raised",
         )}
       >
-        <div className="min-w-0 lg:flex-[1.2]">
+        <div className="min-w-0">
           <label
             htmlFor={whereHtmlFor}
             className="mb-1 block text-[11px] font-medium text-mt-muted"
@@ -96,7 +96,7 @@ export function StaySearchBar({
           {whereField}
         </div>
 
-        <div className="min-w-0 lg:flex-[1.35]">
+        <div className="min-w-0">
           <label
             htmlFor={`${idPrefix}-stay-dates`}
             className="mb-1 block text-[11px] font-medium text-mt-muted"
@@ -113,8 +113,8 @@ export function StaySearchBar({
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 sm:col-span-2 lg:col-span-1 lg:flex lg:shrink-0 lg:items-end lg:gap-2.5">
-          <div className="lg:w-[120px]">
+        <div className="grid grid-cols-2 gap-2.5 sm:col-span-2 lg:col-span-1">
+          <div className="min-w-0">
             <label
               htmlFor={`${idPrefix}-adults`}
               className="mb-1 block text-[11px] font-medium text-mt-muted"
@@ -129,7 +129,7 @@ export function StaySearchBar({
               ariaLabel="Number of adults"
             />
           </div>
-          <div className="lg:w-[126px]">
+          <div className="min-w-0">
             <label
               htmlFor={`${idPrefix}-children`}
               className="mb-1 block text-[11px] font-medium text-mt-muted"
@@ -146,11 +146,11 @@ export function StaySearchBar({
           </div>
         </div>
 
-        <div className="sm:col-span-2 lg:col-span-1 lg:shrink-0">
+        <div className="sm:col-span-2 lg:col-span-1">
           <Button
             type="submit"
             variant="primary"
-            className="h-[42px] w-full rounded-[10px] px-5 text-[13.5px] font-semibold lg:w-auto lg:min-w-[136px]"
+            className="h-[42px] w-full rounded-[10px] px-4 text-[13.5px] font-semibold"
           >
             <SlidersHorizontal className="size-3.5" aria-hidden />
             {submitLabel}

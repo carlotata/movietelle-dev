@@ -191,13 +191,10 @@ export function PublicFooter() {
               <p className="footer-col-kicker">Stay &amp; Arrival</p>
               <ul className="footer-nav-list">
                 <li>
-                  <Link href="/search">Rooms &amp; rates</Link>
+                  <Link href="/properties">Properties</Link>
                 </li>
                 <li>
-                  <Link href="/properties">All properties</Link>
-                </li>
-                <li>
-                  <Link href="/explore">Explore hosts</Link>
+                  <Link href="/search">Availability</Link>
                 </li>
                 <li>
                   <Link href="/check-in">Self check-in</Link>
@@ -212,13 +209,19 @@ export function PublicFooter() {
             </div>
 
             <div className="fcol-host">
-              <p className="footer-col-kicker">Host &amp; Desk</p>
+              <p className="footer-col-kicker">Marketplace &amp; Hosts</p>
               <ul className="footer-nav-list">
                 <li>
-                  <Link href="/become-a-host">List your property</Link>
+                  <Link href="/explore">Marketplace</Link>
                 </li>
                 <li>
-                  <Link href="/explore/search">Marketplace search</Link>
+                  <Link href="/explore/search">Stays across all hosts</Link>
+                </li>
+                <li>
+                  <Link href="/become-a-host">Become a host</Link>
+                </li>
+                <li>
+                  <Link href="/auth/sign-in">Host sign in</Link>
                 </li>
                 <li>
                   <Link href={hostDeskHref(hostSlug, "dashboard")}>

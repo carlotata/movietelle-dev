@@ -507,12 +507,14 @@ export function MovietelleHero() {
             {/* Unified Check-in → Check-out Stay Dates Trigger */}
             <div
               id="dockFieldCheckin"
-              className={cn(
-                "dock-field sm:col-span-2",
-                openField === "checkin" && "is-open",
-              )}
+              className={cn("dock-field", openField === "checkin" && "is-open")}
             >
-              <span className="dock-label">Check-in &rarr; Check-out</span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="dock-label">Check-in &rarr; Check-out</span>
+                <span className="text-[11px] font-medium text-[#d2a09f]">
+                  {nights} {nights === 1 ? "night" : "nights"}
+                </span>
+              </div>
               <button
                 id="dockCheckinTrigger"
                 type="button"
@@ -523,16 +525,13 @@ export function MovietelleHero() {
               >
                 <span
                   id="dockCheckinVal"
-                  className="flex items-center gap-2 truncate"
+                  className="flex items-center gap-1.5 truncate"
                 >
                   <span>{fmtShortDate(checkin)}</span>
                   <span className="text-mt-muted" aria-hidden="true">
                     &rarr;
                   </span>
                   <span id="dockCheckoutVal">{fmtShortDate(checkout)}</span>
-                  <span className="rounded-full bg-mt-rose-soft px-2 py-0.5 text-[11px] font-semibold text-mt-burgundy">
-                    {nights}n
-                  </span>
                 </span>
                 <svg
                   className="dock-trigger-chevron"
