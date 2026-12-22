@@ -57,6 +57,7 @@ export function MovietelleHero() {
   const [thumbsHovered, setThumbsHovered] = useState(false);
 
   const [propertyId, setPropertyId] = useState("all");
+  const [whereQuery, setWhereQuery] = useState("");
   const [checkin, setCheckin] = useState(() => new Date(2026, 11, 23));
   const [checkout, setCheckout] = useState(() => new Date(2026, 11, 25));
   const [calYear, setCalYear] = useState(2026);
@@ -149,6 +150,14 @@ export function MovietelleHero() {
 
   const current = HERO_SUITES[activeSlide] ?? HERO_SUITES[0];
   const selectedProperty = data.properties.find((p) => p.id === propertyId);
+  const filteredProperties = useMemo(() => {
+    const q = whereQuery.trim().toLowerCase();
+    if (!q) return data.properties;
+    return data.properties.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) || p.city.toLowerCase().includes(q),
+    );
+  }, [data.properties, whereQuery]);
   const totalGuests = adults + childrenCount;
   const nights = Math.max(
     1,
@@ -468,23 +477,36 @@ export function MovietelleHero() {
                 className="dock-popover"
                 aria-label="Select destination or host"
               >
-                <button
-                  type="button"
-                  className={cn(
-                    "pop-opt-btn",
-                    propertyId === "all" && "is-selected",
-                  )}
-                  onClick={() => {
-                    setPropertyId("all");
-                    setOpenField(null);
-                  }}
-                >
-                  <span className="pop-opt-title">All Cebu &amp; Mactan</span>
-                  <span className="pop-opt-sub">
-                    Browse all verified direct hosts
-                  </span>
-                </button>
-                {data.properties.map((prop) => (
+                <div className="mb-2">
+                  <input
+                    type="search"
+                    value={whereQuery}
+                    onChange={(e) => setWhereQuery(e.target.value)}
+                    placeholder="Search property or city…"
+                    aria-label="Search property or city"
+                    className="h-8 w-full rounded-[8px] border border-mt-line bg-mt-bg px-2.5 text-[12.5px] text-mt-ink outline-none placeholder:text-mt-muted focus:border-mt-burgundy"
+                  />
+                </div>
+                {!whereQuery.trim() ? (
+                  <button
+                    type="button"
+                    className={cn(
+                      "pop-opt-btn",
+                      propertyId === "all" && "is-selected",
+                    )}
+                    onClick={() => {
+                      setPropertyId("all");
+                      setWhereQuery("");
+                      setOpenField(null);
+                    }}
+                  >
+                    <span className="pop-opt-title">All Cebu &amp; Mactan</span>
+                    <span className="pop-opt-sub">
+                      Browse all verified direct hosts
+                    </span>
+                  </button>
+                ) : null}
+                {filteredProperties.map((prop) => (
                   <button
                     key={prop.id}
                     type="button"
@@ -494,6 +516,7 @@ export function MovietelleHero() {
                     )}
                     onClick={() => {
                       setPropertyId(prop.id);
+                      setWhereQuery("");
                       setOpenField(null);
                     }}
                   >
@@ -501,6 +524,11 @@ export function MovietelleHero() {
                     <span className="pop-opt-sub">{prop.city}</span>
                   </button>
                 ))}
+                {whereQuery.trim() && filteredProperties.length === 0 ? (
+                  <p className="px-2.5 py-2 text-[12px] text-mt-muted">
+                    No matching properties
+                  </p>
+                ) : null}
               </div>
             </div>
 

@@ -4425,73 +4425,9 @@ body.mt-menu-open .site-header.is-scrolled .nav-shell {
 }
 
   
-/* === V25 ZERO-SCROLL FULL-VIEWPORT MENU + UNCONVENTIONAL ARCHITECTURAL HAMBURGER === */
+/* === V25 ZERO-SCROLL FULL-VIEWPORT MENU === */
 
-/* 1. Unconventional MovieTelle Architectural Key-Dot Hamburger */
-.mt-burger {
-  position: relative !important;
-  width: 24px !important;
-  height: 16px !important;
-  display: inline-block !important;
-}
-/* Line 1: Full-width upper architectural beam */
-.mt-burger span:nth-child(1) {
-  top: 2px !important;
-  left: 0 !important;
-  width: 22px !important;
-  height: 1.75px !important;
-  border-radius: 2px !important;
-  background: currentColor !important;
-  transform-origin: center center !important;
-  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), top 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms ease !important;
-}
-/* Span 2: Signature Dusty-Rose / Burgundy architectural key-dot in bottom-left notch */
-.mt-burger span:nth-child(2) {
-  top: 10.5px !important;
-  left: 0 !important;
-  width: 5px !important;
-  height: 5px !important;
-  border-radius: 999px !important;
-  background: #d2a09f !important;
-  opacity: 1 !important;
-  transform: scale(1) !important;
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease, background 220ms ease !important;
-}
-.site-header.is-scrolled .mt-burger span:nth-child(2),
-.site-header[data-nav-tone="light"]:not(.is-scrolled) .mt-burger span:nth-child(2),
-body.mt-menu-open .mt-burger span:nth-child(2) {
-  background: #5c1a26 !important;
-}
-/* Line 3: Staggered right-aligned lower beam */
-.mt-burger span:nth-child(3) {
-  top: 12px !important;
-  left: 8px !important;
-  width: 14px !important;
-  height: 1.75px !important;
-  border-radius: 2px !important;
-  background: currentColor !important;
-  transform-origin: center center !important;
-  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), top 260ms cubic-bezier(0.22, 1, 0.36, 1), left 260ms ease, width 260ms ease !important;
-}
-/* Open state: beams expand to equal 20px and scissor into a crisp architectural X; dot vanishes cleanly */
-body.mt-menu-open .mt-burger span:nth-child(1) {
-  top: 7px !important;
-  left: 2px !important;
-  width: 20px !important;
-  transform: rotate(45deg) !important;
-}
-body.mt-menu-open .mt-burger span:nth-child(2) {
-  opacity: 0 !important;
-  transform: scale(0.1) !important;
-}
-body.mt-menu-open .mt-burger span:nth-child(3) {
-  top: 7px !important;
-  left: 2px !important;
-  width: 20px !important;
-  transform: rotate(-45deg) !important;
-}
-
-/* 2. Zero-scroll full-viewport menu layout (fits 100% inside calc(100dvh - 60px) with overflow: hidden) */
+/* Zero-scroll full-viewport menu layout (fits 100% inside calc(100dvh - 60px) with overflow: hidden) */
 @media (max-width: 900px) {
   .mt-full-menu {
     overflow: hidden !important;

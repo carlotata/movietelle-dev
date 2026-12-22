@@ -34,6 +34,7 @@ export function CustomSelect({
 }) {
   const [open, setOpen] = useState(false);
   const [dropUp, setDropUp] = useState(false);
+  const [alignRight, setAlignRight] = useState(false);
   const [query, setQuery] = useState("");
   const rootRef = useRef<HTMLDivElement>(null);
   const listId = useId();
@@ -55,11 +56,25 @@ export function CustomSelect({
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
+    const updatePosition = () => {
+      if (!rootRef.current) return;
+      const rect = rootRef.current.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      setDropUp(spaceBelow < 260 && rect.top > spaceBelow);
+      setAlignRight(
+        rect.left + Math.max(rect.width, 200) > window.innerWidth - 16,
+      );
+    };
+    updatePosition();
     document.addEventListener("mousedown", handleOutside);
     document.addEventListener("keydown", handleKey);
+    window.addEventListener("resize", updatePosition, { passive: true });
+    window.addEventListener("scroll", updatePosition, { passive: true });
     return () => {
       document.removeEventListener("mousedown", handleOutside);
       document.removeEventListener("keydown", handleKey);
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition);
     };
   }, [open]);
 
@@ -68,6 +83,9 @@ export function CustomSelect({
       const rect = rootRef.current.getBoundingClientRect();
       const spaceBelow = window.innerHeight - rect.bottom;
       setDropUp(spaceBelow < 260 && rect.top > spaceBelow);
+      setAlignRight(
+        rect.left + Math.max(rect.width, 200) > window.innerWidth - 16,
+      );
       setQuery("");
     }
     setOpen((prev) => !prev);
@@ -104,7 +122,8 @@ export function CustomSelect({
         <div
           id={listId}
           className={cn(
-            "absolute right-0 left-0 z-50 rounded-[12px] border border-mt-line bg-mt-surface p-1.5 shadow-[0_14px_38px_rgba(28,23,23,0.12)]",
+            "absolute z-50 min-w-full max-w-[min(320px,calc(100vw-24px))] rounded-[12px] border border-mt-line bg-mt-surface p-1.5 shadow-[0_14px_38px_rgba(28,23,23,0.12)]",
+            alignRight ? "right-0" : "left-0",
             dropUp ? "bottom-[calc(100%+6px)]" : "top-[calc(100%+6px)]",
           )}
         >
