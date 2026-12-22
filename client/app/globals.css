@@ -1,18 +1,33 @@
 @import "tailwindcss";
-@import "./v26-public.css";
 
 /* =========================================================
    MovieTelle — Blush Atelier · Modern Boutique Sans Theme
    ========================================================= */
 :root {
-  /* Brand Kit Tokens */
+  /* Brand Kit & V26 Surface Tokens */
   --mt-bg: #faf7f2;
+  --mt-bg-alt: #f3ede7;
   --mt-surface: #ffffff;
   --mt-ink: #1c1717;
+  --mt-ink-deep: #141010;
+  --mt-ink-elevated: #261f1f;
   --mt-ink-muted: #6e6260;
+  --mt-muted: #6e6260;
   --mt-rose: #d2a09f;
   --mt-rose-deep: #b88e8d;
+  --mt-rose-soft: #f3e6e4;
+  --mt-rose-ink: #7a4746;
+  --mt-burgundy: #5c1a26;
+  --mt-burgundy-hover: #47131d;
   --mt-border: #e8e0dc;
+  --mt-line: #e8e0dc;
+  --mt-success: #2f6f4e;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+  --mt-btn-h: 42px;
+  --mt-nav-scrolled-w: 720px;
 
   /* App Design System Tokens */
   --m-primary: var(--mt-rose);
