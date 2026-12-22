@@ -138,7 +138,7 @@ export function CustomDatePicker({
         aria-controls={panelId}
         aria-label={ariaLabel}
         onClick={toggle}
-        className="flex h-[42px] w-full items-center justify-between gap-2 rounded-[10px] border border-mt-line bg-mt-surface px-3.5 text-left text-[13.5px] font-medium text-mt-ink transition-colors hover:border-mt-ink/40 focus-visible:outline-2 focus-visible:outline-mt-burgundy"
+        className="flex h-[42px] w-full cursor-pointer items-center justify-between gap-2 rounded-[10px] border border-mt-line bg-mt-surface px-3.5 text-left text-[13.5px] font-medium text-mt-ink transition-colors hover:border-mt-ink/40 focus-visible:outline-2 focus-visible:outline-mt-burgundy"
       >
         <span className="truncate">{formatDisplay(value)}</span>
         <CalendarDays className="size-4 shrink-0 text-mt-muted" aria-hidden />
@@ -157,7 +157,7 @@ export function CustomDatePicker({
               type="button"
               onClick={prevMonth}
               aria-label="Previous month"
-              className="flex size-7 items-center justify-center rounded-full border border-mt-line text-mt-ink transition-colors hover:border-mt-ink"
+              className="flex size-7 cursor-pointer items-center justify-center rounded-full border border-mt-line text-mt-ink transition-colors hover:border-mt-ink"
             >
               <ChevronLeft className="size-3.5" aria-hidden />
             </button>
@@ -168,7 +168,7 @@ export function CustomDatePicker({
               type="button"
               onClick={nextMonth}
               aria-label="Next month"
-              className="flex size-7 items-center justify-center rounded-full border border-mt-line text-mt-ink transition-colors hover:border-mt-ink"
+              className="flex size-7 cursor-pointer items-center justify-center rounded-full border border-mt-line text-mt-ink transition-colors hover:border-mt-ink"
             >
               <ChevronRight className="size-3.5" aria-hidden />
             </button>
@@ -201,10 +201,10 @@ export function CustomDatePicker({
                   className={cn(
                     "flex h-8 w-full items-center justify-center rounded-[8px] text-[12.5px] font-medium transition-colors",
                     selected
-                      ? "bg-mt-burgundy font-semibold text-white"
+                      ? "cursor-pointer bg-mt-burgundy font-semibold text-white"
                       : disabled
                         ? "cursor-not-allowed text-mt-muted/40"
-                        : "text-mt-ink hover:bg-mt-rose-soft hover:text-mt-burgundy",
+                        : "cursor-pointer text-mt-ink hover:bg-mt-rose-soft hover:text-mt-burgundy",
                   )}
                 >
                   {cell.day}

@@ -5,7 +5,10 @@ import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { Minus, Plus, Search, X } from "lucide-react";
 import { useAppData } from "@/components/providers/app-data-provider";
+import { useToday } from "@/components/providers/today-provider";
+import { CustomDateRangePicker } from "@/components/ui/custom-date-range-picker";
 import { CustomSelect } from "@/components/ui/custom-select";
+import { addDays, nightsBetween } from "@/lib/dates";
 
 const emptySubscribe = () => () => {};
 
@@ -17,6 +20,7 @@ export function MobileSearchSheet({
   onClose: () => void;
 }) {
   const router = useRouter();
+  const today = useToday();
   const { data } = useAppData();
   const mounted = useSyncExternalStore(
     emptySubscribe,
@@ -24,6 +28,8 @@ export function MobileSearchSheet({
     () => false,
   );
   const [propertyId, setPropertyId] = useState("all");
+  const [checkIn, setCheckIn] = useState(() => addDays(today, 1));
+  const [checkOut, setCheckOut] = useState(() => addDays(today, 3));
   const [guests, setGuests] = useState(2);
 
   useEffect(() => {
@@ -45,10 +51,17 @@ export function MobileSearchSheet({
     })),
   ];
 
+  const nights =
+    checkIn && checkOut && checkOut > checkIn
+      ? nightsBetween(checkIn, checkOut)
+      : 0;
+
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     const params = new URLSearchParams();
     if (propertyId !== "all") params.set("property", propertyId);
+    if (checkIn) params.set("checkIn", checkIn);
+    if (checkOut && checkOut > checkIn) params.set("checkOut", checkOut);
     params.set("adults", String(guests));
     params.set("children", "0");
     onClose();
@@ -68,12 +81,12 @@ export function MobileSearchSheet({
       <button
         type="button"
         aria-label="Close search"
-        className="absolute inset-0 bg-mt-ink-deep/50 backdrop-blur-[2px]"
+        className="absolute inset-0 cursor-pointer bg-mt-ink-deep/50 backdrop-blur-[2px]"
         onClick={onClose}
       />
       <section
         aria-label="Search stays"
-        className={`absolute inset-x-0 bottom-0 rounded-t-[20px] border-t border-mt-line bg-mt-bg p-5 pb-7 shadow-[0_-16px_48px_rgba(20,16,16,0.22)] transition-transform duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`absolute inset-x-0 bottom-0 rounded-t-[14px] border-t border-mt-line bg-mt-bg p-5 pb-7 shadow-[0_-16px_48px_rgba(20,16,16,0.22)] transition-transform duration-[320ms] ease-in-out ${
           open ? "translate-y-0" : "translate-y-full"
         }`}
       >
@@ -90,7 +103,7 @@ export function MobileSearchSheet({
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="flex size-9 items-center justify-center rounded-[10px] border border-mt-line bg-mt-surface text-mt-ink"
+            className="flex size-9 cursor-pointer items-center justify-center rounded-[10px] border border-mt-line bg-mt-surface text-mt-ink transition-colors hover:border-mt-ink/40"
           >
             <X className="size-4" aria-hidden />
           </button>
@@ -109,6 +122,22 @@ export function MobileSearchSheet({
             />
           </div>
 
+          <div>
+            <p className="mb-1.5 block text-[11px] font-semibold tracking-[0.12em] text-mt-muted uppercase">
+              Stay schedule
+            </p>
+            <CustomDateRangePicker
+              checkIn={checkIn}
+              checkOut={checkOut}
+              min={today}
+              onChange={({ checkIn: nextIn, checkOut: nextOut }) => {
+                setCheckIn(nextIn);
+                setCheckOut(nextOut);
+              }}
+              ariaLabel="Select stay schedule"
+            />
+          </div>
+
           <div className="flex items-center justify-between rounded-[12px] border border-mt-line bg-mt-surface px-4 py-3">
             <div>
               <p className="text-[13.5px] font-semibold text-mt-ink">Guests</p>
@@ -119,7 +148,7 @@ export function MobileSearchSheet({
                 type="button"
                 aria-label="Decrease guests"
                 onClick={() => setGuests((g) => Math.max(1, g - 1))}
-                className="flex size-8 items-center justify-center rounded-full border border-mt-line text-mt-ink transition-colors hover:border-mt-ink"
+                className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-mt-line text-mt-ink transition-colors hover:border-mt-ink"
               >
                 <Minus className="size-3.5" aria-hidden />
               </button>
@@ -130,16 +159,27 @@ export function MobileSearchSheet({
                 type="button"
                 aria-label="Increase guests"
                 onClick={() => setGuests((g) => Math.min(8, g + 1))}
-                className="flex size-8 items-center justify-center rounded-full border border-mt-line text-mt-ink transition-colors hover:border-mt-ink"
+                className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-mt-line text-mt-ink transition-colors hover:border-mt-ink"
               >
                 <Plus className="size-3.5" aria-hidden />
               </button>
             </div>
           </div>
 
+          {nights > 0 ? (
+            <div className="flex items-center justify-between rounded-[10px] border border-mt-line/80 bg-mt-surface-alt/60 px-3.5 py-2.5 text-[12.5px]">
+              <span className="text-mt-muted">Calculated stay</span>
+              <span className="font-semibold text-mt-ink">
+                {nights} {nights === 1 ? "night" : "nights"} · {guests}{" "}
+                {guests === 1 ? "guest" : "guests"}
+              </span>
+            </div>
+          ) : null}
+
           <button
             type="submit"
-            className="flex h-[42px] w-full items-center justify-center gap-2 rounded-[10px] bg-mt-burgundy text-[13.5px] font-semibold text-white transition-colors hover:bg-mt-burgundy-hover"
+            disabled={nights === 0}
+            className="flex h-[42px] w-full cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-mt-burgundy text-[13.5px] font-semibold text-white transition-colors hover:bg-mt-burgundy-hover disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Search className="size-4" aria-hidden />
             <span>Search stays</span>
