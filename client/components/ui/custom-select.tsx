@@ -10,6 +10,7 @@ export interface CustomSelectOption {
 }
 
 export function CustomSelect({
+  id,
   value,
   onChange,
   options,
@@ -18,6 +19,7 @@ export function CustomSelect({
   className,
   buttonClassName,
 }: {
+  id?: string;
   value: string;
   onChange: (value: string) => void;
   options: CustomSelectOption[];
@@ -63,6 +65,7 @@ export function CustomSelect({
   return (
     <div ref={rootRef} className={cn("mt-cselect relative", className)}>
       <button
+        id={id}
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
@@ -99,6 +102,7 @@ export function CustomSelect({
             return (
               <li key={opt.value}>
                 <button
+        id={id}
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => {

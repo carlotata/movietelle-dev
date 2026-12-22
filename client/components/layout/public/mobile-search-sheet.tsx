@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { Minus, Plus, Search, X } from "lucide-react";
 import { useAppData } from "@/components/providers/app-data-provider";
-import { useToday } from "@/components/providers/today-provider";
+import { useToday } from "@/hooks/use-today";
 import { CustomDateRangePicker } from "@/components/ui/custom-date-range-picker";
 import { CustomSelect } from "@/components/ui/custom-select";
 import { addDays, nightsBetween } from "@/lib/dates";
