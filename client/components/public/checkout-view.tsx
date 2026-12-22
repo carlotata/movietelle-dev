@@ -363,7 +363,7 @@ export function CheckoutView({ roomTypeId }: { roomTypeId: string }) {
     <PublicContainer>
       <PublicPageHeading
         breadcrumbs={[
-          { label: "Rooms", href: searchBack },
+          { label: "Availability", href: searchBack },
           { label: "Checkout" },
         ]}
         eyebrow="Secure checkout"

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { type BreadcrumbItem, Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { cn } from "@/lib/cn";
 
@@ -25,6 +25,32 @@ export function PublicBackLink({
     >
       <ArrowLeft className="size-3.5 shrink-0" aria-hidden />
       <span>{label}</span>
+    </Link>
+  );
+}
+
+/**
+ * Subtle, consistent underlined forward link with arrow for top-of-section actions.
+ */
+export function PublicActionLink({
+  href,
+  label,
+  className,
+}: {
+  href: string;
+  label: string;
+  className?: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-medium text-mt-muted underline decoration-mt-line underline-offset-4 transition-colors hover:text-mt-burgundy hover:decoration-mt-burgundy",
+        className,
+      )}
+    >
+      <span>{label}</span>
+      <ArrowRight className="size-3.5 shrink-0" aria-hidden />
     </Link>
   );
 }

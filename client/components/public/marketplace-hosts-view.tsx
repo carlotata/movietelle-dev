@@ -1,7 +1,10 @@
 "use client";
 
 import { PublicContainer } from "@/components/layout/public/public-container";
-import { PublicPageHeading } from "@/components/layout/public/public-page-heading";
+import {
+  PublicActionLink,
+  PublicPageHeading,
+} from "@/components/layout/public/public-page-heading";
 import { buttonStyles } from "@/components/ui/button";
 import { EmptyState, ListErrorState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -87,12 +90,10 @@ export function MarketplaceHostsView() {
         title="Book stays from independent hosts"
         description="Each host runs their own catalog, rates, and guest policies. Pick a host to browse only their properties."
         actions={
-          <Link
+          <PublicActionLink
             href="/become-a-host"
-            className="cursor-pointer text-[13px] font-medium text-mt-muted underline decoration-mt-line underline-offset-4 transition-colors hover:text-mt-burgundy hover:decoration-mt-burgundy"
-          >
-            List your properties
-          </Link>
+            label="List your properties"
+          />
         }
       />
 

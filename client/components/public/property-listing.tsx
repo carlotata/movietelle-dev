@@ -1,7 +1,10 @@
 "use client";
 
 import { PublicContainer } from "@/components/layout/public/public-container";
-import { PublicPageHeading } from "@/components/layout/public/public-page-heading";
+import {
+  PublicActionLink,
+  PublicPageHeading,
+} from "@/components/layout/public/public-page-heading";
 import { useAppData } from "@/components/providers/app-data-provider";
 import { PropertyCard } from "@/components/public/property-card";
 import { Button } from "@/components/ui/button";
@@ -11,7 +14,6 @@ import { SearchInput } from "@/components/ui/input";
 import { PageSkeleton } from "@/components/ui/skeleton";
 import { usePublicHref } from "@/hooks/use-public-href";
 import { Building2, MapPin, Search } from "lucide-react";
-import Link from "next/link";
 import { useMemo, useState } from "react";
 
 export function PropertyListingView() {
@@ -90,12 +92,10 @@ export function PropertyListingView() {
         title="Find your kind of stay"
         description="Compare locations, room types, and nightly rates before choosing your dates."
         actions={
-          <Link
+          <PublicActionLink
             href={publicHref("/search")}
-            className="cursor-pointer text-[13px] font-medium text-mt-muted underline decoration-mt-line underline-offset-4 transition-colors hover:text-mt-burgundy hover:decoration-mt-burgundy"
-          >
-            Check room availability
-          </Link>
+            label="Check room availability"
+          />
         }
       />
 

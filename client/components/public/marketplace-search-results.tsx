@@ -69,14 +69,14 @@ export function MarketplaceSearchResultsView() {
     <PublicContainer>
       <PublicPageHeading
         breadcrumbs={[
-          { label: "Explore hosts", href: "/explore" },
+          { label: "Marketplace", href: "/explore" },
           { label: "Search" },
         ]}
         eyebrow="Marketplace"
         title="Stays across all hosts"
         description="Search availability from every approved property manager on MovieTelle."
         backHref="/explore"
-        backLabel="Back to hosts"
+        backLabel="Back to marketplace"
       />
 
       <div className="mt-6">

@@ -5,7 +5,10 @@ import { Button, buttonStyles } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { PublicContainer } from "@/components/layout/public/public-container";
-import { PublicPageHeading } from "@/components/layout/public/public-page-heading";
+import {
+  PublicActionLink,
+  PublicPageHeading,
+} from "@/components/layout/public/public-page-heading";
 import { userFacingError } from "@/lib/api-error";
 import { authClient } from "@/lib/auth/client";
 import { useMounted } from "@/lib/use-mounted";
@@ -140,14 +143,7 @@ export function BecomeAHostView() {
         eyebrow="For Hosts"
         title="List your units on MovieTelle"
         description="Create a host workspace for your portfolio. After a quick marketplace review, guests can discover you on Explore, book on your storefront, and check in through your team desk."
-        actions={
-          <Link
-            href="/explore"
-            className="inline-flex h-[42px] items-center justify-center rounded-[10px] border border-mt-line bg-mt-surface px-4 text-[13px] font-semibold text-mt-ink transition-colors hover:border-mt-ink"
-          >
-            Explore hosts
-          </Link>
-        }
+        actions={<PublicActionLink href="/explore" label="Explore hosts" />}
       />
 
       <div className="mt-8 max-w-xl">

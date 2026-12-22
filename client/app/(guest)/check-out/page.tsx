@@ -4,6 +4,7 @@ import { LogOut } from "lucide-react";
 import { BookingLookupForm } from "@/components/guest/booking-lookup-form";
 import { GuestPageHeading } from "@/components/layout/guest/guest-page-heading";
 import { PublicContainer } from "@/components/layout/public/public-container";
+import { PublicBackLink } from "@/components/layout/public/public-page-heading";
 
 export const metadata: Metadata = {
   title: "Guest check-out",
@@ -14,12 +15,13 @@ export default function CheckOutStartPage() {
     <PublicContainer>
       <GuestPageHeading
         breadcrumbs={[
-          { label: "Check-in", href: "/check-in" },
-          { label: "Check-out" },
+          { label: "Self check-in", href: "/check-in" },
+          { label: "Self check-out" },
         ]}
         eyebrow="Self check-out"
         title="Check out in a couple of minutes."
         description="Find your booking, confirm your departure, and let the team know everything is in order."
+        actions={<PublicBackLink href="/check-in" label="Back to check-in" />}
       />
 
       <div className="grid gap-6 md:grid-cols-[1.15fr_0.85fr]">

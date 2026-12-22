@@ -1,10 +1,12 @@
 "use client";
 
 import { PublicContainer } from "@/components/layout/public/public-container";
+import { PublicBackLink } from "@/components/layout/public/public-page-heading";
 import { FeaturedProperties } from "@/components/public/featured-properties";
 import { HostRating } from "@/components/public/host-rating";
 import { HostReviewsPanel } from "@/components/public/host-reviews-panel";
 import { Badge } from "@/components/ui/badge";
+import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { httpGetMarketplaceHost } from "@/services/http/marketplace-api";
 import { buttonStyles } from "@/components/ui/button";
 import { ListErrorState } from "@/components/ui/empty-state";
@@ -79,10 +81,17 @@ export function HostStorefront({ slug: slugProp }: { slug?: string }) {
     <>
       <section className="border-b border-line bg-surface/70">
         <PublicContainer padding={false} className="py-14">
-          <p className="text-[11px] font-semibold tracking-[0.16em] text-primary uppercase">
-            Host on MovieTelle
-          </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <Breadcrumbs
+              items={[
+                { label: "Marketplace", href: "/explore" },
+                { label: organization.name },
+              ]}
+              tone="editorial"
+            />
+            <PublicBackLink href="/explore" label="Back to marketplace" />
+          </div>
+          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
             {organization.name}
           </h1>
           {marketplaceHost ? (
@@ -113,12 +122,6 @@ export function HostStorefront({ slug: slugProp }: { slug?: string }) {
               className={buttonStyles({ variant: "secondary", size: "sm" })}
             >
               All properties
-            </Link>
-            <Link
-              href="/explore"
-              className={buttonStyles({ variant: "ghost", size: "sm" })}
-            >
-              Back to marketplace
             </Link>
           </div>
           <HostReviewsPanel slug={slug} />

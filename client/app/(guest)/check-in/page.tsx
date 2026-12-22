@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, QrCode, ShieldCheck } from "lucide-react";
+import { QrCode, ShieldCheck } from "lucide-react";
 import { BookingLookupForm } from "@/components/guest/booking-lookup-form";
 import { GuestPageHeading } from "@/components/layout/guest/guest-page-heading";
 import { PublicContainer } from "@/components/layout/public/public-container";
+import { PublicActionLink } from "@/components/layout/public/public-page-heading";
 
 export const metadata: Metadata = {
   title: "Guest check-in",
@@ -17,13 +17,7 @@ export default function CheckInStartPage() {
         title="Welcome. Let's get you settled in."
         description="Register before you arrive, or complete the same short form at the property. It takes about four minutes."
         actions={
-          <Link
-            href="/check-out"
-            className="inline-flex h-[42px] items-center gap-1.5 rounded-[10px] border border-mt-line bg-mt-surface px-5 text-[13px] font-semibold text-mt-ink transition-colors hover:border-mt-ink"
-          >
-            <span>Guest check-out</span>
-            <ArrowRight className="size-3.5" aria-hidden />
-          </Link>
+          <PublicActionLink href="/check-out" label="Guest check-out" />
         }
       />
 
