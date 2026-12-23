@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { PublicFooter } from "../public/public-footer";
 import { PublicHeader } from "../public/public-header";
 import { GuestContent } from "./guest-content";
@@ -19,9 +20,17 @@ export function GuestShell({
       >
         Skip to content
       </a>
-      {showHeader ? <PublicHeader reserveSpace /> : null}
+      {showHeader ? (
+        <Suspense fallback={null}>
+          <PublicHeader reserveSpace />
+        </Suspense>
+      ) : null}
       <GuestContent>{children}</GuestContent>
-      {showFooter ? <PublicFooter /> : null}
+      {showFooter ? (
+        <Suspense fallback={null}>
+          <PublicFooter />
+        </Suspense>
+      ) : null}
     </div>
   );
 }
