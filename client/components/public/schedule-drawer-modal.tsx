@@ -443,7 +443,7 @@ export function ScheduleDrawerModal({
                     </span>
                     <span className="flex items-center gap-2.5">
                       <span className="inline-flex items-center gap-1">
-                        <span className="size-2 rounded-full bg-[#D2A09F]" />
+                        <span className="size-2 rounded-full bg-mt-rose" />
                         Selected
                       </span>
                       <span className="inline-flex items-center gap-1">
@@ -503,7 +503,7 @@ export function ScheduleDrawerModal({
                               : isBooked
                                 ? "cursor-not-allowed rounded-xl border border-white/5 bg-white/5 px-2 py-2 text-center text-[11.5px] text-mt-bg/30 line-through"
                                 : isSelected
-                                  ? "rounded-xl border border-mt-rose bg-[#D2A09F] px-2 py-2 text-center text-[11.5px] font-semibold text-mt-ink shadow-sm transition-transform active:scale-95"
+                                  ? "rounded-xl border border-mt-rose bg-mt-rose px-2 py-2 text-center text-[11.5px] font-semibold text-mt-ink shadow-sm transition-transform active:scale-95"
                                   : "rounded-xl border border-white/12 bg-white/6 px-2 py-2 text-center text-[11.5px] font-medium text-mt-bg/85 transition-colors hover:border-mt-rose/60 hover:bg-white/12"
                           }
                         >
@@ -542,7 +542,7 @@ export function ScheduleDrawerModal({
                       <button
                         type="button"
                         onClick={clearSelection}
-                        className="mt-1 text-[11px] font-medium text-mt-rose underline decoration-[#D2A09F]/40 underline-offset-2 transition-colors hover:text-white"
+                        className="mt-1 text-[11px] font-medium text-mt-rose underline decoration-mt-rose/40 underline-offset-2 transition-colors hover:text-white"
                       >
                         Clear selection
                       </button>
@@ -560,7 +560,7 @@ export function ScheduleDrawerModal({
                     <Link
                       href="/search"
                       onClick={onClose}
-                      className="text-[10.5px] font-medium text-mt-bg/55 underline decoration-[#FAF7F2]/25 underline-offset-2 transition-colors hover:text-mt-bg"
+                      className="text-[10.5px] font-medium text-mt-bg/55 underline decoration-mt-bg/25 underline-offset-2 transition-colors hover:text-mt-bg"
                     >
                       Other dates? Browse rooms
                     </Link>
@@ -666,7 +666,7 @@ export function ScheduleDrawerModal({
                     onClick={() => goToImage(idx)}
                     className={`relative aspect-[16/10] overflow-hidden rounded-xl border transition-all ${
                       idx === imageIndex
-                        ? "border-[#1C1717] ring-2 ring-[#FAF7F2]"
+                        ? "border-mt-ink ring-2 ring-mt-bg"
                         : "border-white/40 opacity-75 hover:opacity-100"
                     }`}
                   >

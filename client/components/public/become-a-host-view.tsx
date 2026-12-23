@@ -118,7 +118,7 @@ export function BecomeAHostView() {
 
   if (!mounted) {
     return (
-      <PublicContainer className="py-16">
+      <PublicContainer padding={false} className="py-16">
         <PageSkeleton contentClassName="h-64" />
       </PublicContainer>
     );
@@ -131,7 +131,7 @@ export function BecomeAHostView() {
       (membershipsQuery.isSuccess && membershipsQuery.data.length > 0))
   ) {
     return (
-      <PublicContainer className="py-16">
+      <PublicContainer padding={false} className="py-16">
         <PageSkeleton contentClassName="h-64" />
       </PublicContainer>
     );

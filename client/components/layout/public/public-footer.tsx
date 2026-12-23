@@ -154,7 +154,7 @@ export function PublicFooter() {
                   style={{
                     fontSize: "13px",
                     letterSpacing: "0.18em",
-                    color: "#1c1717",
+                    color: "var(--mt-ink)",
                   }}
                 >
                   MovieTelle
@@ -167,7 +167,7 @@ export function PublicFooter() {
                   maxWidth: "280px",
                   fontSize: "13px",
                   lineHeight: 1.65,
-                  color: "#524644",
+                  color: "var(--mt-muted)",
                 }}
               >
                 Curated boutique stays across Cebu &amp; Mactan—one calm

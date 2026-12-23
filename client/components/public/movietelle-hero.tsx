@@ -345,7 +345,7 @@ export function MovietelleHero() {
               height="13"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#d2a09f"
+              stroke="var(--mt-rose)"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -539,7 +539,7 @@ export function MovietelleHero() {
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="dock-label">Check-in &rarr; Check-out</span>
-                <span className="text-[11px] font-medium text-[#d2a09f]">
+                <span className="text-[11px] font-medium text-mt-rose">
                   {nights} {nights === 1 ? "night" : "nights"}
                 </span>
               </div>
